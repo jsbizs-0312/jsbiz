@@ -1,0 +1,6 @@
+worker/
+*.psd
+NEXT_SESSION_*.md
+wireframe-*.html
+mockup-*.html
+css/styles.css.bak
