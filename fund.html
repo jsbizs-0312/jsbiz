@@ -1,0 +1,3313 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO 기본 -->
+    <title>
+      자금상담 | JS기업지원센터 - 중소기업·소상공인 정부정책자금 전문 경영컨설팅
+    </title>
+    <meta
+      name="description"
+      content="중소기업·소상공인 정부정책자금·정부지원자금 무료심사. 운전자금·시설자금·창업자금 맞춤형 자금확보 경영컨설팅. 전문가와 함께하는 1:1 상담 신청."
+    />
+    <meta
+      name="keywords"
+      content="정부정책자금, 정부지원자금, 중소기업자금, 소상공인자금, 자금확보, 경영컨설팅, 무료심사, 운전자금, 시설자금, 창업자금, JS기업지원센터"
+    />
+    <meta name="author" content="JS기업지원센터" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://js기업지원센터.kr/fund.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JS기업지원센터" />
+    <meta
+      property="og:title"
+      content="자금상담 | JS기업지원센터 - 중소기업·소상공인 정부정책자금 전문"
+    />
+    <meta
+      property="og:description"
+      content="정부정책자금·정부지원자금 무료심사 신청. 중소기업·소상공인 맞춤형 자금확보 경영컨설팅."
+    />
+    <meta
+      property="og:image"
+      content="https://js기업지원센터.kr/og/og-fund.png"
+    />
+    <meta property="og:url" content="https://js기업지원센터.kr/fund.html" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="자금상담 | JS기업지원센터 - 중소기업·소상공인 정부정책자금 전문"
+    />
+    <meta
+      name="twitter:description"
+      content="정부정책자금·정부지원자금 무료심사 신청. 중소기업·소상공인 맞춤형 자금확보 경영컨설팅."
+    />
+    <meta
+      name="twitter:image"
+      content="https://js기업지원센터.kr/og/og-fund.png"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css?v=1773823592" />
+
+    <!-- Fund Page Specific Styles -->
+    <style>
+      /* ================================================
+       FUND DETAIL TAB SECTION STYLES
+       ================================================ */
+      .jsbiz-fund-detail-section {
+        background: url("images/hero-bg.png") center/cover no-repeat;
+        position: relative;
+        padding: 0;
+      }
+
+      .jsbiz-fund-detail-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(248, 250, 252, 0.97);
+        z-index: 0;
+      }
+
+      .jsbiz-fund-detail-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 80px 20px 60px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .jsbiz-fund-detail-header {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .jsbiz-fund-detail-badge {
+        display: inline-block;
+        background: rgba(15, 76, 129, 0.08);
+        color: #0f4c81;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border: 1px solid rgba(15, 76, 129, 0.2);
+      }
+
+      .jsbiz-fund-detail-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 16px;
+        line-height: 1.3;
+      }
+
+      .jsbiz-fund-detail-desc {
+        font-size: 18px;
+        color: #6b7280;
+        line-height: 1.6;
+      }
+
+      /* 탭 네비게이션 */
+      .jsbiz-fund-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .jsbiz-tab-button {
+        background: #ffffff;
+        border: 2px solid #e5e7eb;
+        border-radius: 10px;
+        padding: 14px 28px;
+        font-size: 16px;
+        font-weight: 600;
+        color: #6b7280;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .jsbiz-tab-button:hover {
+        background: rgba(15, 76, 129, 0.05);
+        border-color: #0f4c81;
+        color: #0f4c81;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(15, 76, 129, 0.15);
+      }
+
+      .jsbiz-tab-button.active {
+        background: linear-gradient(135deg, #0f4c81 0%, #1a73e8 100%);
+        color: #ffffff;
+        border-color: #0f4c81;
+        box-shadow: 0 4px 15px rgba(15, 76, 129, 0.3);
+      }
+
+      .jsbiz-tab-icon {
+        width: 20px;
+        height: 20px;
+        fill: currentColor;
+      }
+
+      /* 탭 콘텐츠 */
+      .jsbiz-tab-content {
+        display: none;
+        animation: keaiFadeIn 0.4s ease;
+      }
+
+      .jsbiz-tab-content.active {
+        display: block;
+      }
+
+      @keyframes keaiFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* 자금 상세 카드 */
+      .jsbiz-fund-card {
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 40px;
+        border: 1px solid #e5e7eb;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .jsbiz-fund-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 30px;
+        border-bottom: 2px solid #f3f4f6;
+        gap: 20px;
+      }
+
+      .jsbiz-fund-title-area {
+        flex: 1;
+      }
+
+      .jsbiz-fund-name {
+        font-size: 32px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 12px;
+      }
+
+      .jsbiz-fund-summary {
+        font-size: 17px;
+        color: #6b7280;
+        line-height: 1.6;
+        word-break: keep-all;
+      }
+
+      .jsbiz-fund-highlight-box {
+        background: linear-gradient(135deg, #0f4c81 0%, #1a73e8 100%);
+        color: #ffffff;
+        border-radius: 14px;
+        padding: 20px 28px;
+        text-align: center;
+        min-width: 160px;
+        box-shadow: 0 4px 15px rgba(15, 76, 129, 0.3);
+      }
+
+      .jsbiz-highlight-label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .jsbiz-highlight-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #ffffff;
+      }
+
+      /* 정보 그리드 */
+      .jsbiz-info-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 35px;
+      }
+
+      .jsbiz-info-item {
+        text-align: center;
+        padding: 20px;
+        background: #f8fafc;
+        border-radius: 12px;
+        border: 1px solid #e5e7eb;
+        transition: all 0.3s ease;
+      }
+
+      .jsbiz-info-item:hover {
+        transform: translateY(-4px);
+        border-color: #0f4c81;
+        background: rgba(15, 76, 129, 0.05);
+        box-shadow: 0 6px 20px rgba(15, 76, 129, 0.15);
+      }
+
+      .jsbiz-info-label {
+        font-size: 14px;
+        color: #9ca3af;
+        margin-bottom: 8px;
+        font-weight: 500;
+      }
+
+      .jsbiz-info-value {
+        font-size: 22px;
+        color: #0f4c81;
+        font-weight: 700;
+      }
+
+      /* 자격 요건 섹션 */
+      .jsbiz-requirements-section {
+        margin-bottom: 35px;
+      }
+
+      .jsbiz-section-subtitle {
+        font-size: 22px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .jsbiz-section-icon {
+        width: 36px;
+        height: 36px;
+        background: rgba(15, 76, 129, 0.1);
+        border: 2px solid #0f4c81;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .jsbiz-section-icon svg {
+        width: 18px;
+        height: 18px;
+        fill: #0f4c81;
+      }
+
+      .jsbiz-requirement-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .jsbiz-requirement-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .jsbiz-check-icon {
+        width: 20px;
+        height: 20px;
+        fill: #0f4c81;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .jsbiz-requirement-text {
+        font-size: 16px;
+        color: #6b7280;
+        line-height: 1.6;
+      }
+
+      /* 장점 카드 */
+      .jsbiz-benefits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .jsbiz-benefit-card {
+        background: #f8fafc;
+        border: 2px solid #e5e7eb;
+        border-radius: 12px;
+        padding: 28px;
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+
+      .jsbiz-benefit-card:hover {
+        background: #ffffff;
+        transform: translateY(-6px);
+        border-color: #0f4c81;
+        box-shadow: 0 8px 25px rgba(15, 76, 129, 0.2);
+      }
+
+      .jsbiz-benefit-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 10px;
+      }
+
+      .jsbiz-benefit-desc {
+        font-size: 15px;
+        color: #6b7280;
+        line-height: 1.6;
+      }
+
+      /* 신청 버튼 */
+      .jsbiz-apply-section {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 2px solid #f3f4f6;
+        margin-top: 35px;
+      }
+
+      .jsbiz-apply-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #0f4c81 0%, #1a73e8 100%);
+        color: #ffffff;
+        padding: 18px 48px;
+        border-radius: 10px;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(15, 76, 129, 0.3);
+        border: none;
+      }
+
+      .jsbiz-apply-button:hover {
+        background: linear-gradient(135deg, #1a73e8 0%, #0f4c81 100%);
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(15, 76, 129, 0.4);
+      }
+
+      /* ================================================
+       CTA SECTION STYLES
+       ================================================ */
+      .jsbiz-cta-section {
+        background: url("images/hero-bg.png") center/cover no-repeat;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .jsbiz-cta-section::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          180deg,
+          rgba(15, 76, 129, 0.92) 0%,
+          rgba(26, 115, 232, 0.88) 100%
+        );
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .jsbiz-cta-container {
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 80px 20px 60px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .jsbiz-cta-content {
+        text-align: center;
+        color: #ffffff;
+        max-width: 800px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .jsbiz-cta-content h2 {
+        font-size: 42px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        margin: 0 0 18px 0;
+      }
+
+      .jsbiz-cta-content .jsbiz-cta-highlight {
+        color: #90caf9;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+      }
+
+      .jsbiz-cta-content p {
+        font-size: 20px;
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.95);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        margin: 0 0 35px 0;
+      }
+
+      .jsbiz-cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .jsbiz-cta-btn {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        color: #ffffff;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        padding: 18px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        min-width: 180px;
+        text-align: center;
+      }
+
+      .jsbiz-cta-btn:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.2);
+        border-color: rgba(255, 255, 255, 0.5);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      .jsbiz-cta-btn.primary {
+        background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+        color: #0f4c81;
+        border: none;
+        box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+      }
+
+      .jsbiz-cta-btn.primary:hover {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        box-shadow: 0 6px 25px rgba(255, 255, 255, 0.4);
+        transform: translateY(-3px);
+      }
+
+      /* 정부기관 섹션 */
+      .jsbiz-gov-section {
+        margin: 60px 0 0 0;
+        padding: 40px 0 0 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .jsbiz-gov-title {
+        text-align: center;
+        font-size: 24px;
+        color: #ffffff;
+        font-weight: 600;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        margin: 0 0 30px 0;
+      }
+
+      .jsbiz-gov-logos-wrapper {
+        position: relative;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        padding: 25px 0 40px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .jsbiz-gov-logos {
+        display: flex;
+        gap: 60px;
+        width: calc(300% + 240px);
+        animation: infiniteRolling 90s linear infinite;
+        padding: 0 30px;
+      }
+
+      .jsbiz-gov-logos:hover {
+        animation-play-state: paused;
+      }
+
+      @keyframes infiniteRolling {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-33.333%);
+        }
+      }
+
+      .jsbiz-gov-logo {
+        flex-shrink: 0;
+        width: 200px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 8px;
+        padding: 20px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .jsbiz-gov-logo:hover {
+        transform: scale(1.05) translateY(-2px);
+        box-shadow: 0 6px 20px rgba(15, 76, 129, 0.3);
+        border-color: rgba(15, 76, 129, 0.3);
+        background: #ffffff;
+      }
+
+      .jsbiz-gov-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+
+      .jsbiz-gov-indicators {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding: 0 20px;
+      }
+
+      .jsbiz-gov-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .jsbiz-gov-dot.active {
+        background: #90caf9;
+        transform: scale(1.2);
+        box-shadow: 0 0 10px rgba(144, 202, 249, 0.5);
+      }
+
+      /* 반응형 */
+      @media (max-width: 968px) {
+        .jsbiz-fund-detail-title {
+          font-size: 36px;
+        }
+
+        .jsbiz-fund-card-header {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .jsbiz-fund-highlight-box {
+          width: 100%;
+          max-width: 200px;
+        }
+
+        .jsbiz-info-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .jsbiz-requirement-list {
+          grid-template-columns: 1fr;
+        }
+
+        .jsbiz-benefits-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .jsbiz-fund-detail-container {
+          padding: 60px 20px;
+        }
+
+        .jsbiz-fund-detail-title {
+          font-size: 28px;
+          word-break: keep-all;
+        }
+
+        .jsbiz-fund-tabs {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+          margin-bottom: 35px;
+        }
+
+        .jsbiz-tab-button {
+          padding: 12px 12px;
+          font-size: 14px;
+          justify-content: center;
+        }
+
+        .jsbiz-tab-icon {
+          width: 16px;
+          height: 16px;
+        }
+
+        .jsbiz-fund-card {
+          padding: 28px 20px;
+        }
+
+        .jsbiz-fund-name {
+          font-size: 24px;
+        }
+
+        .jsbiz-info-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+
+        .jsbiz-info-item {
+          padding: 16px 12px;
+        }
+
+        .jsbiz-benefits-grid {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .jsbiz-cta-content h2 {
+          font-size: 28px;
+          line-height: 1.4;
+          word-break: keep-all;
+        }
+
+        .jsbiz-cta-content p {
+          font-size: 16px;
+          word-break: keep-all;
+        }
+
+        .jsbiz-cta-buttons {
+          gap: 12px;
+        }
+
+        .jsbiz-cta-btn {
+          font-size: 15px;
+          padding: 16px 25px;
+          min-width: 160px;
+        }
+
+        .jsbiz-gov-section {
+          margin: 45px 0 0 0;
+          padding: 35px 0 0 0;
+        }
+
+        .jsbiz-gov-title {
+          font-size: 20px;
+          margin: 0 0 25px 0;
+        }
+
+        .jsbiz-gov-logo {
+          width: 150px;
+          height: 75px;
+          padding: 15px;
+        }
+
+        .jsbiz-gov-logos {
+          gap: 25px;
+          padding: 0 20px;
+          animation: infiniteRolling 60s linear infinite;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .jsbiz-fund-detail-container {
+          padding: 50px 15px;
+        }
+
+        .jsbiz-fund-detail-title {
+          font-size: 24px;
+        }
+
+        .jsbiz-apply-button {
+          font-size: 16px;
+          padding: 16px 36px;
+        }
+
+        .jsbiz-cta-container {
+          padding: 70px 15px 60px;
+        }
+
+        .jsbiz-cta-content h2 {
+          font-size: 24px;
+        }
+
+        .jsbiz-cta-content p {
+          font-size: 15px;
+        }
+
+        .jsbiz-cta-btn {
+          font-size: 14px;
+          padding: 14px 20px;
+          min-width: 140px;
+        }
+
+        .jsbiz-gov-logo {
+          width: 130px;
+          height: 65px;
+          padding: 12px;
+        }
+
+        .jsbiz-gov-logos {
+          gap: 15px;
+          padding: 0 15px;
+          animation: infiniteRolling 45s linear infinite;
+        }
+
+        .jsbiz-fund-hero-title {
+          font-size: 22px !important;
+        }
+
+        .jsbiz-cta-content h2 {
+          font-size: 20px;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .jsbiz-cta-container {
+          padding: 100px 40px 60px;
+        }
+
+        .jsbiz-fund-detail-container {
+          padding: 100px 40px 60px;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .jsbiz-cta-container {
+          padding: 120px 40px 60px;
+        }
+
+        .jsbiz-fund-detail-container {
+          padding: 120px 40px 60px;
+        }
+      }
+
+      .jsbiz-mobile-br {
+        display: none;
+      }
+
+      @media (max-width: 768px) {
+        .jsbiz-mobile-br {
+          display: inline;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================================================
+     HEADER
+     ================================================ -->
+    <header class="jsbiz-header">
+      <div class="jsbiz-header-container">
+        <div class="jsbiz-header-main">
+          <a href="index.html" class="jsbiz-logo">
+            <img
+              src="logo.png"
+              alt="JS기업지원센터"
+              class="jsbiz-logo-image"
+              data-image-id="logo"
+            />
+            <span class="jsbiz-logo-text"
+              ><span class="jsbiz-logo-title">기업지원센터</span></span
+            >
+          </a>
+
+          <nav class="jsbiz-nav">
+            <ul class="jsbiz-nav-list">
+              <li class="jsbiz-nav-item"><a href="index.html">홈</a></li>
+              <li class="jsbiz-nav-item">
+                <a href="company.html">회사소개</a>
+              </li>
+              <li class="jsbiz-nav-item">
+                <a href="process.html">진행과정</a>
+              </li>
+              <li class="jsbiz-nav-item">
+                <a href="fund.html" class="active">자금상담</a>
+              </li>
+              <li class="jsbiz-nav-item"><a href="pro.html">전문서비스</a></li>
+              <li class="jsbiz-nav-item">
+                <a href="mkt.html">온라인마케팅</a>
+              </li>
+            </ul>
+          </nav>
+
+          <button
+            class="jsbiz-mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="메뉴 열기"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="jsbiz-mobile-menu" id="jsbizMobileMenu">
+        <div class="jsbiz-mobile-menu-header">
+          <span class="jsbiz-mobile-menu-title">메뉴</span>
+          <button
+            class="jsbiz-mobile-menu-close"
+            onclick="toggleMobileMenu()"
+            aria-label="메뉴 닫기"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+              />
+            </svg>
+          </button>
+        </div>
+        <nav>
+          <ul class="jsbiz-mobile-nav-list">
+            <li class="jsbiz-mobile-nav-item">
+              <a href="index.html" onclick="toggleMobileMenu()">홈</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="company.html" onclick="toggleMobileMenu()">회사소개</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="process.html" onclick="toggleMobileMenu()">진행과정</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="fund.html" class="active" onclick="toggleMobileMenu()"
+                >자금상담</a
+              >
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="pro.html" onclick="toggleMobileMenu()">전문서비스</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="mkt.html" onclick="toggleMobileMenu()">온라인마케팅</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div
+        class="jsbiz-mobile-overlay"
+        id="jsbizMobileOverlay"
+        onclick="toggleMobileMenu()"
+      ></div>
+    </header>
+
+    <!-- ================================================
+     HERO SECTION (원본 그리드 레이아웃)
+     ================================================ -->
+    <style>
+      /* 자금상담 히어로 섹션 스타일 */
+      .jsbiz-fund-hero {
+        position: relative;
+        width: 100%;
+        background: url("images/hero-fund.png") center/cover no-repeat;
+        margin-top: 80px;
+      }
+
+      .jsbiz-fund-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          rgba(15, 76, 129, 0.88) 0%,
+          rgba(26, 115, 232, 0.8) 100%
+        );
+        z-index: 0;
+      }
+
+      .jsbiz-fund-hero-container {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 110px 20px 60px;
+      }
+
+      .jsbiz-fund-hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .jsbiz-fund-hero-text {
+        color: #ffffff;
+      }
+
+      .jsbiz-fund-hero-badge {
+        display: inline-block;
+        background: rgba(26, 115, 232, 0.2);
+        color: #90caf9;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border: 1px solid rgba(144, 202, 249, 0.4);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(26, 115, 232, 0.3);
+      }
+
+      .jsbiz-fund-hero-title {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 24px;
+        color: #ffffff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .jsbiz-fund-hero-title .highlight {
+        color: #90caf9;
+        text-shadow: 0 0 30px rgba(144, 202, 249, 0.8);
+      }
+
+      .jsbiz-fund-hero-description {
+        font-size: 20px;
+        line-height: 1.6;
+        margin-bottom: 40px;
+        color: rgba(255, 255, 255, 0.95);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .jsbiz-fund-hero-buttons {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .jsbiz-fund-hero-btn-primary {
+        background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+        color: #0f4c81;
+        padding: 18px 40px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+        border: none;
+      }
+
+      .jsbiz-fund-hero-btn-primary:hover {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        box-shadow: 0 6px 25px rgba(255, 255, 255, 0.4);
+        transform: translateY(-2px);
+      }
+
+      /* 모바일 요약 카드 - PC에서 숨김 */
+      .jsbiz-fund-mobile-summary {
+        display: none;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .jsbiz-fund-summary-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        text-align: center;
+      }
+
+      .jsbiz-fund-stat-item {
+        color: #ffffff;
+        padding: 0 12px;
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .jsbiz-fund-stat-item:last-child {
+        border-right: none;
+      }
+
+      .jsbiz-fund-stat-number {
+        font-size: 22px;
+        font-weight: 700;
+        color: #90caf9;
+        margin-bottom: 4px;
+        text-shadow: 0 0 15px rgba(144, 202, 249, 0.8);
+      }
+
+      .jsbiz-fund-stat-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+      }
+
+      /* 히어로 카드 그리드 */
+      .jsbiz-fund-hero-visual {
+        position: relative;
+      }
+
+      .jsbiz-fund-hero-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .jsbiz-fund-hero-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow:
+          0 4px 20px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .jsbiz-fund-hero-card:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-4px);
+        border-color: rgba(144, 202, 249, 0.5);
+        box-shadow:
+          0 8px 30px rgba(26, 115, 232, 0.3),
+          0 0 40px rgba(26, 115, 232, 0.2);
+      }
+
+      .jsbiz-fund-hero-card-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #0f4c81 0%, #1a73e8 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(15, 76, 129, 0.4);
+      }
+
+      .jsbiz-fund-hero-card-icon svg {
+        width: 30px;
+        height: 30px;
+        fill: #ffffff;
+      }
+
+      .jsbiz-fund-hero-card-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .jsbiz-fund-hero-card-desc {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.5;
+        margin-bottom: 20px;
+      }
+
+      .jsbiz-fund-hero-card-amount {
+        font-size: 24px;
+        font-weight: 700;
+        color: #90caf9;
+        margin-bottom: 8px;
+        text-shadow: 0 0 15px rgba(144, 202, 249, 0.6);
+      }
+
+      .jsbiz-fund-hero-card-rate {
+        font-size: 18px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      /* 반응형 - 태블릿 */
+      @media (min-width: 768px) {
+        .jsbiz-fund-hero-container {
+          padding: 100px 40px 60px;
+        }
+      }
+
+      /* 반응형 - 데스크톱 */
+      @media (min-width: 1024px) {
+        .jsbiz-fund-hero-container {
+          padding: 120px 40px 60px;
+        }
+      }
+
+      /* 반응형 - 968px 이하 */
+      @media (max-width: 968px) {
+        .jsbiz-fund-hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 40px;
+        }
+
+        .jsbiz-fund-hero-title {
+          font-size: 38px;
+        }
+
+        .jsbiz-fund-hero-buttons {
+          justify-content: center;
+        }
+      }
+
+      /* 반응형 - 모바일 */
+      @media (max-width: 768px) {
+        .jsbiz-fund-hero-container {
+          padding: 110px 20px 60px;
+        }
+
+        .jsbiz-fund-hero-badge {
+          font-size: 12px;
+          padding: 6px 16px;
+          margin-bottom: 16px;
+        }
+
+        .jsbiz-fund-hero-title {
+          font-size: 28px;
+          line-height: 1.4;
+          margin-bottom: 16px;
+          word-break: keep-all;
+        }
+
+        .jsbiz-fund-hero-description {
+          font-size: 16px;
+          line-height: 1.6;
+          margin-bottom: 28px;
+          word-break: keep-all;
+        }
+
+        .jsbiz-fund-mobile-br {
+          display: block;
+        }
+
+        .jsbiz-fund-hero-buttons {
+          gap: 12px;
+          margin-bottom: 24px;
+        }
+
+        .jsbiz-fund-hero-btn-primary {
+          font-size: 16px;
+          padding: 14px 28px;
+        }
+
+        /* 모바일 요약 카드 표시 */
+        .jsbiz-fund-mobile-summary {
+          display: block;
+        }
+
+        .jsbiz-fund-hero-cards {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        .jsbiz-fund-hero-card {
+          padding: 20px 16px;
+          min-height: 180px;
+        }
+
+        .jsbiz-fund-hero-card-icon {
+          width: 48px;
+          height: 48px;
+          margin-bottom: 12px;
+        }
+
+        .jsbiz-fund-hero-card-icon svg {
+          width: 24px;
+          height: 24px;
+        }
+
+        .jsbiz-fund-hero-card-title {
+          font-size: 16px;
+          margin-bottom: 6px;
+        }
+
+        .jsbiz-fund-hero-card-desc {
+          font-size: 13px;
+          margin-bottom: 12px;
+        }
+
+        .jsbiz-fund-hero-card-amount {
+          font-size: 18px;
+          margin-bottom: 4px;
+        }
+
+        .jsbiz-fund-hero-card-rate {
+          font-size: 14px;
+        }
+      }
+
+      /* 480px 이하 모바일 */
+      @media (max-width: 480px) {
+        .jsbiz-fund-hero-container {
+          padding: 100px 15px 60px;
+        }
+
+        .jsbiz-fund-hero-title {
+          font-size: 24px;
+        }
+
+        .jsbiz-fund-hero-description {
+          font-size: 15px;
+        }
+
+        .jsbiz-fund-hero-btn-primary {
+          font-size: 15px;
+          padding: 12px 24px;
+        }
+      }
+    </style>
+
+    <style>
+      /* ================================================
+   WIZARD FORM STYLES
+   ================================================ */
+
+      /* Wizard Progress Bar */
+      .jsbiz-wizard-progress {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 32px;
+        padding: 0 8px;
+      }
+
+      .jsbiz-wizard-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        cursor: default;
+      }
+
+      .jsbiz-wizard-step-number {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        color: #9e9e9e;
+        font-size: 15px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          background 0.3s,
+          color 0.3s,
+          box-shadow 0.3s;
+      }
+
+      .jsbiz-wizard-step-label {
+        font-size: 12px;
+        font-weight: 500;
+        color: #9e9e9e;
+        white-space: nowrap;
+        transition: color 0.3s;
+      }
+
+      .jsbiz-wizard-step.active .jsbiz-wizard-step-number {
+        background: linear-gradient(135deg, #0f4c81 0%, #1a73e8 100%);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(26, 115, 232, 0.4);
+      }
+
+      .jsbiz-wizard-step.active .jsbiz-wizard-step-label {
+        color: #1a73e8;
+        font-weight: 600;
+      }
+
+      .jsbiz-wizard-step.done .jsbiz-wizard-step-number {
+        background: #1a73e8;
+        color: #ffffff;
+      }
+
+      .jsbiz-wizard-step.done .jsbiz-wizard-step-label {
+        color: #1a73e8;
+      }
+
+      .jsbiz-wizard-step-line {
+        flex: 1;
+        height: 2px;
+        background: #e0e0e0;
+        margin: 0 8px;
+        margin-bottom: 20px;
+        transition: background 0.3s;
+        min-width: 32px;
+      }
+
+      .jsbiz-wizard-step-line.done {
+        background: #1a73e8;
+      }
+
+      /* Mobile Summary Box */
+      .jsbiz-mobile-summary {
+        display: none;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-left: 3px solid #10b981;
+        border-radius: 8px;
+        padding: 10px 12px;
+        margin-bottom: 14px;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .jsbiz-mobile-summary-icon {
+        width: 20px;
+        height: 20px;
+        background: #10b981;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 11px;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .jsbiz-mobile-summary-text {
+        font-size: 12px;
+        color: #475569;
+        line-height: 1.6;
+        word-break: keep-all;
+      }
+      .jsbiz-mobile-summary-text strong {
+        color: #1e293b;
+      }
+      @media (min-width: 768px) {
+        .jsbiz-mobile-summary {
+          display: none !important;
+        }
+      }
+
+      /* Wizard Panels */
+      .jsbiz-wizard-panel {
+        display: none;
+      }
+
+      .jsbiz-wizard-panel.active {
+        display: block;
+      }
+
+      /* Wizard Buttons */
+      .jsbiz-wizard-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: flex-end;
+        margin-top: 24px;
+      }
+
+      .jsbiz-wizard-btn {
+        padding: 12px 28px;
+        border-radius: 8px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: all 0.2s;
+      }
+
+      .jsbiz-wizard-btn-prev {
+        background: #f5f5f5;
+        color: #555;
+        border: 1px solid #ddd;
+      }
+
+      .jsbiz-wizard-btn-prev:hover {
+        background: #e8e8e8;
+        color: #333;
+      }
+
+      .jsbiz-wizard-btn-next {
+        background: linear-gradient(135deg, #0f4c81 0%, #1a73e8 100%);
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+      }
+
+      .jsbiz-wizard-btn-next:hover {
+        background: linear-gradient(135deg, #0a3660 0%, #1565c0 100%);
+        box-shadow: 0 6px 16px rgba(26, 115, 232, 0.45);
+        transform: translateY(-1px);
+      }
+
+      /* Step 3 submit button alignment */
+      .jsbiz-wizard-panel[data-step="3"] .jsbiz-wizard-buttons {
+        align-items: center;
+      }
+
+      /* Mobile responsive */
+      @media (max-width: 480px) {
+        .jsbiz-wizard-progress {
+          margin-bottom: 24px;
+        }
+
+        .jsbiz-wizard-step-number {
+          width: 30px;
+          height: 30px;
+          font-size: 13px;
+        }
+
+        .jsbiz-wizard-step-label {
+          font-size: 11px;
+        }
+
+        .jsbiz-wizard-step-line {
+          min-width: 20px;
+        }
+
+        .jsbiz-wizard-btn {
+          padding: 10px 20px;
+          font-size: 14px;
+        }
+
+        .jsbiz-wizard-buttons {
+          flex-direction: column-reverse;
+          gap: 8px;
+        }
+
+        .jsbiz-wizard-btn,
+        .jsbiz-wizard-buttons .jsbiz-submit-button {
+          width: 100%;
+          text-align: center;
+        }
+      }
+    </style>
+
+    <section class="jsbiz-fund-hero">
+      <div class="jsbiz-fund-hero-container">
+        <div class="jsbiz-fund-hero-content">
+          <div class="jsbiz-fund-hero-text">
+            <span class="jsbiz-fund-hero-badge"
+              >JS기업지원센터 자금확보 솔루션</span
+            >
+            <h1 class="jsbiz-fund-hero-title">
+              기업심사관이 직접 설계하는<br />
+              <span class="highlight"
+                >중소기업·소상공인<br class="jsbiz-mobile-br" />
+                맞춤 자금확보 전략</span
+              >
+            </h1>
+            <p class="jsbiz-fund-hero-description">
+              정부정책자금부터 정부지원자금까지,<br
+                class="jsbiz-fund-mobile-br"
+              />
+              경영컨설팅 전문가가 직접 파악하고<br />
+              대표자가 직접 신청할 수 있도록<br class="jsbiz-fund-mobile-br" />
+              체계적으로 지원합니다
+            </p>
+            <div class="jsbiz-fund-hero-buttons">
+              <a
+                href="#form"
+                class="jsbiz-fund-hero-btn-primary"
+                onclick="scrollToForm(event)"
+              >
+                무료 심사 신청하기
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- 모바일 요약 카드 -->
+          <div class="jsbiz-fund-mobile-summary">
+            <div class="jsbiz-fund-summary-stats">
+              <div class="jsbiz-fund-stat-item">
+                <div class="jsbiz-fund-stat-number">심사관</div>
+                <div class="jsbiz-fund-stat-label">전문 코칭</div>
+              </div>
+              <div class="jsbiz-fund-stat-item">
+                <div class="jsbiz-fund-stat-number">1:1</div>
+                <div class="jsbiz-fund-stat-label">맞춤 파악</div>
+              </div>
+              <div class="jsbiz-fund-stat-item">
+                <div class="jsbiz-fund-stat-number">직접</div>
+                <div class="jsbiz-fund-stat-label">신청 지원</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jsbiz-fund-hero-visual">
+            <div class="jsbiz-fund-hero-cards">
+              <div class="jsbiz-fund-hero-card">
+                <div class="jsbiz-fund-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-fund-hero-card-title">기업자금</h3>
+                <p class="jsbiz-fund-hero-card-desc">창업·운전·시설자금 지원</p>
+                <div class="jsbiz-fund-hero-card-amount">최대 70억원</div>
+                <div class="jsbiz-fund-hero-card-rate">연 2.99%~</div>
+              </div>
+
+              <div class="jsbiz-fund-hero-card">
+                <div class="jsbiz-fund-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-fund-hero-card-title">정부지원자금</h3>
+                <p class="jsbiz-fund-hero-card-desc">중진공·소진공 지원</p>
+                <div class="jsbiz-fund-hero-card-amount">최대 60억원</div>
+                <div class="jsbiz-fund-hero-card-rate">연 2.99%~</div>
+              </div>
+
+              <div class="jsbiz-fund-hero-card">
+                <div class="jsbiz-fund-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-fund-hero-card-title">보증서발급</h3>
+                <p class="jsbiz-fund-hero-card-desc">신용·기술보증서</p>
+                <div class="jsbiz-fund-hero-card-amount">최대 30억원</div>
+                <div class="jsbiz-fund-hero-card-rate">기관별 안내</div>
+              </div>
+
+              <div class="jsbiz-fund-hero-card">
+                <div class="jsbiz-fund-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1.4c0-2 4-3.1 6-3.1s6 1.1 6 3.1V19z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-fund-hero-card-title">맞춤 컨설팅</h3>
+                <p class="jsbiz-fund-hero-card-desc">대표자 역량 파악</p>
+                <div class="jsbiz-fund-hero-card-amount">무료 심사</div>
+                <div class="jsbiz-fund-hero-card-rate">1:1 전문가</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+     FUND DETAIL TAB SECTION
+     ================================================ -->
+    <section class="jsbiz-fund-detail-section" id="fund-detail">
+      <div class="jsbiz-fund-detail-container">
+        <div class="jsbiz-fund-detail-header">
+          <span class="jsbiz-fund-detail-badge"
+            >JS기업지원센터 자금확보 솔루션</span
+          >
+          <h2 class="jsbiz-fund-detail-title">
+            중소기업·소상공인 대표님 맞춤 정부정책자금 안내
+          </h2>
+          <p class="jsbiz-fund-detail-desc">
+            정부정책자금부터 정부지원자금까지,<br class="jsbiz-mobile-br" />
+            기업심사관의 전문 경영컨설팅으로<br />
+            대표님께 최적화된 자금확보 솔루션을 제공합니다
+          </p>
+        </div>
+
+        <!-- 탭 네비게이션 -->
+        <div class="jsbiz-fund-tabs">
+          <button
+            class="jsbiz-tab-button active"
+            onclick="showFundTab('policy')"
+          >
+            <svg class="jsbiz-tab-icon" viewBox="0 0 24 24">
+              <path
+                d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm6 12H6v-1.4c0-2 4-3.1 6-3.1s6 1.1 6 3.1V19z"
+              />
+            </svg>
+            기업자금
+          </button>
+          <button class="jsbiz-tab-button" onclick="showFundTab('loan')">
+            <svg class="jsbiz-tab-icon" viewBox="0 0 24 24">
+              <path
+                d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"
+              />
+            </svg>
+            정부지원자금
+          </button>
+          <button class="jsbiz-tab-button" onclick="showFundTab('guarantee')">
+            <svg class="jsbiz-tab-icon" viewBox="0 0 24 24">
+              <path
+                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"
+              />
+            </svg>
+            보증서발급
+          </button>
+          <button class="jsbiz-tab-button" onclick="showFundTab('consulting')">
+            <svg class="jsbiz-tab-icon" viewBox="0 0 24 24">
+              <path
+                d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM9 8H7v2h2V8zm0 3H7v2h2v-2zm0 3H7v2h2v-2zm4-6h-2v2h2V8zm0 3h-2v2h2v-2zm0 3h-2v2h2v-2zm4-6h-2v2h2V8zm0 3h-2v2h2v-2zm0 3h-2v2h2v-2z"
+              />
+            </svg>
+            맞춤 컨설팅
+          </button>
+        </div>
+
+        <!-- 기업자금 -->
+        <div id="policy" class="jsbiz-tab-content active">
+          <div class="jsbiz-fund-card">
+            <div class="jsbiz-fund-card-header">
+              <div class="jsbiz-fund-title-area">
+                <h3 class="jsbiz-fund-name">중소기업 기업자금 확보 지원</h3>
+                <p class="jsbiz-fund-summary">
+                  창업·운전·시설자금 등<br class="jsbiz-mobile-br" />
+                  사업 성장 단계별 맞춤 경영컨설팅으로 자금확보 지원
+                </p>
+              </div>
+              <div class="jsbiz-fund-highlight-box">
+                <div class="jsbiz-highlight-label">최대 지원</div>
+                <div class="jsbiz-highlight-value">60억원</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-info-grid">
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">이율</div>
+                <div class="jsbiz-info-value">2.99%~</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">한도</div>
+                <div class="jsbiz-info-value">최대 60억</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">기간</div>
+                <div class="jsbiz-info-value">최장 15년</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">거치</div>
+                <div class="jsbiz-info-value">5년 가능</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                </div>
+                신청 대상
+              </h4>
+              <ul class="jsbiz-requirement-list">
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >창업·운전·시설 자금이 필요한 대표님</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >중소·중견 규모 사업자</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >정상 영업활동 중인 사업자</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >사업계획서 제출 가능한 대표님</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                    />
+                  </svg>
+                </div>
+                지원 서비스
+              </h4>
+              <div class="jsbiz-benefits-grid">
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">맞춤 자금 매칭</h5>
+                  <p class="jsbiz-benefit-desc">
+                    중소기업 상황별 최적 정책자금 안내
+                  </p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">직접 작성 코칭</h5>
+                  <p class="jsbiz-benefit-desc">
+                    자금확보 사업계획서 핵심 포인트 안내
+                  </p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">확보 가능성 향상</h5>
+                  <p class="jsbiz-benefit-desc">
+                    경영컨설팅 전문가 코칭으로 심사 대비
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="jsbiz-apply-section">
+              <a
+                href="#form"
+                class="jsbiz-apply-button"
+                onclick="scrollToForm(event)"
+              >
+                무료 심사 신청하기
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 정부지원자금 -->
+        <div id="loan" class="jsbiz-tab-content">
+          <div class="jsbiz-fund-card">
+            <div class="jsbiz-fund-card-header">
+              <div class="jsbiz-fund-title-area">
+                <h3 class="jsbiz-fund-name">
+                  중소기업·소상공인 정부지원자금 확보 안내
+                </h3>
+                <p class="jsbiz-fund-summary">
+                  중소벤처기업부·소상공인시장진흥공단 등<br
+                    class="jsbiz-mobile-br"
+                  />
+                  정부정책자금 확보 경영컨설팅 지원
+                </p>
+              </div>
+              <div class="jsbiz-fund-highlight-box">
+                <div class="jsbiz-highlight-label">최대 지원</div>
+                <div class="jsbiz-highlight-value">60억원</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-info-grid">
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">이율</div>
+                <div class="jsbiz-info-value">2.99%~</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">한도</div>
+                <div class="jsbiz-info-value">최대 60억</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">기간</div>
+                <div class="jsbiz-info-value">최장 15년</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">거치</div>
+                <div class="jsbiz-info-value">5년 가능</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                </div>
+                신청 대상
+              </h4>
+              <ul class="jsbiz-requirement-list">
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >중소기업·소상공인 대표님</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >창업·성장·재도약 단계 사업자</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >정상 영업활동 중인 사업자</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >사업계획서 제출 가능한 대표님</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                    />
+                  </svg>
+                </div>
+                지원 서비스
+              </h4>
+              <div class="jsbiz-benefits-grid">
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">정부지원자금 매칭</h5>
+                  <p class="jsbiz-benefit-desc">정부정책자금 적합 사업 안내</p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">신청서류 코칭</h5>
+                  <p class="jsbiz-benefit-desc">
+                    자금확보 사업계획서 핵심 안내
+                  </p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">확보 가능성 향상</h5>
+                  <p class="jsbiz-benefit-desc">
+                    경영컨설팅 전문가 코칭으로 심사 대비
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="jsbiz-apply-section">
+              <a
+                href="#form"
+                class="jsbiz-apply-button"
+                onclick="scrollToForm(event)"
+              >
+                무료 심사 신청하기
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 보증서발급 -->
+        <div id="guarantee" class="jsbiz-tab-content">
+          <div class="jsbiz-fund-card">
+            <div class="jsbiz-fund-card-header">
+              <div class="jsbiz-fund-title-area">
+                <h3 class="jsbiz-fund-name">
+                  중소기업·소상공인 신용보증서 발급 안내
+                </h3>
+                <p class="jsbiz-fund-summary">
+                  신용보증재단·기술보증기금 등<br class="jsbiz-mobile-br" />
+                  정부지원 보증기관 연계 자금확보 안내
+                </p>
+              </div>
+              <div class="jsbiz-fund-highlight-box">
+                <div class="jsbiz-highlight-label">보증한도</div>
+                <div class="jsbiz-highlight-value">30억원</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-info-grid">
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">보증료</div>
+                <div class="jsbiz-info-value">0.5%~</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">보증비율</div>
+                <div class="jsbiz-info-value">85%~95%</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">기간</div>
+                <div class="jsbiz-info-value">최장 10년</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">심사</div>
+                <div class="jsbiz-info-value">3~10일</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                </div>
+                신청 대상
+              </h4>
+              <ul class="jsbiz-requirement-list">
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text">담보 부족한 대표님</span>
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >창업 및 성장단계 사업자</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >기술력·성장성 보유 사업자</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >정상 운영 중인 사업자</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                    />
+                  </svg>
+                </div>
+                지원 서비스
+              </h4>
+              <div class="jsbiz-benefits-grid">
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">보증기관 매칭</h5>
+                  <p class="jsbiz-benefit-desc">
+                    중소기업·소상공인 보증기관 정보 안내
+                  </p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">서류 준비 코칭</h5>
+                  <p class="jsbiz-benefit-desc">
+                    자금확보 사업 현황 자료 작성 안내
+                  </p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">심사 대비 코칭</h5>
+                  <p class="jsbiz-benefit-desc">
+                    경영컨설팅 전문가 코칭으로 확보 가능성 향상
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="jsbiz-apply-section">
+              <a
+                href="#form"
+                class="jsbiz-apply-button"
+                onclick="scrollToForm(event)"
+              >
+                무료 심사 신청하기
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 맞춤 컨설팅 -->
+        <div id="consulting" class="jsbiz-tab-content">
+          <div class="jsbiz-fund-card">
+            <div class="jsbiz-fund-card-header">
+              <div class="jsbiz-fund-title-area">
+                <h3 class="jsbiz-fund-name">
+                  중소기업·소상공인 정부정책자금 경영컨설팅
+                </h3>
+                <p class="jsbiz-fund-summary">
+                  대표님 맞춤형 정부지원자금 확보 전략<br
+                    class="jsbiz-mobile-br"
+                  />
+                  수립부터 실행까지 전문 경영컨설팅 토탈 솔루션
+                </p>
+              </div>
+              <div class="jsbiz-fund-highlight-box">
+                <div class="jsbiz-highlight-label">직접 작성</div>
+                <div class="jsbiz-highlight-value">100%</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-info-grid">
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">무료심사</div>
+                <div class="jsbiz-info-value">무료</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">소요기간</div>
+                <div class="jsbiz-info-value">1~3개월</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">성공보수</div>
+                <div class="jsbiz-info-value">자금집행 시</div>
+              </div>
+              <div class="jsbiz-info-item">
+                <div class="jsbiz-info-label">사후관리</div>
+                <div class="jsbiz-info-value">지속지원</div>
+              </div>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                </div>
+                컨설팅 대상
+              </h4>
+              <ul class="jsbiz-requirement-list">
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >자금확보 방법을 모르는 대표님</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >직접 작성하고 싶은 대표님</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >최적 조건을 찾고 싶은 대표님</span
+                  >
+                </li>
+                <li class="jsbiz-requirement-item">
+                  <svg class="jsbiz-check-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"
+                    />
+                  </svg>
+                  <span class="jsbiz-requirement-text"
+                    >확보 가능성을 높이고 싶은 대표님</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div class="jsbiz-requirements-section">
+              <h4 class="jsbiz-section-subtitle">
+                <div class="jsbiz-section-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
+                    />
+                  </svg>
+                </div>
+                컨설팅 서비스
+              </h4>
+              <div class="jsbiz-benefits-grid">
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">자금 현황 파악</h5>
+                  <p class="jsbiz-benefit-desc">
+                    경영컨설팅 기반 정부정책자금 최적 설계
+                  </p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">직접 작성 가이드</h5>
+                  <p class="jsbiz-benefit-desc">
+                    자금확보 사업계획서 단계별 코칭
+                  </p>
+                </div>
+                <div class="jsbiz-benefit-card">
+                  <h5 class="jsbiz-benefit-title">실행 및 사후관리</h5>
+                  <p class="jsbiz-benefit-desc">
+                    정부지원자금 집행·상환 사후관리 지원
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="jsbiz-apply-section">
+              <a
+                href="#form"
+                class="jsbiz-apply-button"
+                onclick="scrollToForm(event)"
+              >
+                무료 심사 신청하기
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+     FORM SECTION
+     ================================================ -->
+    <section class="jsbiz-form-section" id="form">
+      <div class="jsbiz-form-container">
+        <div class="jsbiz-form-wrapper">
+          <!-- Left: Image -->
+          <div class="jsbiz-form-image">
+            <img
+              src="images/form-side.png"
+              alt="JS기업지원센터 정부정책자금 자금상담"
+            />
+            <div class="jsbiz-form-image-overlay">
+              <h3 class="jsbiz-form-image-title">
+                경영컨설팅 전문가와 함께<br />
+                정부정책자금 확보의 새 길을 열어보세요
+              </h3>
+              <p class="jsbiz-form-image-text">
+                중소기업·소상공인의 성장 가능성을<br />
+                체계적으로 지원합니다
+              </p>
+              <p
+                class="jsbiz-form-image-text"
+                style="margin-top: 20px; font-size: 12px; opacity: 0.8"
+              >
+                ※ 기업대출알선 서비스가 아닙니다
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Wizard Form -->
+          <div class="jsbiz-form-area">
+            <div class="jsbiz-form-header">
+              <h3 class="jsbiz-form-title">
+                정부정책자금·정부지원자금<br class="jsbiz-mobile-br" />
+                자금확보 무료 심사 신청
+              </h3>
+              <p class="jsbiz-form-subtitle">
+                기본 정보 입력 후 중소기업·소상공인<br
+                  class="jsbiz-mobile-br"
+                />
+                맞춤 경영컨설팅 상담을 받아보세요
+              </p>
+            </div>
+
+            <!-- Wizard Progress -->
+            <div class="jsbiz-wizard-progress">
+              <div class="jsbiz-wizard-step active" data-step="1">
+                <div class="jsbiz-wizard-step-number">1</div>
+                <div class="jsbiz-wizard-step-label">기업 정보</div>
+              </div>
+              <div class="jsbiz-wizard-step-line"></div>
+              <div class="jsbiz-wizard-step" data-step="2">
+                <div class="jsbiz-wizard-step-number">2</div>
+                <div class="jsbiz-wizard-step-label">자금 정보</div>
+              </div>
+              <div class="jsbiz-wizard-step-line"></div>
+              <div class="jsbiz-wizard-step" data-step="3">
+                <div class="jsbiz-wizard-step-number">3</div>
+                <div class="jsbiz-wizard-step-label">연락처·문의</div>
+              </div>
+            </div>
+
+            <form id="consultForm" onsubmit="handleSubmit(event)">
+              <!-- Mobile Summary (모바일 이전 스텝 요약) -->
+              <div
+                class="jsbiz-mobile-summary"
+                id="mobileSummary"
+                style="display: none"
+              >
+                <div class="jsbiz-mobile-summary-icon">✓</div>
+                <div
+                  class="jsbiz-mobile-summary-text"
+                  id="mobileSummaryText"
+                ></div>
+              </div>
+
+              <!-- Step 1: 기업 정보 -->
+              <div class="jsbiz-wizard-panel active" data-step="1">
+                <div class="jsbiz-form-row">
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label"
+                      >기업명 <span class="jsbiz-required">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="jsbiz-form-control"
+                      name="company"
+                      required
+                    />
+                  </div>
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label"
+                      >사업자번호 <span class="jsbiz-required">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="jsbiz-form-control"
+                      name="bizno"
+                      placeholder="000-00-00000"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="jsbiz-form-row">
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label">업종</label>
+                    <select class="jsbiz-form-control" name="industry">
+                      <option value="">선택하세요</option>
+                      <option value="제조업">제조업</option>
+                      <option value="도소매업">도소매업</option>
+                      <option value="서비스업">서비스업</option>
+                      <option value="건설업">건설업</option>
+                      <option value="IT/소프트웨어">IT/소프트웨어</option>
+                      <option value="기타">기타</option>
+                    </select>
+                  </div>
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label">설립연도</label>
+                    <input
+                      type="text"
+                      class="jsbiz-form-control"
+                      name="founded"
+                      placeholder="2020"
+                    />
+                  </div>
+                </div>
+                <div class="jsbiz-wizard-buttons">
+                  <button
+                    type="button"
+                    class="jsbiz-wizard-btn jsbiz-wizard-btn-next"
+                    onclick="wizardNext()"
+                  >
+                    다음 →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 2: 자금 정보 -->
+              <div class="jsbiz-wizard-panel" data-step="2">
+                <div class="jsbiz-form-row full">
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label">필요 자금 규모</label>
+                    <select class="jsbiz-form-control" name="amount">
+                      <option value="">선택하세요</option>
+                      <option value="5천만원 이하">5천만원 이하</option>
+                      <option value="5천만원~1억원">5천만원 ~ 1억원</option>
+                      <option value="1억원~3억원">1억원 ~ 3억원</option>
+                      <option value="3억원~5억원">3억원 ~ 5억원</option>
+                      <option value="5억원~10억원">5억원 ~ 10억원</option>
+                      <option value="10억원 이상">10억원 이상</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="jsbiz-fund-type-group">
+                  <label class="jsbiz-fund-type-label"
+                    >지원받고 싶은 자금 종류 (복수 선택 가능)</label
+                  >
+                  <div class="jsbiz-fund-type-options">
+                    <div class="jsbiz-fund-type-option">
+                      <input
+                        type="checkbox"
+                        id="fund1"
+                        name="fundType"
+                        value="창업자금"
+                      />
+                      <label for="fund1">창업자금</label>
+                    </div>
+                    <div class="jsbiz-fund-type-option">
+                      <input
+                        type="checkbox"
+                        id="fund2"
+                        name="fundType"
+                        value="운전자금"
+                      />
+                      <label for="fund2">운전자금</label>
+                    </div>
+                    <div class="jsbiz-fund-type-option">
+                      <input
+                        type="checkbox"
+                        id="fund3"
+                        name="fundType"
+                        value="시설자금"
+                      />
+                      <label for="fund3">시설자금</label>
+                    </div>
+                    <div class="jsbiz-fund-type-option">
+                      <input
+                        type="checkbox"
+                        id="fund4"
+                        name="fundType"
+                        value="기타자금"
+                      />
+                      <label for="fund4">기타자금</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="jsbiz-wizard-buttons">
+                  <button
+                    type="button"
+                    class="jsbiz-wizard-btn jsbiz-wizard-btn-prev"
+                    onclick="wizardPrev()"
+                  >
+                    ← 이전
+                  </button>
+                  <button
+                    type="button"
+                    class="jsbiz-wizard-btn jsbiz-wizard-btn-next"
+                    onclick="wizardNext()"
+                  >
+                    다음 →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3: 연락처 & 문의 -->
+              <div class="jsbiz-wizard-panel" data-step="3">
+                <div class="jsbiz-form-row">
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label"
+                      >대표자명 <span class="jsbiz-required">*</span></label
+                    >
+                    <input
+                      type="text"
+                      class="jsbiz-form-control"
+                      name="name"
+                      required
+                    />
+                  </div>
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label"
+                      >연락처 <span class="jsbiz-required">*</span></label
+                    >
+                    <input
+                      type="tel"
+                      class="jsbiz-form-control"
+                      name="phone"
+                      placeholder="010-0000-0000"
+                      required
+                    />
+                  </div>
+                </div>
+                <div class="jsbiz-form-row">
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label"
+                      >이메일 <span class="jsbiz-required">*</span></label
+                    >
+                    <input
+                      type="email"
+                      class="jsbiz-form-control"
+                      name="email"
+                      required
+                    />
+                  </div>
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label"
+                      >통화 가능 시간
+                      <span class="jsbiz-required">*</span></label
+                    >
+                    <select
+                      class="jsbiz-form-control"
+                      name="consultTime"
+                      required
+                    >
+                      <option value="">선택하세요</option>
+                      <option value="09:00-10:00">오전 09:00 - 10:00</option>
+                      <option value="10:00-11:00">오전 10:00 - 11:00</option>
+                      <option value="11:00-12:00">오전 11:00 - 12:00</option>
+                      <option value="14:00-15:00">오후 14:00 - 15:00</option>
+                      <option value="15:00-16:00">오후 15:00 - 16:00</option>
+                      <option value="16:00-17:00">오후 16:00 - 17:00</option>
+                      <option value="17:00-18:00">오후 17:00 - 18:00</option>
+                      <option value="18:00-19:00">오후 18:00 - 19:00</option>
+                      <option value="언제나가능">언제나 가능</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="jsbiz-form-row full">
+                  <div class="jsbiz-form-group">
+                    <label class="jsbiz-form-label">문의사항</label>
+                    <textarea
+                      class="jsbiz-form-control"
+                      name="message"
+                      placeholder="필요하신 자금의 용도나 현재 경영 상황 등을 간략히 적어주세요"
+                    ></textarea>
+                  </div>
+                </div>
+
+                <!-- Privacy -->
+                <div class="jsbiz-privacy-section">
+                  <h4 class="jsbiz-privacy-title">개인정보 수집·이용 동의</h4>
+                  <div class="jsbiz-privacy-checkbox">
+                    <input
+                      type="checkbox"
+                      id="privacy"
+                      name="privacy"
+                      required
+                    />
+                    <label for="privacy"
+                      >개인정보 수집·이용에 동의합니다
+                      <span class="jsbiz-required">*</span><br />
+                      <span
+                        class="jsbiz-privacy-detail-link"
+                        onclick="togglePrivacyDetail()"
+                        >*내용보기</span
+                      ></label
+                    >
+                  </div>
+                  <div class="jsbiz-privacy-content" id="privacyContent">
+                    <p>
+                      1. 수집항목: 기업명, 사업자번호, 대표자명, 연락처, 이메일,
+                      문의내용
+                    </p>
+                    <p>2. 수집목적: 자금확보 상담 및 지원 서비스 제공</p>
+                    <p>3. 보유기간: 서비스 종료 후 3년</p>
+                    <p>4. 동의 거부 시 서비스 이용이 제한될 수 있습니다.</p>
+                  </div>
+                </div>
+
+                <!-- Messages -->
+                <div class="jsbiz-message-box success" id="successMessage">
+                  ✅ 심사 신청이 성공적으로 완료되었습니다!
+                </div>
+                <div class="jsbiz-message-box error" id="errorMessage">
+                  ❌ 신청 처리 중 문제가 발생했습니다. 다시 시도해주세요.
+                </div>
+
+                <div class="jsbiz-wizard-buttons">
+                  <button
+                    type="button"
+                    class="jsbiz-wizard-btn jsbiz-wizard-btn-prev"
+                    onclick="wizardPrev()"
+                  >
+                    ← 이전
+                  </button>
+                  <button
+                    type="submit"
+                    class="jsbiz-submit-button"
+                    id="submitButton"
+                  >
+                    상담 신청
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: Summary Panel -->
+          <div class="jsbiz-form-summary">
+            <div class="jsbiz-form-summary-title">입력 정보 확인</div>
+
+            <div class="jsbiz-summary-section">
+              <div class="jsbiz-summary-section-header">
+                <span class="jsbiz-summary-badge">1</span> 기업 정보
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">기업명</span>
+                <span class="jsbiz-summary-value empty" id="sum-company"
+                  >미입력</span
+                >
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">사업자번호</span>
+                <span class="jsbiz-summary-value empty" id="sum-bizno"
+                  >미입력</span
+                >
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">업종</span>
+                <span class="jsbiz-summary-value empty" id="sum-industry"
+                  >미선택</span
+                >
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">설립연도</span>
+                <span class="jsbiz-summary-value empty" id="sum-founded"
+                  >미입력</span
+                >
+              </div>
+            </div>
+
+            <div class="jsbiz-summary-section">
+              <div class="jsbiz-summary-section-header">
+                <span class="jsbiz-summary-badge">2</span> 자금 정보
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">자금 규모</span>
+                <span class="jsbiz-summary-value empty" id="sum-amount"
+                  >미선택</span
+                >
+              </div>
+              <div
+                id="sum-fundType"
+                class="jsbiz-summary-tags"
+                style="margin-top: 6px"
+              ></div>
+            </div>
+
+            <div class="jsbiz-summary-section">
+              <div class="jsbiz-summary-section-header">
+                <span class="jsbiz-summary-badge">3</span> 연락처
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">대표자</span>
+                <span class="jsbiz-summary-value empty" id="sum-name"
+                  >미입력</span
+                >
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">연락처</span>
+                <span class="jsbiz-summary-value empty" id="sum-phone"
+                  >미입력</span
+                >
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">이메일</span>
+                <span class="jsbiz-summary-value empty" id="sum-email"
+                  >미입력</span
+                >
+              </div>
+              <div class="jsbiz-summary-row">
+                <span class="jsbiz-summary-label">통화시간</span>
+                <span class="jsbiz-summary-value empty" id="sum-consultTime"
+                  >미선택</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================
+     FOOTER
+     ================================================ -->
+<!-- MOBILE BOTTOM NAV -->    <nav class="jsbiz-bottom-nav">      <a href="index.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>홈</span></a>      <a href="company.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>회사소개</span></a>      <a href="fund.html#form" class="jsbiz-bottom-nav-item jsbiz-bottom-nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>무료심사</span></a>      <a href="pro.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/></svg><span>전문서비스</span></a>      <a href="mkt.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>마케팅</span></a>    </nav>
+    <footer class="jsbiz-footer">
+      <div class="jsbiz-footer-wrapper">
+        <div class="jsbiz-footer-container">
+          <div class="jsbiz-footer-top">
+            <div class="jsbiz-footer-info">
+              <div class="jsbiz-footer-logo">
+                <img
+                  src="logo.png"
+                  alt="JS기업지원센터"
+                  class="jsbiz-footer-logo-image"
+                  style="filter: brightness(0) invert(1)"
+                  data-image-id="logo-white"
+                />
+                <span class="jsbiz-footer-logo-text">기업지원센터</span>
+              </div>
+              <p class="jsbiz-footer-desc">
+                자금확보 전문 컨설팅 | 전문가와 함께하는 1:1 맞춤 컨설팅
+              </p>
+            </div>
+          </div>
+
+          <div class="jsbiz-footer-middle">
+            <div class="jsbiz-footer-contact">
+              <h4 class="jsbiz-footer-title">Contact</h4>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M16 12h-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3v7z"></path>
+                </svg>
+                <span>대표자: 손주성</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="12" y1="8" x2="12" y2="16"></line>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                <span>사업자등록번호: 548-20-02380</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  ></path>
+                </svg>
+                <span>대표전화: 1844-1074</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M12 12l8-5H4l8 5z"></path>
+                </svg>
+                <span>이메일: jusunge70@naver.com</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span
+                  >주소: 서울시 광진구 광나루로 56길63 B113-389호 (구의동,
+                  프라임프라자)</span
+                >
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>상담시간: 평일 09:00-18:00</span>
+              </div>
+            </div>
+
+            <div class="jsbiz-footer-menu">
+              <h4 class="jsbiz-footer-title">Menu</h4>
+              <ul class="jsbiz-footer-list">
+                <li><a href="index.html">홈</a></li>
+                <li><a href="company.html">회사소개</a></li>
+                <li><a href="process.html">진행과정</a></li>
+                <li><a href="fund.html">자금상담</a></li>
+                <li><a href="pro.html">전문서비스</a></li>
+                <li><a href="mkt.html">온라인마케팅</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- JJK 업무협약 섹션 -->
+          <div class="jsbiz-partnership-section">
+            <a
+              href="https://www.jjk-biz.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="jsbiz-partnership-link"
+            >
+              <img
+                src="https://cdn.imweb.me/upload/S2025072970f03c9c7eca7/ac036acf8a029.png"
+                alt="업무협약 아이콘"
+                class="jsbiz-partnership-icon"
+              />
+              <span>정책자금지원센터 | 업무협약 JS기업지원센터</span>
+            </a>
+          </div>
+
+          <div class="jsbiz-footer-bottom">
+            <p class="jsbiz-copyright">
+              © 2025 JS기업지원센터. All rights reserved. · Designed by
+              <a
+                href="https://polarad.co.kr"
+                target="_blank"
+                rel="noopener"
+                style="
+                  color: rgba(255, 255, 255, 0.7);
+                  text-decoration: underline;
+                "
+                >Pola</a
+              >
+            </p>
+            <div class="jsbiz-footer-links">
+              <a href="javascript:void(0)" onclick="openModal('terms')"
+                >이용약관</a
+              >
+              <span class="divider">|</span>
+              <a href="javascript:void(0)" onclick="openModal('privacy')"
+                >개인정보처리방침</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 이용약관 모달 -->
+    <div
+      class="jsbiz-modal-overlay"
+      id="termsModal"
+      onclick="closeModal('terms', event)"
+    >
+      <div class="jsbiz-modal" onclick="event.stopPropagation()">
+        <div class="jsbiz-modal-header">
+          <h3 class="jsbiz-modal-title">이용약관</h3>
+          <button class="jsbiz-modal-close" onclick="closeModal('terms')">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="jsbiz-modal-body">
+          <h4>제1조 (목적)</h4>
+          <p>
+            본 약관은 JS기업지원센터(이하 "회사")이 제공하는 자금확보 컨설팅
+            서비스의 이용조건 및 절차, 회사와 이용자의 권리, 의무 및 책임사항을
+            규정함을 목적으로 합니다.
+          </p>
+
+          <h4>제2조 (용어의 정의)</h4>
+          <ul>
+            <li>
+              "서비스"란 회사가 제공하는 자금확보 컨설팅, 서류준비 가이드,
+              사업계획서 작성 지원 등의 서비스를 말합니다.
+            </li>
+            <li>
+              "이용자"란 본 약관에 동의하고 회사의 서비스를 이용하는 개인 또는
+              기업을 말합니다.
+            </li>
+            <li>
+              "컨설팅"이란 대표자 역량분석을 기반으로 한 맞춤형 자금확보 전략
+              수립 서비스를 말합니다.
+            </li>
+          </ul>
+
+          <h4>제3조 (서비스의 내용)</h4>
+          <p>회사는 다음과 같은 서비스를 제공합니다.</p>
+          <ul>
+            <li>자금확보 역량 파악 및 적합성 검토</li>
+            <li>맞춤형 자금조달 전략 설계</li>
+            <li>신청서류 준비 가이드 제공</li>
+            <li>사업계획서 작성 지원</li>
+            <li>확보 후 사후관리 지원</li>
+          </ul>
+
+          <h4>제4조 (서비스 이용의 제한)</h4>
+          <p>
+            회사는 다음 각 호에 해당하는 경우 서비스 이용을 제한할 수 있습니다.
+          </p>
+          <ul>
+            <li>허위 정보를 제공한 경우</li>
+            <li>타인의 정보를 도용한 경우</li>
+            <li>서비스 운영을 방해하는 행위를 한 경우</li>
+            <li>기타 관련 법령에 위반되는 행위를 한 경우</li>
+          </ul>
+
+          <h4>제5조 (면책조항)</h4>
+          <p>
+            회사는 자금 신청 대행 서비스를 제공하지 않으며, 실제 자금 신청 및
+            접수는 대표자가 직접 진행합니다. 회사는 자금 확보 결과에 대해
+            보장하지 않으며, 컨설팅 서비스 제공에 대한 책임만을 부담합니다.
+          </p>
+
+          <h4>제6조 (약관의 변경)</h4>
+          <p>
+            회사는 필요한 경우 관련 법령에 위배되지 않는 범위에서 본 약관을
+            변경할 수 있으며, 변경된 약관은 웹사이트에 공지함으로써 효력을
+            발생합니다.
+          </p>
+
+          <div class="jsbiz-legal-info">
+            <p><strong>JS기업지원센터</strong></p>
+            <p>대표자: 손주성</p>
+            <p>사업자등록번호: 548-20-02380</p>
+            <p>
+              주소: 서울시 광진구 광나루로 56길63 B113-389호 (구의동,
+              프라임프라자)
+            </p>
+            <p>시행일: 2025년 1월 1일</p>
+          </div>
+        </div>
+        <div class="jsbiz-modal-footer">
+          <button onclick="closeModal('terms')">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 개인정보처리방침 모달 -->
+    <div
+      class="jsbiz-modal-overlay"
+      id="privacyModal"
+      onclick="closeModal('privacy', event)"
+    >
+      <div class="jsbiz-modal" onclick="event.stopPropagation()">
+        <div class="jsbiz-modal-header">
+          <h3 class="jsbiz-modal-title">개인정보처리방침</h3>
+          <button class="jsbiz-modal-close" onclick="closeModal('privacy')">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="jsbiz-modal-body">
+          <h4>제1조 (개인정보의 수집 및 이용 목적)</h4>
+          <p>
+            JS기업지원센터(이하 "회사")은 다음의 목적을 위하여 개인정보를 수집
+            및 이용합니다.
+          </p>
+          <ul>
+            <li>자금확보 컨설팅 서비스 제공</li>
+            <li>상담 및 문의 응대</li>
+            <li>서비스 이용에 관한 통계 분석</li>
+            <li>마케팅 및 광고에의 활용 (동의 시)</li>
+          </ul>
+
+          <h4>제2조 (수집하는 개인정보 항목)</h4>
+          <p>회사는 서비스 제공을 위해 다음과 같은 개인정보를 수집합니다.</p>
+          <ul>
+            <li>필수항목: 기업명, 사업자등록번호, 대표자명, 연락처, 이메일</li>
+            <li>선택항목: 업종, 설립연도, 필요자금규모, 문의사항</li>
+          </ul>
+
+          <h4>제3조 (개인정보의 보유 및 이용 기간)</h4>
+          <p>
+            회사는 개인정보 수집 및 이용 목적이 달성된 후에는 해당 정보를 지체
+            없이 파기합니다. 단, 관련 법령에 따라 보존할 필요가 있는 경우 해당
+            법령에서 정한 기간 동안 보관합니다.
+          </p>
+          <ul>
+            <li>상담 및 서비스 제공 기록: 3년</li>
+            <li>계약 또는 청약철회 등에 관한 기록: 5년</li>
+            <li>소비자 불만 또는 분쟁처리에 관한 기록: 3년</li>
+          </ul>
+
+          <h4>제4조 (개인정보의 제3자 제공)</h4>
+          <p>
+            회사는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않습니다.
+            다만, 다음의 경우에는 예외로 합니다.
+          </p>
+          <ul>
+            <li>이용자가 사전에 동의한 경우</li>
+            <li>
+              법령의 규정에 의하거나, 수사 목적으로 법령에 정해진 절차와 방법에
+              따라 수사기관의 요구가 있는 경우
+            </li>
+          </ul>
+
+          <h4>제5조 (개인정보의 파기)</h4>
+          <p>
+            회사는 개인정보 보유기간의 경과, 처리목적 달성 등 개인정보가
+            불필요하게 되었을 때에는 지체 없이 해당 개인정보를 파기합니다.
+          </p>
+
+          <h4>제6조 (이용자의 권리)</h4>
+          <p>
+            이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제,
+            처리정지를 요청할 수 있습니다.
+          </p>
+
+          <h4>제7조 (개인정보보호 책임자)</h4>
+          <div class="jsbiz-legal-info">
+            <p><strong>개인정보보호 책임자</strong></p>
+            <p>성명: 손주성</p>
+            <p>직책: 대표</p>
+            <p>연락처: 1844-1074</p>
+            <p>이메일: jusunge70@naver.com</p>
+            <p>시행일: 2025년 1월 1일</p>
+          </div>
+        </div>
+        <div class="jsbiz-modal-footer">
+          <button onclick="closeModal('privacy')">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main JavaScript -->
+    <script src="js/main.js"></script>
+
+    <!-- Fund Tab Script -->
+    <script>
+      function showFundTab(tabName) {
+        const tabContents = document.querySelectorAll(".jsbiz-tab-content");
+        tabContents.forEach((content) => {
+          content.classList.remove("active");
+        });
+
+        const tabButtons = document.querySelectorAll(".jsbiz-tab-button");
+        tabButtons.forEach((button) => {
+          button.classList.remove("active");
+        });
+
+        document.getElementById(tabName).classList.add("active");
+        event.target.closest(".jsbiz-tab-button").classList.add("active");
+      }
+
+      function scrollToForm(event) {
+        event.preventDefault();
+        const formSection = document.querySelector("#form");
+        if (formSection) {
+          const companyInput = formSection.querySelector(
+            'input[name="company"]',
+          );
+          if (companyInput) {
+            companyInput.scrollIntoView({
+              behavior: "smooth",
+              block: "center",
+            });
+            setTimeout(() => {
+              companyInput.focus();
+            }, 800);
+          } else {
+            formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      }
+
+      /* Wizard Step Navigation */
+      (function () {
+        var currentStep = 1;
+        var totalSteps = 3;
+
+        function updateProgress(step) {
+          var steps = document.querySelectorAll(".jsbiz-wizard-step");
+          var lines = document.querySelectorAll(".jsbiz-wizard-step-line");
+          steps.forEach(function (el, i) {
+            el.classList.remove("active", "done");
+            if (i + 1 === step) {
+              el.classList.add("active");
+            } else if (i + 1 < step) {
+              el.classList.add("done");
+            }
+          });
+          lines.forEach(function (el, i) {
+            el.classList.toggle("done", i + 1 < step);
+          });
+        }
+
+        function updateMobileSummary(step) {
+          var box = document.getElementById("mobileSummary");
+          var text = document.getElementById("mobileSummaryText");
+          if (!box || !text) return;
+
+          if (step <= 1) {
+            box.style.display = "none";
+            return;
+          }
+
+          var form = document.getElementById("consultForm");
+          var parts = [];
+
+          // Step 1 데이터
+          var company =
+            (form.querySelector('[name="company"]') || {}).value || "";
+          var industry =
+            (form.querySelector('[name="industry"]') || {}).value || "";
+          var founded =
+            (form.querySelector('[name="founded"]') || {}).value || "";
+          var line1Items = [];
+          if (company) line1Items.push("<strong>" + company + "</strong>");
+          if (industry) line1Items.push(industry);
+          if (founded) line1Items.push(founded + "년");
+          if (line1Items.length) parts.push(line1Items.join(" · "));
+
+          // Step 2 데이터 (step 3일 때만)
+          if (step >= 3) {
+            var amount =
+              (form.querySelector('[name="amount"]') || {}).value || "";
+            var fundTypes = [];
+            form
+              .querySelectorAll('[name="fundType"]:checked')
+              .forEach(function (el) {
+                fundTypes.push(el.value);
+              });
+            var line2Items = [];
+            if (amount) line2Items.push(amount);
+            if (fundTypes.length) line2Items.push(fundTypes.join(", "));
+            if (line2Items.length) parts.push(line2Items.join(" · "));
+          }
+
+          if (parts.length) {
+            text.innerHTML = parts.join("<br>");
+            box.style.display = "flex";
+          } else {
+            box.style.display = "none";
+          }
+        }
+
+        function showPanel(step) {
+          var panels = document.querySelectorAll(".jsbiz-wizard-panel");
+          panels.forEach(function (el) {
+            el.classList.remove("active");
+            if (parseInt(el.getAttribute("data-step")) === step) {
+              el.classList.add("active");
+            }
+          });
+          updateProgress(step);
+          updateMobileSummary(step);
+          currentStep = step;
+        }
+
+        function validateStep(step) {
+          var panel = document.querySelector(
+            '.jsbiz-wizard-panel[data-step="' + step + '"]',
+          );
+          if (!panel) return true;
+          var required = panel.querySelectorAll("[required]");
+          for (var i = 0; i < required.length; i++) {
+            var el = required[i];
+            if (el.type === "checkbox") {
+              if (!el.checked) {
+                el.focus();
+                return false;
+              }
+            } else {
+              if (!el.value.trim()) {
+                el.focus();
+                return false;
+              }
+            }
+          }
+          return true;
+        }
+
+        window.wizardNext = function () {
+          if (!validateStep(currentStep)) return;
+          if (currentStep < totalSteps) {
+            showPanel(currentStep + 1);
+          }
+        };
+
+        window.wizardPrev = function () {
+          if (currentStep > 1) {
+            showPanel(currentStep - 1);
+          }
+        };
+      })();
+
+      // 우측 요약 패널 실시간 업데이트
+      (function () {
+        const form = document.getElementById("consultForm");
+        if (!form) return;
+
+        const fields = {
+          company: "sum-company",
+          bizno: "sum-bizno",
+          industry: "sum-industry",
+          founded: "sum-founded",
+          amount: "sum-amount",
+          name: "sum-name",
+          phone: "sum-phone",
+          email: "sum-email",
+          consultTime: "sum-consultTime",
+        };
+
+        function updateSummary() {
+          Object.entries(fields).forEach(([name, id]) => {
+            const el = form.querySelector(`[name="${name}"]`);
+            const sumEl = document.getElementById(id);
+            if (!el || !sumEl) return;
+            const val = el.value.trim();
+            if (val) {
+              sumEl.textContent = val;
+              sumEl.classList.remove("empty");
+            } else {
+              sumEl.textContent = el.tagName === "SELECT" ? "미선택" : "미입력";
+              sumEl.classList.add("empty");
+            }
+          });
+
+          // 자금종류 체크박스
+          const fundContainer = document.getElementById("sum-fundType");
+          if (fundContainer) {
+            const checked = form.querySelectorAll(
+              'input[name="fundType"]:checked',
+            );
+            if (checked.length > 0) {
+              fundContainer.innerHTML = Array.from(checked)
+                .map((c) => `<span class="jsbiz-summary-tag">${c.value}</span>`)
+                .join("");
+            } else {
+              fundContainer.innerHTML =
+                '<span style="font-size:11px;color:#d1d5db;font-style:italic;">미선택</span>';
+            }
+          }
+        }
+
+        form.addEventListener("input", updateSummary);
+        form.addEventListener("change", updateSummary);
+        updateSummary();
+      })();
+    </script>
+  </body>
+</html>

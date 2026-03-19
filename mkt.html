@@ -1,0 +1,3002 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO 기본 -->
+    <title>
+      온라인마케팅 | JS기업지원센터 - 중소기업·소상공인 데이터 기반 통합
+      온라인마케팅 솔루션
+    </title>
+    <meta
+      name="description"
+      content="JS기업지원센터 온라인마케팅 - 중소기업·소상공인 홈페이지 제작, 검색광고, SNS마케팅, AI 자동화까지 데이터 기반 통합 마케팅 솔루션. 전문가가 성과를 극대화합니다."
+    />
+    <meta
+      name="keywords"
+      content="중소기업온라인마케팅, 소상공인마케팅, 홈페이지제작, 검색광고, SNS마케팅, 블로그마케팅, AI마케팅자동화, 퍼포먼스마케팅, JS기업지원센터"
+    />
+    <meta name="author" content="JS기업지원센터" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://js기업지원센터.kr/mkt.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="JS기업지원센터" />
+    <meta
+      property="og:title"
+      content="온라인마케팅 | JS기업지원센터 - 중소기업·소상공인 통합 온라인마케팅 솔루션"
+    />
+    <meta
+      property="og:description"
+      content="중소기업·소상공인을 위한 홈페이지 제작, 검색광고, SNS마케팅, AI 자동화 통합 마케팅 솔루션."
+    />
+    <meta
+      property="og:image"
+      content="https://js기업지원센터.kr/og/og-mkt.png"
+    />
+    <meta property="og:url" content="https://js기업지원센터.kr/mkt.html" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="온라인마케팅 | JS기업지원센터 - 중소기업·소상공인 통합 온라인마케팅 솔루션"
+    />
+    <meta
+      name="twitter:description"
+      content="중소기업·소상공인을 위한 홈페이지 제작, 검색광고, SNS마케팅, AI 자동화 통합 마케팅 솔루션."
+    />
+    <meta
+      name="twitter:image"
+      content="https://js기업지원센터.kr/og/og-mkt.png"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="favicon.png" />
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css?v=1773823592" />
+  </head>
+  <body>
+    <!-- ================================================
+     HEADER
+     ================================================ -->
+    <header class="jsbiz-header">
+      <div class="jsbiz-header-container">
+        <div class="jsbiz-header-main">
+          <a href="index.html" class="jsbiz-logo">
+            <img
+              src="logo.png"
+              alt="JS기업지원센터"
+              class="jsbiz-logo-image"
+              data-image-id="logo"
+            />
+            <span class="jsbiz-logo-text"
+              ><span class="jsbiz-logo-title">기업지원센터</span></span
+            >
+          </a>
+
+          <nav class="jsbiz-nav">
+            <ul class="jsbiz-nav-list">
+              <li class="jsbiz-nav-item"><a href="index.html">홈</a></li>
+              <li class="jsbiz-nav-item">
+                <a href="company.html">회사소개</a>
+              </li>
+              <li class="jsbiz-nav-item">
+                <a href="process.html">진행과정</a>
+              </li>
+              <li class="jsbiz-nav-item"><a href="fund.html">자금상담</a></li>
+              <li class="jsbiz-nav-item"><a href="pro.html">전문서비스</a></li>
+              <li class="jsbiz-nav-item">
+                <a href="mkt.html" class="active">온라인마케팅</a>
+              </li>
+            </ul>
+          </nav>
+
+          <button
+            class="jsbiz-mobile-menu-btn"
+            onclick="toggleMobileMenu()"
+            aria-label="메뉴 열기"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div class="jsbiz-mobile-menu" id="jsbizMobileMenu">
+        <div class="jsbiz-mobile-menu-header">
+          <span class="jsbiz-mobile-menu-title">메뉴</span>
+          <button
+            class="jsbiz-mobile-menu-close"
+            onclick="toggleMobileMenu()"
+            aria-label="메뉴 닫기"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+              />
+            </svg>
+          </button>
+        </div>
+        <nav>
+          <ul class="jsbiz-mobile-nav-list">
+            <li class="jsbiz-mobile-nav-item">
+              <a href="index.html" onclick="toggleMobileMenu()">홈</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="company.html" onclick="toggleMobileMenu()">회사소개</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="process.html" onclick="toggleMobileMenu()">진행과정</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="fund.html" onclick="toggleMobileMenu()">자금상담</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="pro.html" onclick="toggleMobileMenu()">전문서비스</a>
+            </li>
+            <li class="jsbiz-mobile-nav-item">
+              <a href="mkt.html" class="active" onclick="toggleMobileMenu()"
+                >온라인마케팅</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div
+        class="jsbiz-mobile-overlay"
+        id="jsbizMobileOverlay"
+        onclick="toggleMobileMenu()"
+      ></div>
+    </header>
+
+    <!-- ================================================
+     HERO SECTION (fund.html 스타일)
+     ================================================ -->
+    <style>
+      /* 온라인마케팅 히어로 섹션 스타일 */
+      .jsbiz-mkt-hero {
+        position: relative;
+        width: 100%;
+        background: url("images/hero-mkt.png") center/cover no-repeat;
+        padding: 0;
+        margin: 0;
+      }
+
+      .jsbiz-mkt-hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          180deg,
+          rgba(15, 76, 129, 0.88) 0%,
+          rgba(26, 115, 232, 0.8) 100%
+        );
+        z-index: 0;
+      }
+
+      .jsbiz-mkt-hero-container {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 130px 20px 80px;
+      }
+
+      .jsbiz-mkt-hero-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .jsbiz-mkt-hero-text {
+        color: #ffffff;
+      }
+
+      .jsbiz-mkt-hero-badge {
+        display: inline-block;
+        background: rgba(26, 115, 232, 0.2);
+        color: #90caf9;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        border: 1px solid rgba(144, 202, 249, 0.4);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(26, 115, 232, 0.3);
+      }
+
+      .jsbiz-mkt-hero-title {
+        font-size: 48px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin-bottom: 24px;
+        color: #ffffff;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .jsbiz-mkt-hero-title .highlight {
+        color: #90caf9;
+        text-shadow: 0 0 30px rgba(144, 202, 249, 0.8);
+      }
+
+      .jsbiz-mkt-hero-description {
+        font-size: 20px;
+        line-height: 1.6;
+        margin-bottom: 40px;
+        color: rgba(255, 255, 255, 0.95);
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+
+      .jsbiz-mkt-hero-buttons {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .jsbiz-mkt-hero-btn-primary {
+        background: linear-gradient(135deg, #ffffff 0%, #e3f2fd 100%);
+        color: #0f4c81;
+        padding: 18px 40px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-weight: 600;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+        position: relative;
+        overflow: hidden;
+        border: none;
+      }
+
+      .jsbiz-mkt-hero-btn-primary:hover {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+        box-shadow: 0 6px 25px rgba(255, 255, 255, 0.4);
+        transform: translateY(-2px);
+      }
+
+      /* 모바일 요약 카드 - PC에서 숨김 */
+      .jsbiz-mkt-mobile-summary {
+        display: none;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .jsbiz-mkt-summary-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0;
+        text-align: center;
+      }
+
+      .jsbiz-mkt-stat-item {
+        color: #ffffff;
+        padding: 0 12px;
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .jsbiz-mkt-stat-item:last-child {
+        border-right: none;
+      }
+
+      .jsbiz-mkt-stat-number {
+        font-size: 22px;
+        font-weight: 700;
+        color: #90caf9;
+        margin-bottom: 4px;
+        text-shadow: 0 0 15px rgba(144, 202, 249, 0.8);
+      }
+
+      .jsbiz-mkt-stat-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.85);
+        font-weight: 500;
+      }
+
+      /* 히어로 카드 그리드 */
+      .jsbiz-mkt-hero-visual {
+        position: relative;
+      }
+
+      .jsbiz-mkt-hero-cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .jsbiz-mkt-hero-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(15px);
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow:
+          0 4px 20px rgba(0, 0, 0, 0.2),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .jsbiz-mkt-hero-card:hover {
+        background: rgba(255, 255, 255, 0.15);
+        transform: translateY(-4px);
+        border-color: rgba(144, 202, 249, 0.5);
+        box-shadow:
+          0 8px 30px rgba(26, 115, 232, 0.3),
+          0 0 40px rgba(26, 115, 232, 0.2);
+      }
+
+      .jsbiz-mkt-hero-card-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #0f4c81 0%, #1a73e8 100%);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(15, 76, 129, 0.4);
+      }
+
+      .jsbiz-mkt-hero-card-icon svg {
+        width: 30px;
+        height: 30px;
+        fill: #ffffff;
+      }
+
+      .jsbiz-mkt-hero-card-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 8px;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .jsbiz-mkt-hero-card-desc {
+        font-size: 16px;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.5;
+      }
+
+      /* 반응형 - 태블릿 */
+      @media (min-width: 768px) {
+        .jsbiz-mkt-hero-container {
+          padding: 120px 40px 80px;
+        }
+      }
+
+      /* 반응형 - 데스크톱 */
+      @media (min-width: 1024px) {
+        .jsbiz-mkt-hero-container {
+          padding: 140px 40px 80px;
+        }
+      }
+
+      /* 반응형 - 968px 이하 */
+      @media (max-width: 968px) {
+        .jsbiz-mkt-hero-content {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 40px;
+        }
+
+        .jsbiz-mkt-hero-title {
+          font-size: 38px;
+        }
+
+        .jsbiz-mkt-hero-buttons {
+          justify-content: center;
+        }
+      }
+
+      /* 반응형 - 모바일 */
+      @media (max-width: 768px) {
+        .jsbiz-mkt-hero-container {
+          padding: 140px 20px 80px;
+        }
+
+        .jsbiz-mkt-hero-badge {
+          font-size: 12px;
+          padding: 6px 16px;
+          margin-bottom: 16px;
+        }
+
+        .jsbiz-mkt-hero-title {
+          font-size: 28px;
+          line-height: 1.4;
+          margin-bottom: 16px;
+          word-break: keep-all;
+        }
+
+        .jsbiz-mkt-hero-description {
+          font-size: 16px;
+          line-height: 1.6;
+          margin-bottom: 28px;
+          word-break: keep-all;
+        }
+
+        .jsbiz-mkt-mobile-br {
+          display: block;
+        }
+
+        .jsbiz-mkt-hero-buttons {
+          gap: 12px;
+          margin-bottom: 24px;
+        }
+
+        .jsbiz-mkt-hero-btn-primary {
+          font-size: 16px;
+          padding: 14px 28px;
+        }
+
+        /* 모바일 요약 카드 표시 */
+        .jsbiz-mkt-mobile-summary {
+          display: block;
+        }
+
+        .jsbiz-mkt-hero-cards {
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        .jsbiz-mkt-hero-card {
+          padding: 20px 16px;
+          min-height: 140px;
+        }
+
+        .jsbiz-mkt-hero-card-icon {
+          width: 48px;
+          height: 48px;
+          margin-bottom: 12px;
+        }
+
+        .jsbiz-mkt-hero-card-icon svg {
+          width: 24px;
+          height: 24px;
+        }
+
+        .jsbiz-mkt-hero-card-title {
+          font-size: 16px;
+          margin-bottom: 6px;
+        }
+
+        .jsbiz-mkt-hero-card-desc {
+          font-size: 13px;
+        }
+      }
+
+      /* 480px 이하 모바일 */
+      @media (max-width: 480px) {
+        .jsbiz-mkt-hero-container {
+          padding: 130px 15px 70px;
+        }
+
+        .jsbiz-mkt-hero-container {
+          padding: 100px 15px 60px;
+        }
+
+        .jsbiz-mkt-hero-title {
+          font-size: 20px;
+        }
+
+        .jsbiz-mkt-hero-description {
+          font-size: 14px;
+        }
+
+        .jsbiz-mkt-hero-btn-primary {
+          font-size: 14px;
+          padding: 12px 24px;
+          width: 100%;
+          justify-content: center;
+        }
+      }
+    </style>
+
+    <section class="jsbiz-mkt-hero">
+      <div class="jsbiz-mkt-hero-container">
+        <div class="jsbiz-mkt-hero-content">
+          <div class="jsbiz-mkt-hero-text">
+            <span class="jsbiz-mkt-hero-badge"
+              >JS기업지원센터 마케팅 솔루션</span
+            >
+            <h1 class="jsbiz-mkt-hero-title">
+              중소기업·소상공인을 위한 데이터 기반 전략으로<br />
+              <span class="highlight">온라인마케팅 성장을 가속화</span>
+            </h1>
+            <p class="jsbiz-mkt-hero-description">
+              홈페이지 제작부터 퍼포먼스 마케팅까지,<br
+                class="jsbiz-mkt-mobile-br"
+              />
+              각 분야 온라인마케팅 전문가들이<br />
+              맞춤형 솔루션으로<br class="jsbiz-mkt-mobile-br" />
+              비즈니스 성과를 극대화합니다
+            </p>
+            <div class="jsbiz-mkt-hero-buttons">
+              <a href="fund.html#form" class="jsbiz-mkt-hero-btn-primary">
+                무료 상담 신청하기
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- 모바일 요약 카드 -->
+          <div class="jsbiz-mkt-mobile-summary">
+            <div class="jsbiz-mkt-summary-stats">
+              <div class="jsbiz-mkt-stat-item">
+                <div class="jsbiz-mkt-stat-number">전문가</div>
+                <div class="jsbiz-mkt-stat-label">분야별 매칭</div>
+              </div>
+              <div class="jsbiz-mkt-stat-item">
+                <div class="jsbiz-mkt-stat-number">1:1</div>
+                <div class="jsbiz-mkt-stat-label">맞춤 컨설팅</div>
+              </div>
+              <div class="jsbiz-mkt-stat-item">
+                <div class="jsbiz-mkt-stat-number">통합</div>
+                <div class="jsbiz-mkt-stat-label">마케팅 솔루션</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="jsbiz-mkt-hero-visual">
+            <div class="jsbiz-mkt-hero-cards">
+              <div class="jsbiz-mkt-hero-card">
+                <div class="jsbiz-mkt-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-mkt-hero-card-title">홈페이지 제작</h3>
+                <p class="jsbiz-mkt-hero-card-desc">SEO 최적화 반응형 웹</p>
+              </div>
+
+              <div class="jsbiz-mkt-hero-card">
+                <div class="jsbiz-mkt-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-mkt-hero-card-title">검색광고 운영</h3>
+                <p class="jsbiz-mkt-hero-card-desc">구글·네이버 광고 최적화</p>
+              </div>
+
+              <div class="jsbiz-mkt-hero-card">
+                <div class="jsbiz-mkt-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-mkt-hero-card-title">SNS 마케팅</h3>
+                <p class="jsbiz-mkt-hero-card-desc">브랜드 인지도 향상</p>
+              </div>
+
+              <div class="jsbiz-mkt-hero-card">
+                <div class="jsbiz-mkt-hero-card-icon">
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"
+                    />
+                  </svg>
+                </div>
+                <h3 class="jsbiz-mkt-hero-card-title">퍼포먼스 마케팅</h3>
+                <p class="jsbiz-mkt-hero-card-desc">데이터 기반 성과 관리</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================ -->
+    <!-- 온라인마케팅 블럭 영역 -->
+    <!-- ================================================ -->
+    <section class="jsbiz-mkt-block">
+      <div class="section-container">
+        <!-- 서비스 탭 인디케이터 -->
+        <div class="service-tabs">
+          <button class="tab-button active" data-service="0">
+            홈페이지 제작
+          </button>
+          <button class="tab-button" data-service="1">검색광고 운영</button>
+          <button class="tab-button" data-service="2">SNS 마케팅</button>
+          <button class="tab-button" data-service="3">블로그 마케팅</button>
+          <button class="tab-button" data-service="4">AI 자동화 구축</button>
+          <button class="tab-button" data-service="5">퍼포먼스 마케팅</button>
+        </div>
+
+        <!-- 서비스 카드 그리드 -->
+        <div class="services-wrapper">
+          <div class="services-grid">
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9.4 16.6L4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0l4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z"
+                  />
+                </svg>
+              </div>
+              <h3 class="service-name">홈페이지 제작</h3>
+              <p class="service-desc">
+                중소기업·소상공인 비즈니스 성장을 돕는<br />
+                SEO 최적화 반응형 웹사이트 구축
+              </p>
+              <ul class="service-features">
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>맞춤형 디자인 & UX/UI</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>모바일 최적화</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>SEO 기본 설정</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81z"
+                  />
+                </svg>
+              </div>
+              <h3 class="service-name">검색광고 운영</h3>
+              <p class="service-desc">
+                구글, 네이버 등 검색광고로<br />
+                소상공인·중소기업 타겟 고객 유입 극대화
+              </p>
+              <ul class="service-features">
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>키워드 분석 & 선정</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>광고 예산 최적화</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>실시간 성과 분석</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"
+                  />
+                </svg>
+              </div>
+              <h3 class="service-name">SNS 마케팅</h3>
+              <p class="service-desc">
+                인스타그램, 페이스북 등 SNS 온라인마케팅으로<br />
+                중소기업·소상공인 브랜드 인지도 향상과 고객 소통 강화
+              </p>
+              <ul class="service-features">
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>콘텐츠 기획 & 제작</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>타겟 광고 운영</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>인플루언서 협업</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9 11H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm2-7h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"
+                  />
+                </svg>
+              </div>
+              <h3 class="service-name">블로그 마케팅</h3>
+              <p class="service-desc">
+                네이버 블로그, 티스토리를 활용한<br />
+                소상공인 온라인마케팅으로 자연 검색 유입 증대
+              </p>
+              <ul class="service-features">
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>키워드 최적화 포스팅</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>체험단 운영 관리</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>바이럴 마케팅</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M9,3V5H7A2,2 0 0,0 5,7V9H3V11H5V13H3V15H5V17A2,2 0 0,0 7,19H9V21H11V19H13V21H15V19H17A2,2 0 0,0 19,17V15H21V13H19V11H21V9H19V7A2,2 0 0,0 17,5H15V3H13V5H11V3M7,9H17V15H7V9Z"
+                  />
+                </svg>
+              </div>
+              <h3 class="service-name">AI 자동화 구축</h3>
+              <p class="service-desc">
+                중소기업·소상공인 효율적인 고객 DB 확보를 위한<br />
+                AI 마케팅 자동화 시스템 구축
+              </p>
+              <ul class="service-features">
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>입력폼 디자인</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>자동화 설정</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>메신저로 DB 받기 설정</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="service-card">
+              <div class="service-icon">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"
+                  />
+                </svg>
+              </div>
+              <h3 class="service-name">퍼포먼스 마케팅</h3>
+              <p class="service-desc">
+                중소기업·소상공인을 위한 데이터 분석 기반 성과 중심<br />
+                온라인마케팅 통합 전략 수립과 실행
+              </p>
+              <ul class="service-features">
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>GA4 & GTM 설정</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>전환율 최적화</span>
+                </li>
+                <li class="feature-item">
+                  <svg class="feature-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"
+                    />
+                  </svg>
+                  <span>A/B 테스트</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 통합 마케팅 섹션 -->
+        <div class="integrated-section">
+          <div class="integrated-content">
+            <div class="integrated-info">
+              <h3 class="integrated-title">
+                중소기업·소상공인 온·오프라인 통합 마케팅으로<br />
+                더 큰 비즈니스 시너지를 창출합니다
+              </h3>
+              <p class="integrated-desc">
+                단순한 온라인마케팅 광고를 넘어, 중소기업·소상공인의 전체적인
+                마케팅 전략을 수립하고 실행합니다. 데이터 기반의 의사결정으로
+                마케팅 ROI를 극대화합니다.
+              </p>
+              <div class="integrated-benefits">
+                <div class="benefit-card">
+                  <div class="benefit-number">250%</div>
+                  <div class="benefit-label">평균 매출 상승률</div>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-number">90%</div>
+                  <div class="benefit-label">높은 고객만족도</div>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-number">72시간</div>
+                  <div class="benefit-label">신규 캠페인 구축</div>
+                </div>
+                <div class="benefit-card">
+                  <div class="benefit-number">15개</div>
+                  <div class="benefit-label">채널 통합 관리</div>
+                </div>
+              </div>
+            </div>
+            <div class="integrated-visual">
+              <div class="visual-mockup"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA 섹션 -->
+        <div class="cta-section">
+          <h3 class="cta-title">
+            지금 시작하세요,<span class="mobile-br"></span> 중소기업·소상공인
+            온라인마케팅으로 내일의 성장을 위해
+          </h3>
+          <p class="cta-desc">
+            전문 온라인마케팅 전문가가 귀사의 비즈니스 성장을 위한<span
+              class="mobile-br"
+            ></span>
+            최적의 마케팅 솔루션을 제안합니다
+          </p>
+          <div class="cta-buttons">
+            <a href="fund.html#form" class="cta-button primary"
+              >무료 상담 신청</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================ -->
+    <!-- CTA Section -->
+    <section class="jsbiz-cta-section" id="mkt-form">
+      <div class="jsbiz-cta-container">
+        <h2 class="jsbiz-cta-title">
+          중소기업·소상공인 온라인마케팅, 전문가와 함께 시작하세요
+        </h2>
+        <p class="jsbiz-cta-subtitle">
+          JS기업지원센터의 무료 상담을 통해 맞춤형 온라인마케팅 전략을
+          확인해보세요
+        </p>
+        <a href="fund.html#form" class="jsbiz-cta-button">무료 상담 신청 →</a>
+      </div>
+    </section>
+
+    <!-- ================================================
+     FOOTER
+     ================================================ -->
+<!-- MOBILE BOTTOM NAV -->    <nav class="jsbiz-bottom-nav">      <a href="index.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>홈</span></a>      <a href="company.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>회사소개</span></a>      <a href="fund.html#form" class="jsbiz-bottom-nav-item jsbiz-bottom-nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>무료심사</span></a>      <a href="pro.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/></svg><span>전문서비스</span></a>      <a href="mkt.html" class="jsbiz-bottom-nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>마케팅</span></a>    </nav>
+    <footer class="jsbiz-footer">
+      <div class="jsbiz-footer-wrapper">
+        <div class="jsbiz-footer-container">
+          <div class="jsbiz-footer-top">
+            <div class="jsbiz-footer-info">
+              <div class="jsbiz-footer-logo">
+                <img
+                  src="logo.png"
+                  alt="JS기업지원센터"
+                  class="jsbiz-footer-logo-image"
+                  style="filter: brightness(0) invert(1)"
+                  data-image-id="logo-white"
+                />
+                <span class="jsbiz-footer-logo-text">기업지원센터</span>
+              </div>
+              <p class="jsbiz-footer-desc">
+                자금확보 전문 컨설팅 | 전문가와 함께하는 1:1 맞춤 컨설팅
+              </p>
+            </div>
+          </div>
+
+          <div class="jsbiz-footer-middle">
+            <div class="jsbiz-footer-contact">
+              <h4 class="jsbiz-footer-title">Contact</h4>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M16 12h-3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3v7z"></path>
+                </svg>
+                <span>대표자: 손주성</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="12" y1="8" x2="12" y2="16"></line>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+                <span>사업자등록번호: 548-20-02380</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
+                  ></path>
+                </svg>
+                <span>대표전화: 1844-1074</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                  <path d="M12 12l8-5H4l8 5z"></path>
+                </svg>
+                <span>이메일: jusunge70@naver.com</span>
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+                  ></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span
+                  >주소: 서울시 광진구 광나루로 56길63 B113-389호 (구의동,
+                  프라임프라자)</span
+                >
+              </div>
+
+              <div class="jsbiz-contact-item">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>상담시간: 평일 09:00-18:00</span>
+              </div>
+            </div>
+
+            <div class="jsbiz-footer-menu">
+              <h4 class="jsbiz-footer-title">Menu</h4>
+              <ul class="jsbiz-footer-list">
+                <li><a href="index.html">홈</a></li>
+                <li><a href="company.html">회사소개</a></li>
+                <li><a href="process.html">진행과정</a></li>
+                <li><a href="fund.html">자금상담</a></li>
+                <li><a href="pro.html">전문서비스</a></li>
+                <li><a href="mkt.html">온라인마케팅</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- JJK 업무협약 섹션 -->
+          <div class="jsbiz-partnership-section">
+            <a
+              href="https://www.jjk-biz.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="jsbiz-partnership-link"
+            >
+              <img
+                src="https://cdn.imweb.me/upload/S2025072970f03c9c7eca7/ac036acf8a029.png"
+                alt="업무협약 아이콘"
+                class="jsbiz-partnership-icon"
+              />
+              <span>정책자금지원센터 | 업무협약 JS기업지원센터</span>
+            </a>
+          </div>
+
+          <div class="jsbiz-footer-bottom">
+            <p class="jsbiz-copyright">
+              © 2025 JS기업지원센터. All rights reserved. · Designed by
+              <a
+                href="https://polarad.co.kr"
+                target="_blank"
+                rel="noopener"
+                style="
+                  color: rgba(255, 255, 255, 0.7);
+                  text-decoration: underline;
+                "
+                >Pola</a
+              >
+            </p>
+            <div class="jsbiz-footer-links">
+              <a href="javascript:void(0)" onclick="openModal('terms')"
+                >이용약관</a
+              >
+              <span class="divider">|</span>
+              <a href="javascript:void(0)" onclick="openModal('privacy')"
+                >개인정보처리방침</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- 이용약관 모달 -->
+    <div
+      class="jsbiz-modal-overlay"
+      id="termsModal"
+      onclick="closeModal('terms', event)"
+    >
+      <div class="jsbiz-modal" onclick="event.stopPropagation()">
+        <div class="jsbiz-modal-header">
+          <h3 class="jsbiz-modal-title">이용약관</h3>
+          <button class="jsbiz-modal-close" onclick="closeModal('terms')">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="jsbiz-modal-body">
+          <h4>제1조 (목적)</h4>
+          <p>
+            본 약관은 JS기업지원센터(이하 "회사")이 제공하는 자금확보 컨설팅
+            서비스의 이용조건 및 절차, 회사와 이용자의 권리, 의무 및 책임사항을
+            규정함을 목적으로 합니다.
+          </p>
+
+          <h4>제2조 (용어의 정의)</h4>
+          <ul>
+            <li>
+              "서비스"란 회사가 제공하는 자금확보 컨설팅, 서류준비 가이드,
+              사업계획서 작성 지원 등의 서비스를 말합니다.
+            </li>
+            <li>
+              "이용자"란 본 약관에 동의하고 회사의 서비스를 이용하는 개인 또는
+              기업을 말합니다.
+            </li>
+            <li>
+              "컨설팅"이란 대표자 역량분석을 기반으로 한 맞춤형 자금확보 전략
+              수립 서비스를 말합니다.
+            </li>
+          </ul>
+
+          <h4>제3조 (서비스의 내용)</h4>
+          <p>회사는 다음과 같은 서비스를 제공합니다.</p>
+          <ul>
+            <li>자금확보 역량 파악 및 적합성 검토</li>
+            <li>맞춤형 자금조달 전략 설계</li>
+            <li>신청서류 준비 가이드 제공</li>
+            <li>사업계획서 작성 지원</li>
+            <li>확보 후 사후관리 지원</li>
+          </ul>
+
+          <h4>제4조 (서비스 이용의 제한)</h4>
+          <p>
+            회사는 다음 각 호에 해당하는 경우 서비스 이용을 제한할 수 있습니다.
+          </p>
+          <ul>
+            <li>허위 정보를 제공한 경우</li>
+            <li>타인의 정보를 도용한 경우</li>
+            <li>서비스 운영을 방해하는 행위를 한 경우</li>
+            <li>기타 관련 법령에 위반되는 행위를 한 경우</li>
+          </ul>
+
+          <h4>제5조 (면책조항)</h4>
+          <p>
+            회사는 자금 신청 대행 서비스를 제공하지 않으며, 실제 자금 신청 및
+            접수는 대표자가 직접 진행합니다. 회사는 자금 확보 결과에 대해
+            보장하지 않으며, 컨설팅 서비스 제공에 대한 책임만을 부담합니다.
+          </p>
+
+          <h4>제6조 (약관의 변경)</h4>
+          <p>
+            회사는 필요한 경우 관련 법령에 위배되지 않는 범위에서 본 약관을
+            변경할 수 있으며, 변경된 약관은 웹사이트에 공지함으로써 효력을
+            발생합니다.
+          </p>
+
+          <div class="jsbiz-legal-info">
+            <p><strong>JS기업지원센터</strong></p>
+            <p>대표자: 손주성</p>
+            <p>사업자등록번호: 548-20-02380</p>
+            <p>
+              주소: 서울시 광진구 광나루로 56길63 B113-389호 (구의동,
+              프라임프라자)
+            </p>
+            <p>시행일: 2025년 1월 1일</p>
+          </div>
+        </div>
+        <div class="jsbiz-modal-footer">
+          <button onclick="closeModal('terms')">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 개인정보처리방침 모달 -->
+    <div
+      class="jsbiz-modal-overlay"
+      id="privacyModal"
+      onclick="closeModal('privacy', event)"
+    >
+      <div class="jsbiz-modal" onclick="event.stopPropagation()">
+        <div class="jsbiz-modal-header">
+          <h3 class="jsbiz-modal-title">개인정보처리방침</h3>
+          <button class="jsbiz-modal-close" onclick="closeModal('privacy')">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41z"
+              />
+            </svg>
+          </button>
+        </div>
+        <div class="jsbiz-modal-body">
+          <h4>제1조 (개인정보의 수집 및 이용 목적)</h4>
+          <p>
+            JS기업지원센터(이하 "회사")은 다음의 목적을 위하여 개인정보를 수집
+            및 이용합니다.
+          </p>
+          <ul>
+            <li>자금확보 컨설팅 서비스 제공</li>
+            <li>상담 및 문의 응대</li>
+            <li>서비스 이용에 관한 통계 분석</li>
+            <li>마케팅 및 광고에의 활용 (동의 시)</li>
+          </ul>
+
+          <h4>제2조 (수집하는 개인정보 항목)</h4>
+          <p>회사는 서비스 제공을 위해 다음과 같은 개인정보를 수집합니다.</p>
+          <ul>
+            <li>필수항목: 기업명, 사업자등록번호, 대표자명, 연락처, 이메일</li>
+            <li>선택항목: 업종, 설립연도, 필요자금규모, 문의사항</li>
+          </ul>
+
+          <h4>제3조 (개인정보의 보유 및 이용 기간)</h4>
+          <p>
+            회사는 개인정보 수집 및 이용 목적이 달성된 후에는 해당 정보를 지체
+            없이 파기합니다. 단, 관련 법령에 따라 보존할 필요가 있는 경우 해당
+            법령에서 정한 기간 동안 보관합니다.
+          </p>
+          <ul>
+            <li>상담 및 서비스 제공 기록: 3년</li>
+            <li>계약 또는 청약철회 등에 관한 기록: 5년</li>
+            <li>소비자 불만 또는 분쟁처리에 관한 기록: 3년</li>
+          </ul>
+
+          <h4>제4조 (개인정보의 제3자 제공)</h4>
+          <p>
+            회사는 이용자의 개인정보를 원칙적으로 외부에 제공하지 않습니다.
+            다만, 다음의 경우에는 예외로 합니다.
+          </p>
+          <ul>
+            <li>이용자가 사전에 동의한 경우</li>
+            <li>
+              법령의 규정에 의하거나, 수사 목적으로 법령에 정해진 절차와 방법에
+              따라 수사기관의 요구가 있는 경우
+            </li>
+          </ul>
+
+          <h4>제5조 (개인정보의 파기)</h4>
+          <p>
+            회사는 개인정보 보유기간의 경과, 처리목적 달성 등 개인정보가
+            불필요하게 되었을 때에는 지체 없이 해당 개인정보를 파기합니다.
+          </p>
+
+          <h4>제6조 (이용자의 권리)</h4>
+          <p>
+            이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제,
+            처리정지를 요청할 수 있습니다.
+          </p>
+
+          <h4>제7조 (개인정보보호 책임자)</h4>
+          <div class="jsbiz-legal-info">
+            <p><strong>개인정보보호 책임자</strong></p>
+            <p>성명: 손주성</p>
+            <p>직책: 대표</p>
+            <p>연락처: 1844-1074</p>
+            <p>이메일: jusunge70@naver.com</p>
+            <p>시행일: 2025년 1월 1일</p>
+          </div>
+        </div>
+        <div class="jsbiz-modal-footer">
+          <button onclick="closeModal('privacy')">확인</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Page Specific Styles -->
+    <style>
+      /* ================================================
+       온라인마케팅 페이지 스타일 - 블루 테마
+       ================================================ */
+
+      /* 히어로 섹션 - 상단 스타일과 통일 (padding/margin은 상단에서 정의) */
+      /* .jsbiz-mkt-hero는 상단 <style>에서 정의됨 */
+
+      .jsbiz-mkt-hero .section-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .jsbiz-mkt-hero .section-header {
+        text-align: center;
+      }
+
+      .jsbiz-mkt-hero .section-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+        color: #ffffff;
+        padding: 8px 20px;
+        border-radius: 24px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .jsbiz-mkt-hero .section-title {
+        font-size: 48px;
+        font-weight: 700;
+        color: #1f2937;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+
+      .jsbiz-mkt-hero .section-title span {
+        background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .jsbiz-mkt-hero .section-subtitle {
+        font-size: 20px;
+        color: #6b7280;
+        line-height: 1.6;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      /* 블록 섹션 */
+      .jsbiz-mkt-block {
+        background: #ffffff;
+        padding: 60px 0 100px;
+        position: relative;
+      }
+
+      .jsbiz-mkt-block .section-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* 서비스 탭 - 모바일에서만 표시 */
+      .jsbiz-mkt-block .service-tabs {
+        display: none;
+      }
+
+      /* 서비스 카드 그리드 */
+      .jsbiz-mkt-block .services-wrapper {
+        margin-bottom: 80px;
+      }
+
+      .jsbiz-mkt-block .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+      }
+
+      .jsbiz-mkt-block .service-card {
+        background: #f8f9fa;
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .jsbiz-mkt-block .service-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(15, 76, 129, 0.1) 0%,
+          rgba(26, 90, 148, 0.1) 100%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .jsbiz-mkt-block .service-card:hover::before {
+        opacity: 1;
+      }
+
+      .jsbiz-mkt-block .service-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .jsbiz-mkt-block .service-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .jsbiz-mkt-block .service-icon svg {
+        width: 40px;
+        height: 40px;
+        fill: #ffffff;
+      }
+
+      .jsbiz-mkt-block .service-name {
+        font-size: 24px;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 16px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .jsbiz-mkt-block .service-desc {
+        font-size: 16px;
+        color: #6c757d;
+        line-height: 1.6;
+        margin-bottom: 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .jsbiz-mkt-block .service-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 auto;
+        text-align: left;
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+      }
+
+      .jsbiz-mkt-block .feature-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0;
+        font-size: 14px;
+        color: #495057;
+      }
+
+      .jsbiz-mkt-block .feature-icon {
+        width: 16px;
+        height: 16px;
+        fill: #0f4c81;
+        flex-shrink: 0;
+      }
+
+      /* 통합 마케팅 섹션 */
+      .jsbiz-mkt-block .integrated-section {
+        background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+        border-radius: 30px;
+        padding: 60px;
+        margin-bottom: 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .jsbiz-mkt-block .integrated-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -30%;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(
+          circle,
+          rgba(15, 76, 129, 0.1) 0%,
+          transparent 70%
+        );
+        border-radius: 50%;
+      }
+
+      .jsbiz-mkt-block .integrated-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .jsbiz-mkt-block .integrated-info {
+        order: 1;
+      }
+
+      .jsbiz-mkt-block .integrated-title {
+        font-size: 36px;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 20px;
+      }
+
+      .jsbiz-mkt-block .integrated-desc {
+        font-size: 18px;
+        color: #6c757d;
+        line-height: 1.6;
+        margin-bottom: 32px;
+      }
+
+      .jsbiz-mkt-block .integrated-benefits {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .jsbiz-mkt-block .benefit-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .jsbiz-mkt-block .benefit-number {
+        font-size: 32px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 8px;
+      }
+
+      .jsbiz-mkt-block .benefit-label {
+        font-size: 14px;
+        color: #6c757d;
+      }
+
+      .jsbiz-mkt-block .integrated-visual {
+        order: 2;
+        position: relative;
+      }
+
+      .jsbiz-mkt-block .visual-mockup {
+        width: 100%;
+        height: 400px;
+        background-image: url("images/marketer.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .jsbiz-mkt-block .visual-mockup::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          rgba(15, 76, 129, 0.3) 0%,
+          rgba(26, 90, 148, 0.3) 100%
+        );
+        border-radius: 20px;
+      }
+
+      .jsbiz-mkt-block .visual-mockup::after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+      }
+
+      /* CTA 섹션 */
+      .jsbiz-mkt-block .cta-section {
+        text-align: center;
+        padding: 60px 40px;
+        background: #ffffff;
+        border: 2px solid #e9ecef;
+        border-radius: 20px;
+      }
+
+      .jsbiz-mkt-block .cta-title {
+        font-size: 32px;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 16px;
+      }
+
+      .jsbiz-mkt-block .cta-desc {
+        font-size: 18px;
+        color: #6c757d;
+        margin-bottom: 32px;
+      }
+
+      .jsbiz-mkt-block .cta-buttons {
+        display: flex;
+        justify-content: center;
+      }
+
+      .jsbiz-mkt-block .cta-button {
+        padding: 16px 32px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+        cursor: pointer;
+      }
+
+      .jsbiz-mkt-block .cta-button.primary {
+        background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+        color: #ffffff;
+      }
+
+      .jsbiz-mkt-block .cta-button.primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(15, 76, 129, 0.3);
+      }
+
+      /* ================================================
+       폼 섹션 스타일 - 블루 테마
+       ================================================ */
+      .jsbiz-mkt-form {
+        background: #ffffff;
+        padding: 80px 0;
+        position: relative;
+      }
+
+      .jsbiz-mkt-form .section-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .jsbiz-mkt-form .form-wrapper {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 60px;
+        align-items: start;
+      }
+
+      /* 좌측 정보 영역 */
+      .jsbiz-mkt-form .form-info {
+        position: sticky;
+        top: 100px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .jsbiz-mkt-form .info-content {
+        width: 100%;
+        max-width: 350px;
+        text-align: left;
+        padding-left: 28px;
+      }
+
+      .jsbiz-mkt-form .info-badge {
+        display: inline-block;
+        background: rgba(15, 76, 129, 0.08);
+        color: #0f4c81;
+        padding: 6px 16px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      .jsbiz-mkt-form .info-title {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1f2937;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+
+      .jsbiz-mkt-form .info-title .gradient-text {
+        background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .jsbiz-mkt-form .info-desc {
+        font-size: 18px;
+        color: #6b7280;
+        line-height: 1.6;
+        margin-bottom: 40px;
+      }
+
+      /* 혜택 리스트 */
+      .jsbiz-mkt-form .benefit-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 40px 0;
+      }
+
+      .jsbiz-mkt-form .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+      }
+
+      .jsbiz-mkt-form .benefit-icon {
+        width: 24px;
+        height: 24px;
+        background: rgba(15, 76, 129, 0.08);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+
+      .jsbiz-mkt-form .benefit-icon svg {
+        width: 14px;
+        height: 14px;
+        fill: #0f4c81;
+      }
+
+      .jsbiz-mkt-form .benefit-text {
+        font-size: 16px;
+        color: #4b5563;
+      }
+
+      /* 연락처 정보 */
+      .jsbiz-mkt-form .contact-info {
+        background: #f8fafc;
+        border-radius: 12px;
+        padding: 24px;
+        text-align: center;
+        width: 100%;
+      }
+
+      .jsbiz-mkt-form .contact-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 16px;
+      }
+
+      .jsbiz-mkt-form .contact-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+        justify-content: center;
+      }
+
+      .jsbiz-mkt-form .contact-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .jsbiz-mkt-form .contact-icon {
+        width: 20px;
+        height: 20px;
+        fill: #6b7280;
+      }
+
+      .jsbiz-mkt-form .contact-text {
+        font-size: 16px;
+        color: #4b5563;
+      }
+
+      .jsbiz-mkt-form .contact-text strong {
+        color: #1f2937;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      /* 우측 폼 영역 */
+      .jsbiz-mkt-form .form-area {
+        background: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 40px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      .jsbiz-mkt-form .form-header {
+        text-align: left;
+        margin-bottom: 40px;
+      }
+
+      .jsbiz-mkt-form .form-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 10px;
+      }
+
+      .jsbiz-mkt-form .form-subtitle {
+        font-size: 16px;
+        color: #6b7280;
+      }
+
+      /* 폼 그리드 */
+      .jsbiz-mkt-form .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+        margin-bottom: 25px;
+      }
+
+      .jsbiz-mkt-form .form-group {
+        margin-bottom: 25px;
+      }
+
+      .jsbiz-mkt-form .form-grid .form-group {
+        margin-bottom: 0;
+      }
+
+      .jsbiz-mkt-form .form-group.full-width {
+        grid-column: 1 / -1;
+      }
+
+      .jsbiz-mkt-form .form-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+      }
+
+      .jsbiz-mkt-form .required {
+        color: #dc2626;
+        margin-left: 4px;
+      }
+
+      .jsbiz-mkt-form .form-input,
+      .jsbiz-mkt-form .form-select,
+      .jsbiz-mkt-form .form-textarea {
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid #e1e4e8;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background-color: #ffffff;
+        color: #1f2937;
+      }
+
+      .jsbiz-mkt-form .form-input::placeholder,
+      .jsbiz-mkt-form .form-textarea::placeholder {
+        color: #9ca3af;
+        opacity: 1;
+      }
+
+      .jsbiz-mkt-form .form-select option {
+        color: #1f2937;
+        background-color: #ffffff;
+      }
+
+      .jsbiz-mkt-form .form-input:focus,
+      .jsbiz-mkt-form .form-select:focus,
+      .jsbiz-mkt-form .form-textarea:focus {
+        outline: none;
+        border-color: #0f4c81;
+        box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.1);
+      }
+
+      .jsbiz-mkt-form .form-select {
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236b7280'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg>");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 20px;
+        padding-right: 40px;
+      }
+
+      .jsbiz-mkt-form .form-textarea {
+        resize: vertical;
+        min-height: 120px;
+      }
+
+      /* 체크박스 그룹 */
+      .jsbiz-mkt-form .checkbox-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 8px;
+      }
+
+      .jsbiz-mkt-form .checkbox-label {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        font-size: 15px;
+        color: #1f2937;
+      }
+
+      .jsbiz-mkt-form .checkbox-label input {
+        margin-right: 8px;
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+      }
+
+      /* 개인정보 동의 */
+      .jsbiz-mkt-form .privacy-agreement {
+        margin-top: 20px;
+        margin-bottom: 0;
+      }
+
+      .jsbiz-mkt-form .privacy-main {
+        display: flex;
+        align-items: flex-start;
+        position: relative;
+        cursor: pointer;
+      }
+
+      .jsbiz-mkt-form .privacy-main input[type="checkbox"] {
+        margin-top: 2px;
+      }
+
+      .jsbiz-mkt-form .privacy-main span {
+        flex: 1;
+        margin-left: 8px;
+        color: #1f2937;
+      }
+
+      .jsbiz-mkt-form .privacy-toggle {
+        background: none;
+        border: none;
+        color: #0f4c81;
+        font-size: 13px;
+        text-decoration: underline;
+        cursor: pointer;
+        padding: 0;
+        margin-left: 10px;
+        transition: color 0.2s ease;
+      }
+
+      .jsbiz-mkt-form .privacy-toggle:hover {
+        color: #0a3a63;
+      }
+
+      .jsbiz-mkt-form .privacy-detail {
+        display: none;
+        margin-top: 15px;
+        padding: 20px;
+        background: #f8f9fa;
+        border: 1px solid #e1e4e8;
+        border-radius: 8px;
+        max-height: 300px;
+        overflow-y: auto;
+      }
+
+      .jsbiz-mkt-form .privacy-detail.show {
+        display: block;
+      }
+
+      .jsbiz-mkt-form .privacy-content h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .jsbiz-mkt-form .privacy-section {
+        margin-bottom: 20px;
+      }
+
+      .jsbiz-mkt-form .privacy-section:last-child {
+        margin-bottom: 0;
+      }
+
+      .jsbiz-mkt-form .privacy-section strong {
+        display: block;
+        font-size: 14px;
+        color: #333;
+        margin-bottom: 8px;
+      }
+
+      .jsbiz-mkt-form .privacy-section p {
+        font-size: 13px;
+        color: #666;
+        line-height: 1.6;
+        margin-bottom: 4px;
+      }
+
+      /* 제출 버튼 */
+      .jsbiz-mkt-form .submit-btn {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 30px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .jsbiz-mkt-form .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(15, 76, 129, 0.3);
+        background: linear-gradient(135deg, #0a3a63 0%, #0f4c81 100%);
+      }
+
+      .jsbiz-mkt-form .submit-btn::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+
+      .jsbiz-mkt-form .submit-btn:active::after {
+        width: 300px;
+        height: 300px;
+      }
+
+      .jsbiz-mkt-form .privacy-notice {
+        font-size: 13px;
+        color: #666;
+        margin-top: 20px;
+        line-height: 1.5;
+      }
+
+      /* ================================================
+       반응형 디자인
+       ================================================ */
+      @media (max-width: 1024px) {
+        .jsbiz-mkt-block .services-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 968px) {
+        .jsbiz-mkt-form .form-wrapper {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .jsbiz-mkt-form .form-info {
+          position: static;
+          align-items: center;
+        }
+
+        .jsbiz-mkt-form .info-content {
+          max-width: 100%;
+          text-align: center;
+        }
+
+        .jsbiz-mkt-form .benefit-item {
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 768px) {
+        /* 히어로 */
+        .jsbiz-mkt-hero {
+          padding: 80px 0 40px;
+        }
+
+        .jsbiz-mkt-hero .section-badge {
+          font-size: 12px;
+          padding: 6px 16px;
+          margin-bottom: 16px;
+        }
+
+        .jsbiz-mkt-hero .section-title {
+          font-size: 32px;
+          margin-bottom: 16px;
+          line-height: 1.3;
+        }
+
+        .jsbiz-mkt-hero .section-subtitle {
+          font-size: 16px;
+          line-height: 1.5;
+          padding: 0 10px;
+        }
+
+        /* 블록 */
+        .jsbiz-mkt-block {
+          padding: 40px 0 60px;
+        }
+
+        .jsbiz-mkt-block .service-tabs {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 5px;
+          margin-bottom: 30px;
+          padding: 0 10px;
+        }
+
+        .jsbiz-mkt-block .tab-button {
+          padding: 10px 3px;
+          background: #f8f9fa;
+          border: 2px solid #e9ecef;
+          border-radius: 12px;
+          font-size: 11px;
+          font-weight: 600;
+          color: #6c757d;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          text-align: center;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        .jsbiz-mkt-block .tab-button:hover {
+          background: #e9ecef;
+          color: #495057;
+        }
+
+        .jsbiz-mkt-block .tab-button.active {
+          background: linear-gradient(135deg, #0f4c81 0%, #1a5a94 100%);
+          color: #ffffff;
+          border-color: transparent;
+          transform: scale(1.05);
+        }
+
+        .jsbiz-mkt-block .services-wrapper {
+          overflow: hidden;
+          position: relative;
+          margin-bottom: 50px;
+          margin-left: -20px;
+          margin-right: -20px;
+          padding: 0 20px;
+        }
+
+        .jsbiz-mkt-block .services-grid {
+          display: flex;
+          transition: transform 0.3s ease;
+          gap: 0;
+          padding: 0;
+          margin: 0;
+        }
+
+        .jsbiz-mkt-block .service-card {
+          flex: 0 0 100%;
+          max-width: 100%;
+          padding: 40px 20px 25px;
+          border-radius: 16px;
+          margin: 0;
+          box-sizing: border-box;
+        }
+
+        .jsbiz-mkt-block .service-card:hover {
+          transform: none;
+        }
+
+        .jsbiz-mkt-block .service-icon {
+          width: 56px;
+          height: 56px;
+          margin: 0 auto 12px;
+          border-radius: 14px;
+        }
+
+        .jsbiz-mkt-block .service-icon svg {
+          width: 30px;
+          height: 30px;
+        }
+
+        .jsbiz-mkt-block .service-name {
+          font-size: 18px;
+          margin-bottom: 8px;
+          line-height: 1.2;
+        }
+
+        .jsbiz-mkt-block .service-desc {
+          font-size: 13px;
+          line-height: 1.4;
+          margin-bottom: 14px;
+          padding: 0 10px;
+        }
+
+        .jsbiz-mkt-block .feature-item {
+          font-size: 12px;
+          padding: 4px 0;
+          line-height: 1.3;
+        }
+
+        .jsbiz-mkt-block .feature-icon {
+          width: 14px;
+          height: 14px;
+        }
+
+        /* 스와이프 네비게이션 */
+        .jsbiz-mkt-block .swipe-nav {
+          position: absolute;
+          top: 40%;
+          transform: translateY(-50%);
+          width: 40px;
+          height: 40px;
+          background: rgba(255, 255, 255, 0.9);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          border: 1px solid #e9ecef;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+          transition: all 0.3s ease;
+          z-index: 10;
+        }
+
+        .jsbiz-mkt-block .swipe-nav:hover {
+          background: #ffffff;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .jsbiz-mkt-block .swipe-nav svg {
+          width: 24px;
+          height: 24px;
+          fill: #6c757d;
+        }
+
+        .jsbiz-mkt-block .swipe-nav.prev {
+          left: 25px;
+        }
+
+        .jsbiz-mkt-block .swipe-nav.next {
+          right: 25px;
+        }
+
+        /* 통합 마케팅 */
+        .jsbiz-mkt-block .integrated-section {
+          padding: 40px 20px;
+          border-radius: 20px;
+          margin-bottom: 50px;
+        }
+
+        .jsbiz-mkt-block .integrated-content {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+
+        .jsbiz-mkt-block .integrated-info {
+          order: 2;
+        }
+
+        .jsbiz-mkt-block .integrated-visual {
+          order: 1;
+        }
+
+        .jsbiz-mkt-block .integrated-title {
+          font-size: 26px;
+          line-height: 1.3;
+          margin-bottom: 16px;
+        }
+
+        .jsbiz-mkt-block .integrated-title br {
+          display: none;
+        }
+
+        .jsbiz-mkt-block .integrated-desc {
+          font-size: 15px;
+          line-height: 1.5;
+          margin-bottom: 24px;
+        }
+
+        .jsbiz-mkt-block .integrated-benefits {
+          gap: 12px;
+        }
+
+        .jsbiz-mkt-block .benefit-card {
+          padding: 20px;
+          border-radius: 10px;
+        }
+
+        .jsbiz-mkt-block .benefit-number {
+          font-size: 26px;
+          margin-bottom: 4px;
+        }
+
+        .jsbiz-mkt-block .benefit-label {
+          font-size: 12px;
+        }
+
+        .jsbiz-mkt-block .visual-mockup {
+          height: 280px;
+          border-radius: 16px;
+        }
+
+        /* CTA */
+        .jsbiz-mkt-block .cta-section {
+          padding: 40px 20px;
+          border-radius: 16px;
+        }
+
+        .jsbiz-mkt-block .cta-title {
+          font-size: 24px;
+          line-height: 1.3;
+          margin-bottom: 12px;
+        }
+
+        .jsbiz-mkt-block .cta-title br {
+          display: none;
+        }
+
+        .jsbiz-mkt-block .cta-desc {
+          font-size: 15px;
+          line-height: 1.5;
+          margin-bottom: 24px;
+        }
+
+        .jsbiz-mkt-block .cta-button {
+          padding: 14px 28px;
+          font-size: 15px;
+          width: 100%;
+          max-width: 280px;
+        }
+
+        /* 폼 */
+        .jsbiz-mkt-form {
+          padding: 40px 0;
+        }
+
+        .jsbiz-mkt-form .info-content {
+          padding-left: 0;
+        }
+
+        .jsbiz-mkt-form .info-title {
+          font-size: 28px;
+          margin-bottom: 12px;
+          line-height: 1.2;
+        }
+
+        .jsbiz-mkt-form .info-desc {
+          font-size: 15px;
+          margin-bottom: 24px;
+          line-height: 1.4;
+        }
+
+        .jsbiz-mkt-form .benefit-list {
+          margin-bottom: 24px;
+          width: 100%;
+          max-width: 280px;
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .jsbiz-mkt-form .benefit-item {
+          padding: 8px 0;
+          justify-content: flex-start;
+        }
+
+        .jsbiz-mkt-form .benefit-text {
+          font-size: 14px;
+        }
+
+        .jsbiz-mkt-form .contact-info {
+          padding: 16px;
+          margin-bottom: 24px;
+        }
+
+        .jsbiz-mkt-form .contact-title {
+          font-size: 16px;
+          margin-bottom: 12px;
+        }
+
+        .jsbiz-mkt-form .contact-item {
+          margin-bottom: 8px;
+        }
+
+        .jsbiz-mkt-form .contact-text {
+          font-size: 14px;
+        }
+
+        .jsbiz-mkt-form .form-area {
+          padding: 20px 16px;
+          border-radius: 12px;
+        }
+
+        .jsbiz-mkt-form .form-header {
+          margin-bottom: 20px;
+        }
+
+        .jsbiz-mkt-form .form-title {
+          font-size: 22px;
+          margin-bottom: 8px;
+        }
+
+        .jsbiz-mkt-form .form-subtitle {
+          font-size: 13px;
+        }
+
+        .jsbiz-mkt-form .form-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 8px;
+          margin-bottom: 15px;
+        }
+
+        .jsbiz-mkt-form .form-group {
+          margin-bottom: 15px;
+        }
+
+        .jsbiz-mkt-form .form-label {
+          font-size: 12px;
+          margin-bottom: 5px;
+        }
+
+        .jsbiz-mkt-form .form-input,
+        .jsbiz-mkt-form .form-select,
+        .jsbiz-mkt-form .form-textarea {
+          font-size: 16px;
+          padding: 10px 12px;
+        }
+
+        .jsbiz-mkt-form .form-textarea {
+          min-height: 100px;
+        }
+
+        .jsbiz-mkt-form .checkbox-group {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .jsbiz-mkt-form .checkbox-label {
+          font-size: 13px;
+        }
+
+        .jsbiz-mkt-form .checkbox-label input {
+          width: 16px;
+          height: 16px;
+          margin-right: 6px;
+        }
+
+        .jsbiz-mkt-form .submit-btn {
+          margin-top: 15px;
+          font-size: 16px;
+          padding: 14px;
+        }
+
+        .jsbiz-mkt-form .privacy-notice {
+          font-size: 11px;
+          margin-top: 15px;
+          line-height: 1.4;
+        }
+
+        .jsbiz-mkt-form .privacy-toggle {
+          font-size: 12px;
+        }
+
+        .jsbiz-mkt-form .privacy-detail {
+          padding: 15px;
+          max-height: 250px;
+        }
+
+        .jsbiz-mkt-form .privacy-content h4 {
+          font-size: 14px;
+          margin-bottom: 12px;
+        }
+
+        .jsbiz-mkt-form .privacy-section strong {
+          font-size: 13px;
+          margin-bottom: 6px;
+        }
+
+        .jsbiz-mkt-form .privacy-section p {
+          font-size: 12px;
+          line-height: 1.5;
+        }
+
+        .jsbiz-mkt-form .privacy-section {
+          margin-bottom: 15px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .jsbiz-mkt-hero .section-title {
+          font-size: 28px;
+        }
+
+        .jsbiz-mkt-hero .section-subtitle {
+          font-size: 15px;
+        }
+
+        .jsbiz-mkt-block {
+          padding: 30px 0 40px;
+        }
+
+        .jsbiz-mkt-block .service-tabs {
+          padding: 0 8px;
+          gap: 4px;
+        }
+
+        .jsbiz-mkt-block .tab-button {
+          padding: 8px 2px;
+          font-size: 10.5px;
+          border-radius: 10px;
+        }
+
+        .jsbiz-mkt-block .service-card {
+          padding: 35px 15px 22px;
+        }
+
+        .jsbiz-mkt-block .service-icon {
+          width: 50px;
+          height: 50px;
+          margin-bottom: 10px;
+        }
+
+        .jsbiz-mkt-block .service-icon svg {
+          width: 28px;
+          height: 28px;
+        }
+
+        .jsbiz-mkt-block .service-name {
+          font-size: 17px;
+          margin-bottom: 6px;
+        }
+
+        .jsbiz-mkt-block .service-desc {
+          font-size: 12px;
+          margin-bottom: 12px;
+          padding: 0 5px;
+        }
+
+        .jsbiz-mkt-block .feature-item {
+          font-size: 11px;
+          padding: 3px 0;
+        }
+
+        .jsbiz-mkt-block .integrated-title {
+          font-size: 22px;
+        }
+
+        .jsbiz-mkt-block .integrated-desc {
+          font-size: 14px;
+        }
+
+        .jsbiz-mkt-block .benefit-number {
+          font-size: 24px;
+        }
+
+        .jsbiz-mkt-block .cta-title {
+          font-size: 22px;
+        }
+
+        .jsbiz-mkt-block .cta-desc {
+          font-size: 14px;
+        }
+
+        .jsbiz-mkt-form .form-grid {
+          gap: 8px;
+        }
+
+        .jsbiz-mkt-form .info-title {
+          font-size: 24px;
+        }
+      }
+
+      /* 모바일 전용 줄바꿈 */
+      @media (max-width: 768px) {
+        .mobile-br {
+          display: block;
+        }
+      }
+
+      @media (min-width: 769px) {
+        .mobile-br {
+          display: none;
+        }
+      }
+    </style>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+    <script>
+      // 개인정보 상세보기 토글
+      function togglePrivacyDetail() {
+        const detail = document.getElementById("privacyDetail");
+        const toggle = event.target;
+
+        if (detail.classList.contains("show")) {
+          detail.classList.remove("show");
+          toggle.textContent = "자세히보기";
+        } else {
+          detail.classList.add("show");
+          toggle.textContent = "닫기";
+        }
+      }
+
+      // 폼 제출 처리
+      document
+        .getElementById("consultForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const privacyAgree = document.getElementById("privacyAgree");
+          if (!privacyAgree.checked) {
+            alert("개인정보 수집 및 이용에 동의해주세요.");
+            privacyAgree.focus();
+            return;
+          }
+
+          const submitBtn = this.querySelector(".submit-btn");
+          const originalText = submitBtn.textContent;
+          submitBtn.disabled = true;
+          submitBtn.textContent = "전송 중...";
+
+          const formData = new FormData(this);
+          const data = {};
+
+          for (let [key, value] of formData.entries()) {
+            if (key !== "service") {
+              data[key] = value;
+            }
+          }
+
+          const services = formData.getAll("service");
+          if (services.length === 0) {
+            alert("관심 서비스를 하나 이상 선택해주세요.");
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+            return;
+          }
+          data.service = services.join(", ");
+          data.timestamp = new Date().toLocaleString("ko-KR");
+          data.privacy_agreed = privacyAgree.checked ? "동의" : "미동의";
+          data.source = "JS기업지원센터 홈페이지 접수";
+
+          try {
+            const now = new Date();
+            const hour = now.getHours();
+            const day = now.getDay();
+            const isWorkingTime =
+              day >= 1 && day <= 5 && hour >= 9 && hour < 18;
+
+            let message = "상담 신청이 접수되었습니다.\n";
+            if (isWorkingTime) {
+              message += "영업일 기준 24시간 내에 연락드리겠습니다.";
+            } else {
+              message +=
+                "현재 업무시간이 아닙니다.\n다음 영업일에 연락드리겠습니다.\n\n";
+              message += "업무시간: 평일 09:00-18:00";
+            }
+
+            if (data.email) {
+              message += "\n\n확인 메일을 발송했습니다.";
+            }
+
+            alert(message);
+            this.reset();
+          } catch (error) {
+            console.error("전송 실패:", error);
+            alert("전송 중 오류가 발생했습니다. 다시 시도해주세요.");
+          }
+
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+        });
+
+      // 전화번호 자동 포맷팅
+      document
+        .querySelector('input[name="phone"]')
+        .addEventListener("input", function (e) {
+          let value = e.target.value.replace(/[^0-9]/g, "");
+          if (value.length > 3 && value.length <= 7) {
+            value = value.slice(0, 3) + "-" + value.slice(3);
+          } else if (value.length > 7) {
+            value =
+              value.slice(0, 3) +
+              "-" +
+              value.slice(3, 7) +
+              "-" +
+              value.slice(7, 11);
+          }
+          e.target.value = value;
+        });
+
+      // 모바일 최적화
+      if (window.innerWidth <= 768) {
+        const inputs = document.querySelectorAll(
+          ".form-input, .form-select, .form-textarea",
+        );
+        inputs.forEach((input) => {
+          input.addEventListener("focus", function () {
+            setTimeout(() => {
+              this.scrollIntoView({ behavior: "smooth", block: "center" });
+            }, 300);
+          });
+        });
+      }
+
+      // CTA 버튼 부드러운 스크롤
+      document.addEventListener("DOMContentLoaded", function () {
+        const consultButton = document.querySelector(
+          '.jsbiz-mkt-block a[href="fund.html#form"]',
+        );
+
+        if (consultButton) {
+          consultButton.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = document.querySelector("#mkt-form");
+            if (target) {
+              target.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+
+              setTimeout(() => {
+                const companyInput = target.querySelector(
+                  'input[name="company"]',
+                );
+                if (companyInput) {
+                  companyInput.focus();
+                  companyInput.click();
+                  setTimeout(() => {
+                    companyInput.scrollIntoView({
+                      behavior: "smooth",
+                      block: "center",
+                    });
+                  }, 300);
+                }
+              }, 800);
+            }
+          });
+        }
+      });
+
+      // 모바일 탭 기능
+      (function () {
+        function initMobileTabs() {
+          if (window.innerWidth > 768) return;
+
+          const tabButtons = document.querySelectorAll(
+            ".jsbiz-mkt-block .tab-button",
+          );
+          const servicesGrid = document.querySelector(
+            ".jsbiz-mkt-block .services-grid",
+          );
+          const serviceCards = document.querySelectorAll(
+            ".jsbiz-mkt-block .service-card",
+          );
+          const wrapper = document.querySelector(
+            ".jsbiz-mkt-block .services-wrapper",
+          );
+
+          if (
+            !tabButtons.length ||
+            !servicesGrid ||
+            !serviceCards.length ||
+            !wrapper
+          )
+            return;
+
+          let currentIndex = 0;
+
+          const existingArrows = wrapper.querySelectorAll(".swipe-nav");
+          existingArrows.forEach((arrow) => arrow.remove());
+
+          tabButtons[0].classList.add("active");
+          servicesGrid.style.transform = "translateX(0)";
+
+          tabButtons.forEach(function (button, index) {
+            button.addEventListener("click", function () {
+              tabButtons.forEach(function (btn) {
+                btn.classList.remove("active");
+              });
+
+              button.classList.add("active");
+
+              currentIndex = index;
+              const offset = -currentIndex * 100;
+              servicesGrid.style.transform = "translateX(" + offset + "%)";
+
+              updateArrows();
+            });
+          });
+
+          const prevBtn = document.createElement("button");
+          prevBtn.className = "swipe-nav prev";
+          prevBtn.innerHTML =
+            '<svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>';
+          prevBtn.addEventListener("click", function () {
+            if (currentIndex > 0) {
+              currentIndex--;
+              tabButtons[currentIndex].click();
+            }
+          });
+
+          const nextBtn = document.createElement("button");
+          nextBtn.className = "swipe-nav next";
+          nextBtn.innerHTML =
+            '<svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
+          nextBtn.addEventListener("click", function () {
+            if (currentIndex < serviceCards.length - 1) {
+              currentIndex++;
+              tabButtons[currentIndex].click();
+            }
+          });
+
+          wrapper.appendChild(prevBtn);
+          wrapper.appendChild(nextBtn);
+
+          function updateArrows() {
+            prevBtn.style.display = currentIndex === 0 ? "none" : "flex";
+            nextBtn.style.display =
+              currentIndex === serviceCards.length - 1 ? "none" : "flex";
+          }
+
+          updateArrows();
+
+          let startX = 0;
+          let startY = 0;
+          let currentX = 0;
+          let currentY = 0;
+          let isDragging = false;
+          let isScrolling = false;
+
+          servicesGrid.addEventListener(
+            "touchstart",
+            function (e) {
+              startX = e.touches[0].clientX;
+              startY = e.touches[0].clientY;
+              currentX = startX;
+              currentY = startY;
+              isDragging = true;
+              isScrolling = false;
+            },
+            { passive: true },
+          );
+
+          servicesGrid.addEventListener(
+            "touchmove",
+            function (e) {
+              if (!isDragging) return;
+
+              currentX = e.touches[0].clientX;
+              currentY = e.touches[0].clientY;
+
+              const diffX = Math.abs(currentX - startX);
+              const diffY = Math.abs(currentY - startY);
+
+              if (!isScrolling && (diffX > 5 || diffY > 5)) {
+                isScrolling = diffY > diffX;
+              }
+
+              if (isScrolling) {
+                return;
+              }
+
+              if (diffX > diffY && diffX > 10) {
+                e.preventDefault();
+              }
+            },
+            { passive: false },
+          );
+
+          servicesGrid.addEventListener(
+            "touchend",
+            function (e) {
+              if (!isDragging || isScrolling) {
+                isDragging = false;
+                return;
+              }
+
+              const diffX = startX - currentX;
+
+              if (Math.abs(diffX) > 50) {
+                if (diffX > 0 && currentIndex < serviceCards.length - 1) {
+                  currentIndex++;
+                  tabButtons[currentIndex].click();
+                } else if (diffX < 0 && currentIndex > 0) {
+                  currentIndex--;
+                  tabButtons[currentIndex].click();
+                }
+              }
+
+              isDragging = false;
+            },
+            { passive: true },
+          );
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initMobileTabs);
+        } else {
+          initMobileTabs();
+        }
+
+        setTimeout(initMobileTabs, 500);
+
+        let resizeTimer;
+        window.addEventListener("resize", function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () {
+            if (window.innerWidth > 768) {
+              const servicesGrid = document.querySelector(
+                ".jsbiz-mkt-block .services-grid",
+              );
+              const arrows = document.querySelectorAll(
+                ".jsbiz-mkt-block .swipe-nav",
+              );
+
+              if (servicesGrid) {
+                servicesGrid.style.transform = "";
+              }
+              arrows.forEach((arrow) => arrow.remove());
+            } else {
+              initMobileTabs();
+            }
+          }, 250);
+        });
+      })();
+    </script>
+  </body>
+</html>

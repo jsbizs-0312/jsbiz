@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>대시보드 - JS기업지원센터 Admin</title>
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div class="dashboard-container">
+      <!-- 사이드바 오버레이 (모바일) -->
+      <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+      <!-- 사이드바 -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1 class="logo">JS기업지원센터</h1>
+          <span class="logo-sub">관리자</span>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="/" class="nav-item active">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </span>
+            <span class="nav-text">대시보드</span>
+          </a>
+          <a href="/leads" class="nav-item">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                <path
+                  d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+                />
+              </svg>
+            </span>
+            <span class="nav-text">접수내역</span>
+          </a>
+          <a href="/email" class="nav-item">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                />
+                <polyline points="22,6 12,13 2,6" />
+              </svg>
+            </span>
+            <span class="nav-text">이메일 발송</span>
+          </a>
+          <a href="/board" class="nav-item">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                />
+                <path
+                  d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                />
+              </svg>
+            </span>
+            <span class="nav-text">게시판 관리</span>
+          </a>
+          <a href="/employees" class="nav-item">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <span class="nav-text">임직원 관리</span>
+          </a>
+          <a href="/popups" class="nav-item">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </span>
+            <span class="nav-text">팝업 관리</span>
+          </a>
+          <a href="/analytics" class="nav-item">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </span>
+            <span class="nav-text">방문통계</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="#" class="nav-item">
+            <span class="nav-icon">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </span>
+            <span class="nav-text">사이트 보기</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- 메인 콘텐츠 -->
+      <main class="main-content">
+        <!-- 헤더 -->
+        <header class="dashboard-header">
+          <div class="header-left">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div>
+              <h1 class="page-title">대시보드</h1>
+              <p class="page-subtitle">실시간 현황을 확인하세요</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <span class="user-name">관리자</span>
+            <button class="btn-logout" onclick="logout()">로그아웃</button>
+          </div>
+        </header>
+
+        <!-- 통계 카드 -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon icon-inbox">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                <path
+                  d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+                />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <p class="stat-label">전체 접수</p>
+              <p class="stat-value" id="totalLeads">-</p>
+              <p class="stat-change" id="totalLeadsChange">로딩 중...</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <p class="stat-label">대기 중</p>
+              <p class="stat-value" id="pendingLeads">-</p>
+              <p class="stat-change" id="pendingLeadsChange">로딩 중...</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-page">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                <polyline points="22 4 12 14.01 9 11.01" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <p class="stat-label">완료</p>
+              <p class="stat-value" id="completedLeads">-</p>
+              <p class="stat-change" id="completedLeadsChange">로딩 중...</p>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon icon-time">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+            </div>
+            <div class="stat-content">
+              <p class="stat-label">게시글 수</p>
+              <p class="stat-value" id="totalPosts">-</p>
+              <p class="stat-change" id="totalPostsChange">로딩 중...</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 차트 영역 -->
+        <section class="charts-grid">
+          <div class="chart-card chart-card-full">
+            <div class="chart-header">
+              <h3 class="chart-title">주간 현황</h3>
+              <div class="chart-legend">
+                <span class="legend-item"
+                  ><span class="legend-color" style="background: #1d00ad"></span
+                  >방문자</span
+                >
+                <span class="legend-item"
+                  ><span class="legend-color" style="background: #10b981"></span
+                  >페이지뷰</span
+                >
+                <span class="legend-item"
+                  ><span class="legend-color" style="background: #f59e0b"></span
+                  >체류시간</span
+                >
+                <span class="legend-item"
+                  ><span class="legend-color" style="background: #ef4444"></span
+                  >접수</span
+                >
+              </div>
+              <select class="chart-filter">
+                <option value="7">7일</option>
+                <option value="14">14일</option>
+                <option value="30">30일</option>
+              </select>
+            </div>
+            <div class="chart-body chart-body-large">
+              <canvas id="combinedChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">인기 페이지</h3>
+            </div>
+            <ul class="keyword-list" id="keywordList">
+              <li
+                style="
+                  text-align: center;
+                  padding: 40px;
+                  color: var(--neutral-400);
+                "
+              >
+                데이터를 불러오는 중...
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 최근 접수 내역 -->
+        <section class="recent-section">
+          <div class="section-header">
+            <h3 class="section-title">최근 접수 내역</h3>
+            <a href="/leads" class="section-link">전체보기 →</a>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>접수일</th>
+                  <th>기업명</th>
+                  <th>대표자</th>
+                  <th>연락처</th>
+                  <th>필요자금</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody id="recentLeadsBody">
+                <tr>
+                  <td
+                    colspan="6"
+                    style="
+                      text-align: center;
+                      padding: 40px;
+                      color: var(--neutral-400);
+                    "
+                  >
+                    데이터를 불러오는 중...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 최근 게시글 -->
+        <section class="recent-section">
+          <div class="section-header">
+            <h3 class="section-title">최근 게시글</h3>
+            <a href="/board" class="section-link">전체보기 →</a>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width: 70px">썸네일</th>
+                  <th>작성일</th>
+                  <th>제목</th>
+                  <th>카테고리</th>
+                  <th>조회수</th>
+                  <th>상태</th>
+                </tr>
+              </thead>
+              <tbody id="recentPostsBody">
+                <tr>
+                  <td
+                    colspan="6"
+                    style="
+                      text-align: center;
+                      padding: 40px;
+                      color: var(--neutral-400);
+                    "
+                  >
+                    데이터를 불러오는 중...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- 하단 메뉴바 (모바일) -->
+    <nav class="bottom-nav">
+      <ul class="bottom-nav-list">
+        <li class="bottom-nav-item">
+          <a href="/" class="bottom-nav-link active">
+            <span class="bottom-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="3" width="7" height="7" />
+                <rect x="14" y="3" width="7" height="7" />
+                <rect x="14" y="14" width="7" height="7" />
+                <rect x="3" y="14" width="7" height="7" />
+              </svg>
+            </span>
+            <span class="bottom-nav-text">대시보드</span>
+          </a>
+        </li>
+        <li class="bottom-nav-item">
+          <a href="/leads" class="bottom-nav-link">
+            <span class="bottom-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                <path
+                  d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"
+                />
+              </svg>
+            </span>
+            <span class="bottom-nav-text">접수</span>
+          </a>
+        </li>
+        <li class="bottom-nav-item">
+          <a href="/board" class="bottom-nav-link">
+            <span class="bottom-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"
+                />
+                <path
+                  d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"
+                />
+              </svg>
+            </span>
+            <span class="bottom-nav-text">게시판</span>
+          </a>
+        </li>
+        <li class="bottom-nav-item">
+          <a href="/analytics" class="bottom-nav-link">
+            <span class="bottom-nav-icon">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+            </span>
+            <span class="bottom-nav-text">통계</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <script src="/js/components.js"></script>
+    <script>
+      // 사이드바 토글
+      function toggleSidebar() {
+        document.querySelector(".sidebar").classList.toggle("open");
+        document.querySelector(".sidebar-overlay").classList.toggle("open");
+      }
+
+      // 로그아웃
+      function logout() {
+        if (confirm("로그아웃 하시겠습니까?")) {
+          window.location.href = "/";
+        }
+      }
+
+      // 상태 클래스
+      function getStatusClass(status) {
+        const classes = {
+          신규: "pending",
+          대기중: "pending",
+          상담중: "progress",
+          진행중: "progress",
+          완료: "complete",
+        };
+        return classes[status] || "pending";
+      }
+
+      // 카테고리 클래스
+      function getCategoryClass(category) {
+        const classes = {
+          공지: "complete",
+          뉴스: "pending",
+          정보: "progress",
+          성공사례: "complete",
+        };
+        return classes[category] || "";
+      }
+
+      // 목업 데이터
+      const MOCK_LEADS = [
+        {
+          date: "2026-03-15",
+          company: "(주)한국기업",
+          name: "김철수",
+          phone: "010-1234-5678",
+          amount: "5천만원",
+          status: "신규",
+        },
+        {
+          date: "2026-03-14",
+          company: "스타트업코리아",
+          name: "이영희",
+          phone: "010-2345-6789",
+          amount: "1억원",
+          status: "상담중",
+        },
+        {
+          date: "2026-03-13",
+          company: "중소제조㈜",
+          name: "박민준",
+          phone: "010-3456-7890",
+          amount: "3억원",
+          status: "완료",
+        },
+        {
+          date: "2026-03-12",
+          company: "서울유통",
+          name: "최수진",
+          phone: "010-4567-8901",
+          amount: "2억원",
+          status: "신규",
+        },
+      ];
+
+      const MOCK_POSTS = [
+        {
+          date: "2026-03-15",
+          title: "2026년 중소기업 정책자금 총정리",
+          category: "정책자금",
+          views: 342,
+          status: "공개",
+        },
+        {
+          date: "2026-03-12",
+          title: "소상공인 성장지원 바우처 신청 안내",
+          category: "기업지원",
+          views: 215,
+          status: "공개",
+        },
+        {
+          date: "2026-03-10",
+          title: "3월 기업지원센터 공지사항",
+          category: "공지사항",
+          views: 128,
+          status: "공개",
+        },
+        {
+          date: "2026-03-08",
+          title: "비수도권 기업 특별 지원 프로그램",
+          category: "정책자금",
+          views: 97,
+          status: "공개",
+        },
+      ];
+
+      const MOCK_PAGES = [
+        { name: "메인 페이지", views: 1240, pct: 100 },
+        { name: "정책자금 안내", views: 876, pct: 71 },
+        { name: "회사 소개", views: 654, pct: 53 },
+        { name: "진행 프로세스", views: 432, pct: 35 },
+        { name: "게시글", views: 318, pct: 26 },
+      ];
+
+      // 페이지 로드 시 초기화
+      document.addEventListener("DOMContentLoaded", function () {
+        // 통계 카드 렌더링
+        document.getElementById("totalLeads").textContent = "47";
+        document.getElementById("totalLeadsChange").textContent = "전체 접수";
+        document.getElementById("totalLeadsChange").className = "stat-change";
+
+        document.getElementById("pendingLeads").textContent = "12";
+        document.getElementById("pendingLeadsChange").textContent = "신규 접수";
+        document.getElementById("pendingLeadsChange").className = "stat-change";
+
+        document.getElementById("completedLeads").textContent = "28";
+        document.getElementById("completedLeadsChange").textContent =
+          "처리 완료";
+        document.getElementById("completedLeadsChange").className =
+          "stat-change positive";
+
+        document.getElementById("totalPosts").textContent = "18";
+        document.getElementById("totalPostsChange").textContent = "공개 16개";
+        document.getElementById("totalPostsChange").className =
+          "stat-change positive";
+
+        // 최근 접수 내역
+        const tbody = document.getElementById("recentLeadsBody");
+        tbody.innerHTML = MOCK_LEADS.map(
+          (lead) => `
+          <tr>
+            <td data-label="접수일">${lead.date}</td>
+            <td data-label="기업명">${lead.company}</td>
+            <td data-label="대표자">${lead.name}</td>
+            <td data-label="연락처">${lead.phone}</td>
+            <td data-label="필요자금">${lead.amount}</td>
+            <td data-label="상태"><span class="status-badge ${getStatusClass(lead.status)}">${lead.status}</span></td>
+          </tr>
+        `,
+        ).join("");
+
+        // 최근 게시글
+        const postsTbody = document.getElementById("recentPostsBody");
+        postsTbody.innerHTML = MOCK_POSTS.map(
+          (post) => `
+          <tr>
+            <td data-label="썸네일">
+              <div style="width:60px; height:40px; background:#f3f4f6; border-radius:4px; display:flex; align-items:center; justify-content:center; color:#9ca3af;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </div>
+            </td>
+            <td data-label="작성일">${post.date}</td>
+            <td data-label="제목">${post.title}</td>
+            <td data-label="카테고리"><span class="category-badge ${getCategoryClass(post.category)}">${post.category}</span></td>
+            <td data-label="조회수">${post.views}</td>
+            <td data-label="상태"><span class="status-badge complete">${post.status}</span></td>
+          </tr>
+        `,
+        ).join("");
+
+        // 인기 페이지
+        const keywordList = document.getElementById("keywordList");
+        keywordList.innerHTML = MOCK_PAGES.map(
+          (page, idx) => `
+          <li class="keyword-item">
+            <span class="keyword-rank">${idx + 1}</span>
+            <div class="keyword-info">
+              <span class="keyword-text">${page.name}</span>
+              <div class="keyword-bar">
+                <div class="keyword-bar-fill" style="width: ${page.pct}%"></div>
+              </div>
+            </div>
+            <span class="keyword-count">${page.views}회</span>
+          </li>
+        `,
+        ).join("");
+
+        // 주간 현황 차트 (샘플 데이터)
+        const ctx = document.getElementById("combinedChart");
+        if (ctx) {
+          new Chart(ctx, {
+            type: "line",
+            data: {
+              labels: ["3/11", "3/12", "3/13", "3/14", "3/15", "3/16", "3/17"],
+              datasets: [
+                {
+                  label: "방문자",
+                  data: [145, 132, 198, 167, 210, 189, 224],
+                  borderColor: "#1d00ad",
+                  backgroundColor: "rgba(29,0,173,0.08)",
+                  tension: 0.4,
+                  fill: true,
+                },
+                {
+                  label: "페이지뷰",
+                  data: [320, 298, 445, 387, 512, 423, 498],
+                  borderColor: "#10b981",
+                  backgroundColor: "rgba(16,185,129,0.06)",
+                  tension: 0.4,
+                  fill: false,
+                },
+                {
+                  label: "접수",
+                  data: [3, 2, 7, 5, 8, 4, 6],
+                  borderColor: "#ef4444",
+                  backgroundColor: "rgba(239,68,68,0.08)",
+                  tension: 0.4,
+                  fill: false,
+                  yAxisID: "y1",
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: { mode: "index", intersect: false },
+              scales: {
+                y: { beginAtZero: true },
+                y1: {
+                  beginAtZero: true,
+                  position: "right",
+                  grid: { drawOnChartArea: false },
+                },
+              },
+              plugins: { legend: { display: false } },
+            },
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
