@@ -1,9 +1,0 @@
-name = "jsbiz"
-main = "src/index.js"
-compatibility_date = "2024-01-01"
-
-[vars]
-AIRTABLE_BASE_ID = "appdhUcKvhIN2xAbC"
-AIRTABLE_TABLE_ID = "tblDhceX2nCM7MsUS"
-TELEGRAM_ADMIN_CHAT_ID = "-1003411078967"
-ALLOWED_ORIGINS = "https://sonjuseong-jsbiz.vercel.app,https://xn--js-j52if34d3ff1tbnyjj1r.kr"

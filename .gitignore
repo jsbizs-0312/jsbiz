@@ -39,6 +39,9 @@ NEXT_SESSION_*.md
 wireframe-*.html
 mockup-*.html
 
+# worker (deployed separately via wrangler)
+worker/
+
 #Ignore vscode AI rules
 .github\instructions\codacy.instructions.md
 
