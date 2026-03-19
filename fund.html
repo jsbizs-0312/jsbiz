@@ -54,8 +54,10 @@
     />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
 
     <!-- Main Stylesheet -->
     <link rel="stylesheet" href="css/styles.css?v=1773823592" />
@@ -826,6 +828,20 @@
         }
       }
     </style>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "정부정책자금 컨설팅",
+        "provider": { "@type": "Organization", "name": "JS기업지원센터" },
+        "serviceType": "정부정책자금 확보 컨설팅",
+        "description": "중소기업·소상공인을 위한 정부정책자금·지원금 확보 전문 컨설팅 서비스",
+        "areaServed": { "@type": "Country", "name": "대한민국" },
+        "url": "https://xn--js-j52if34d3ff1tbnyjj1r.kr/fund.html"
+      }
+    </script>
   </head>
   <body>
     <!-- ================================================
@@ -2716,7 +2732,70 @@
     <!-- ================================================
      FOOTER
      ================================================ -->
-<!-- MOBILE BOTTOM NAV -->    <nav class="jsbiz-bottom-nav">      <a href="index.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>홈</span></a>      <a href="company.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>회사소개</span></a>      <a href="fund.html#form" class="jsbiz-bottom-nav-item jsbiz-bottom-nav-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg><span>무료심사</span></a>      <a href="pro.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"/></svg><span>전문서비스</span></a>      <a href="mkt.html" class="jsbiz-bottom-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>마케팅</span></a>    </nav>
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="jsbiz-bottom-nav">
+      <a href="index.html" class="jsbiz-bottom-nav-item"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" /></svg
+        ><span>홈</span></a
+      >
+      <a href="company.html" class="jsbiz-bottom-nav-item"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" /></svg
+        ><span>회사소개</span></a
+      >
+      <a
+        href="fund.html#form"
+        class="jsbiz-bottom-nav-item jsbiz-bottom-nav-cta"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+          />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="12" y1="18" x2="12" y2="12" />
+          <line x1="9" y1="15" x2="15" y2="15" /></svg
+        ><span>무료심사</span></a
+      >
+      <a href="pro.html" class="jsbiz-bottom-nav-item"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5z"
+          /></svg
+        ><span>전문서비스</span></a
+      >
+      <a href="mkt.html" class="jsbiz-bottom-nav-item"
+        ><svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg
+        ><span>마케팅</span></a
+      >
+    </nav>
     <footer class="jsbiz-footer">
       <div class="jsbiz-footer-wrapper">
         <div class="jsbiz-footer-container">

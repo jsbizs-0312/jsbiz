@@ -55,8 +55,10 @@
     />
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="favicon.png" />
-    <link rel="apple-touch-icon" href="favicon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
 
     <!-- Main Stylesheet -->
     <link
@@ -695,6 +697,20 @@
         }
       }
     </style>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "전문 서비스",
+        "provider": { "@type": "Organization", "name": "JS기업지원센터" },
+        "serviceType": "법률·세무·노무·특허 전문 자문",
+        "description": "법률, 세무, 노무, 특허 분야 전문가 네트워크를 통한 통합 자문 서비스",
+        "areaServed": { "@type": "Country", "name": "대한민국" },
+        "url": "https://xn--js-j52if34d3ff1tbnyjj1r.kr/pro.html"
+      }
+    </script>
   </head>
   <body>
     <!-- ================================================

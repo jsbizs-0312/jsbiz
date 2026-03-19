@@ -280,15 +280,8 @@
   // FORM HANDLING
   // ================================================
 
-  // Cloudflare Workers URL (JS기업지원센터용으로 변경 필요)
-  // const WORKER_URL = 'https://keai.lkh1000712.workers.dev/'; // TODO: JS기업지원센터 Worker URL로 변경
-  const WORKER_URL = "";
-
-  // Airtable 설정 - JS기업지원센터 (토큰은 Worker 환경변수에서 관리)
-  const AIRTABLE_CONFIG = {
-    baseId: "appYxrGK0yOZ8YdIG",
-    tableName: "고객정보",
-  };
+  // Cloudflare Workers URL
+  const WORKER_URL = "https://jsbiz.jusunge2603.workers.dev/api/consult";
 
   // 브랜드 정보 - JS기업지원센터
   const BRAND_INFO = {
@@ -329,131 +322,20 @@
     successMessage.classList.remove("active");
     errorMessage.classList.remove("active");
 
-    const customerName = form.name.value;
-    const customerEmail = form.email.value;
-    const customerPhone = form.phone.value;
-    const companyName = form.company.value;
     const fundTypesArray = Array.from(fundTypes).map((cb) => cb.value);
-    const fundTypesList = fundTypesArray.join(", ");
-
-    const airtableFields = {
-      기업명: companyName,
-      사업자번호: form.bizno.value,
-      대표자명: customerName,
-      연락처: customerPhone,
-      이메일: customerEmail,
-      업종: form.industry.value || "-",
-      설립연도: form.founded.value || "-",
-      통화가능시간: form.consultTime.value,
-      필요자금규모: form.amount.value || "-",
-      자금종류: fundTypesArray.join(", "),
-      문의사항: form.message.value || "",
-      개인정보동의: form.privacy.checked,
-    };
-
-    const customerHtml = `
-<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"></head>
-<body style="font-family: 'Pretendard', -apple-system, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; margin: 0; padding: 0;">
-    <div style="max-width: 600px; margin: 0 auto; background: #fff;">
-        <div style="background: #0F4C81; padding: 20px; text-align: center;">
-            <h2 style="color: #fff; margin: 0; font-size: 20px;">자금 심사 신청이 접수되었습니다</h2>
-        </div>
-        <div style="padding: 30px;">
-            <p>${customerName} 대표님, 안녕하세요.<br>${BRAND_INFO.name}입니다.</p>
-            <p>자금 심사 신청이 정상적으로 접수되었습니다.</p>
-            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #0F4C81;">
-                <h3 style="margin-top: 0; color: #0F4C81; font-size: 16px;">신청 정보</h3>
-                <table style="width: 100%; font-size: 14px;">
-                    <tr><td style="padding: 5px 0; color: #666;">기업명</td><td style="padding: 5px 0; font-weight: 600;">${companyName}</td></tr>
-                    <tr><td style="padding: 5px 0; color: #666;">대표자</td><td style="padding: 5px 0; font-weight: 600;">${customerName}</td></tr>
-                    <tr><td style="padding: 5px 0; color: #666;">연락처</td><td style="padding: 5px 0; font-weight: 600;">${customerPhone}</td></tr>
-                    <tr><td style="padding: 5px 0; color: #666;">필요 자금</td><td style="padding: 5px 0; font-weight: 600;">${form.amount.value || "미입력"}</td></tr>
-                    <tr><td style="padding: 5px 0; color: #666;">자금 종류</td><td style="padding: 5px 0; font-weight: 600;">${fundTypesList}</td></tr>
-                </table>
-            </div>
-            <p style="background: #e8f4fd; padding: 15px; border-radius: 8px; text-align: center; color: #0F4C81; font-weight: 600;">담당 전문가가 24시간 내 연락드리겠습니다.</p>
-        </div>
-        <div style="background: #f8f9fa; padding: 25px 30px; border-top: 1px solid #eee;">
-            <div style="text-align: center;">
-                <img src="${BRAND_INFO.logo}" alt="${BRAND_INFO.name}" style="height: 35px; margin-bottom: 20px;">
-            </div>
-            <div style="background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-                <table style="width: 100%; font-size: 13px; color: #555;">
-                    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><span style="color: #999;">대표</span></td><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; text-align: right; font-weight: 500;">${BRAND_INFO.ceo}</td></tr>
-                    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><span style="color: #999;">대표전화</span></td><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; text-align: right; font-weight: 500;">${BRAND_INFO.phone}</td></tr>
-                    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><span style="color: #999;">이메일</span></td><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; text-align: right; font-weight: 500;">${BRAND_INFO.email}</td></tr>
-                    <tr><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0;"><span style="color: #999;">주소</span></td><td style="padding: 8px 0; border-bottom: 1px solid #f0f0f0; text-align: right; font-weight: 500; line-height: 1.5;">인천광역시 서구 중봉대로 612번길 10-20<br><span style="color: #888;">505-J302호 (청라동, 청라프라자)</span></td></tr>
-                    <tr><td style="padding: 8px 0;"><span style="color: #999;">사업자번호</span></td><td style="padding: 8px 0; text-align: right; font-weight: 500;">${BRAND_INFO.bizno}</td></tr>
-                </table>
-            </div>
-            <p style="text-align: center; margin-top: 15px; font-size: 12px; color: #999;">상담시간: ${BRAND_INFO.hours}</p>
-        </div>
-    </div>
-</body>
-</html>`;
-
-    const staffHtml = `
-<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"></head>
-<body style="font-family: 'Pretendard', sans-serif; line-height: 1.6; color: #333;">
-    <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h2 style="color: #0F4C81; border-bottom: 3px solid #0F4C81; padding-bottom: 10px;">
-            🔔 새로운 심사 신청
-        </h2>
-
-        <div style="background: #f9f9f9; padding: 15px; border-radius: 5px; margin: 20px 0;">
-            <h3 style="margin-top: 0;">📋 기업 정보</h3>
-            <p><strong>기업명:</strong> ${companyName}</p>
-            <p><strong>사업자번호:</strong> ${form.bizno.value}</p>
-            <p><strong>업종:</strong> ${form.industry.value || "-"}</p>
-            <p><strong>설립연도:</strong> ${form.founded.value || "-"}</p>
-        </div>
-
-        <div style="background: #f9f9f9; padding: 15px; border-radius: 5px; margin: 20px 0;">
-            <h3 style="margin-top: 0;">👤 담당자 정보</h3>
-            <p><strong>대표자명:</strong> ${customerName}</p>
-            <p><strong>연락처:</strong> ${customerPhone}</p>
-            <p><strong>이메일:</strong> ${customerEmail}</p>
-            <p><strong>통화가능시간:</strong> ${form.consultTime.value}</p>
-        </div>
-
-        <div style="background: #f9f9f9; padding: 15px; border-radius: 5px; margin: 20px 0;">
-            <h3 style="margin-top: 0;">💰 자금 정보</h3>
-            <p><strong>필요 자금 규모:</strong> ${form.amount.value || "-"}</p>
-            <p><strong>자금 종류:</strong> ${fundTypesList}</p>
-        </div>
-
-        <div style="background: #e3f2fd; padding: 15px; border-radius: 5px; margin: 20px 0; border-left: 4px solid #0F4C81;">
-            <h3 style="margin-top: 0;">📝 문의 내용</h3>
-            <p style="white-space: pre-wrap;">${form.message.value || "(문의사항 없음)"}</p>
-        </div>
-
-        <p style="color: #666; font-size: 14px;">
-            신청일시: ${new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })}
-        </p>
-    </div>
-</body>
-</html>`;
 
     const payload = {
-      // 토큰은 Worker 환경변수에서 사용 (보안)
-      airtableBaseId: AIRTABLE_CONFIG.baseId,
-      tableName: AIRTABLE_CONFIG.tableName,
-      airtableFields: airtableFields,
-
-      emailFrom: `${BRAND_INFO.name} <noreply@policy-fund.online>`,
-
-      customerEmail: customerEmail,
-      customerSubject: `[${BRAND_INFO.name}] 자금 심사 신청이 접수되었습니다`,
-      customerHtml: customerHtml,
-
-      staffEmail: BRAND_INFO.email,
-      staffBcc: "mkt@polarad.co.kr",
-      staffSubject: `[${BRAND_INFO.name}] 새로운 심사 신청 - ${companyName} (${customerName})`,
-      staffHtml: staffHtml,
+      companyName: form.company.value,
+      bizNumber: form.bizno.value,
+      industry: form.industry.value || "",
+      foundedYear: form.founded.value || "",
+      fundAmount: form.amount.value || "",
+      fundType: fundTypesArray.join(", "),
+      ceoName: form.name.value,
+      phone: form.phone.value,
+      email: form.email.value,
+      availableTime: form.consultTime.value,
+      message: form.message.value || "",
     };
 
     try {

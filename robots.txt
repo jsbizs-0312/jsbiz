@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /admin-login.html
+Disallow: /wireframe-*
+Disallow: /mockup-*
+
+Sitemap: https://xn--js-j52if34d3ff1tbnyjj1r.kr/sitemap.xml
