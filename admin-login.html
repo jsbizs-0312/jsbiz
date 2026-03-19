@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>관리자 로그인 -</title>
+    <title>관리자 로그인 - JSbiz</title>
     <meta name="robots" content="noindex, nofollow" />
     <style>
       * {
@@ -65,16 +65,14 @@
         margin-bottom: 8px;
       }
 
-      .password-input-wrapper {
-        position: relative;
-      }
-
       .form-group input {
         width: 100%;
-        padding: 14px 48px 14px 16px;
+        padding: 14px 16px;
         border: 2px solid #e5e7eb;
         border-radius: 10px;
-        font-size: 16px;
+        font-size: 20px;
+        letter-spacing: 8px;
+        text-align: center;
         transition: all 0.2s;
         outline: none;
       }
@@ -100,23 +98,6 @@
         75% {
           transform: translateX(5px);
         }
-      }
-
-      .toggle-password {
-        position: absolute;
-        right: 14px;
-        top: 50%;
-        transform: translateY(-50%);
-        background: none;
-        border: none;
-        cursor: pointer;
-        padding: 4px;
-        color: #9ca3af;
-        transition: color 0.2s;
-      }
-
-      .toggle-password:hover {
-        color: #374151;
       }
 
       .submit-btn {
@@ -148,6 +129,17 @@
         box-shadow: none;
       }
 
+      .submit-btn.secondary {
+        background: #f3f4f6;
+        color: #374151;
+        margin-top: 12px;
+      }
+
+      .submit-btn.secondary:hover {
+        background: #e5e7eb;
+        box-shadow: none;
+      }
+
       .error-message {
         background: #fef2f2;
         border: 1px solid #fecaca;
@@ -162,6 +154,23 @@
       }
 
       .error-message.show {
+        display: flex;
+      }
+
+      .success-message {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #16a34a;
+        padding: 12px 16px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        display: none;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .success-message.show {
         display: flex;
       }
 
@@ -180,6 +189,39 @@
         height: 16px;
         vertical-align: middle;
         margin-right: 4px;
+      }
+
+      .step {
+        display: none;
+      }
+
+      .step.active {
+        display: block;
+      }
+
+      .telegram-info {
+        text-align: center;
+        padding: 16px;
+        background: #eff6ff;
+        border-radius: 10px;
+        margin-bottom: 24px;
+        font-size: 14px;
+        color: #1e40af;
+        line-height: 1.6;
+      }
+
+      .telegram-info svg {
+        width: 32px;
+        height: 32px;
+        margin-bottom: 8px;
+        color: #3b82f6;
+      }
+
+      .resend-timer {
+        font-size: 13px;
+        color: #6b7280;
+        text-align: center;
+        margin-top: 8px;
       }
     </style>
   </head>
@@ -205,53 +247,84 @@
             d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
           />
         </svg>
-        <span>비밀번호가 올바르지 않습니다.</span>
+        <span id="errorText">오류가 발생했습니다.</span>
       </div>
 
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="password">비밀번호</label>
-          <div class="password-input-wrapper">
+      <div class="success-message" id="successMessage">
+        <svg
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M5 13l4 4L19 7"
+          />
+        </svg>
+        <span id="successText">인증번호가 발송되었습니다.</span>
+      </div>
+
+      <!-- Step 1: 인증번호 요청 -->
+      <div class="step active" id="step1">
+        <div class="telegram-info">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+            />
+          </svg>
+          <br />
+          텔레그램으로 인증번호를 받아<br />로그인합니다.
+        </div>
+        <button
+          type="button"
+          class="submit-btn"
+          id="requestBtn"
+          onclick="requestCode()"
+        >
+          인증번호 요청
+        </button>
+      </div>
+
+      <!-- Step 2: 인증번호 입력 -->
+      <div class="step" id="step2">
+        <form id="verifyForm" onsubmit="verifyCode(event)">
+          <div class="form-group">
+            <label for="authCode">인증번호 6자리</label>
             <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="비밀번호를 입력하세요"
-              autocomplete="current-password"
+              type="text"
+              id="authCode"
+              name="authCode"
+              placeholder="000000"
+              maxlength="6"
+              inputmode="numeric"
+              pattern="[0-9]*"
+              autocomplete="one-time-code"
               required
             />
-            <button
-              type="button"
-              class="toggle-password"
-              onclick="togglePassword()"
-            >
-              <svg
-                id="eyeIcon"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                />
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                />
-              </svg>
-            </button>
           </div>
-        </div>
 
-        <button type="submit" class="submit-btn" id="submitBtn">로그인</button>
-      </form>
+          <button type="submit" class="submit-btn" id="verifyBtn">
+            인증 확인
+          </button>
+        </form>
+        <button
+          type="button"
+          class="submit-btn secondary"
+          id="resendBtn"
+          onclick="requestCode()"
+          disabled
+        >
+          인증번호 재발송
+        </button>
+        <div class="resend-timer" id="resendTimer"></div>
+      </div>
 
       <div class="security-notice">
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -262,88 +335,169 @@
             d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
           />
         </svg>
-        접근 권한이 있는 관리자만 로그인할 수 있습니다.
+        텔레그램 관리자 채널의 인증번호로만 로그인할 수 있습니다.
       </div>
     </div>
 
     <script>
-      const form = document.getElementById("loginForm");
-      const passwordInput = document.getElementById("password");
+      const API_BASE = "https://jsbiz.jusunge2603.workers.dev";
       const errorMessage = document.getElementById("errorMessage");
-      const submitBtn = document.getElementById("submitBtn");
+      const errorText = document.getElementById("errorText");
+      const successMessage = document.getElementById("successMessage");
+      const successText = document.getElementById("successText");
 
-      // URL에서 redirect 파라미터 가져오기
-      const urlParams = new URLSearchParams(window.location.search);
-      const redirectPath = urlParams.get("redirect") || "/dashboard";
+      let resendCountdown = null;
 
-      function togglePassword() {
-        const type = passwordInput.type === "password" ? "text" : "password";
-        passwordInput.type = type;
+      function showError(msg) {
+        errorText.textContent = msg;
+        errorMessage.classList.add("show");
+        successMessage.classList.remove("show");
+      }
 
-        const eyeIcon = document.getElementById("eyeIcon");
-        if (type === "text") {
-          eyeIcon.innerHTML = `
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
-                `;
-        } else {
-          eyeIcon.innerHTML = `
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
-                `;
+      function showSuccess(msg) {
+        successText.textContent = msg;
+        successMessage.classList.add("show");
+        errorMessage.classList.remove("show");
+      }
+
+      function hideMessages() {
+        errorMessage.classList.remove("show");
+        successMessage.classList.remove("show");
+      }
+
+      function startResendTimer() {
+        const resendBtn = document.getElementById("resendBtn");
+        const resendTimer = document.getElementById("resendTimer");
+        let seconds = 60;
+
+        resendBtn.disabled = true;
+        resendTimer.textContent = `${seconds}초 후 재발송 가능`;
+
+        if (resendCountdown) clearInterval(resendCountdown);
+        resendCountdown = setInterval(() => {
+          seconds--;
+          if (seconds <= 0) {
+            clearInterval(resendCountdown);
+            resendBtn.disabled = false;
+            resendTimer.textContent = "";
+          } else {
+            resendTimer.textContent = `${seconds}초 후 재발송 가능`;
+          }
+        }, 1000);
+      }
+
+      async function requestCode() {
+        const requestBtn = document.getElementById("requestBtn");
+        const resendBtn = document.getElementById("resendBtn");
+        const btn = document
+          .getElementById("step1")
+          .classList.contains("active")
+          ? requestBtn
+          : resendBtn;
+
+        btn.disabled = true;
+        btn.textContent = "발송 중...";
+        hideMessages();
+
+        try {
+          const res = await fetch(`${API_BASE}/api/admin-auth`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({}),
+          });
+
+          const data = await res.json();
+
+          if (data.success) {
+            document.getElementById("step1").classList.remove("active");
+            document.getElementById("step2").classList.add("active");
+            showSuccess("텔레그램으로 인증번호가 발송되었습니다.");
+            startResendTimer();
+            setTimeout(() => {
+              document.getElementById("authCode").focus();
+            }, 100);
+          } else {
+            showError(data.error || "인증번호 발송에 실패했습니다.");
+          }
+        } catch (err) {
+          showError("서버 연결에 실패했습니다.");
+        } finally {
+          btn.disabled = false;
+          requestBtn.textContent = "인증번호 요청";
+          resendBtn.textContent = "인증번호 재발송";
+          if (document.getElementById("step2").classList.contains("active")) {
+            startResendTimer();
+          }
         }
       }
 
-      form.addEventListener("submit", async (e) => {
+      async function verifyCode(e) {
         e.preventDefault();
+        const code = document.getElementById("authCode").value.trim();
+        const verifyBtn = document.getElementById("verifyBtn");
 
-        const password = passwordInput.value;
-
-        if (!password) {
-          passwordInput.classList.add("error");
+        if (!code || code.length !== 6) {
+          document.getElementById("authCode").classList.add("error");
+          showError("6자리 인증번호를 입력해주세요.");
           return;
         }
 
-        submitBtn.disabled = true;
-        submitBtn.textContent = "확인 중...";
-        errorMessage.classList.remove("show");
-        passwordInput.classList.remove("error");
+        verifyBtn.disabled = true;
+        verifyBtn.textContent = "확인 중...";
+        hideMessages();
 
         try {
-          const response = await fetch("/api/admin-auth", {
+          const res = await fetch(`${API_BASE}/api/admin-verify`, {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ password }),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code }),
           });
 
-          const data = await response.json();
+          const data = await res.json();
 
-          if (data.success) {
-            window.location.href = redirectPath;
+          if (data.success && data.token) {
+            localStorage.setItem("jsbiz_admin_token", data.token);
+            showSuccess("인증 성공! 대시보드로 이동합니다.");
+            setTimeout(() => {
+              window.location.href = "/admin/";
+            }, 500);
           } else {
-            errorMessage.classList.add("show");
-            passwordInput.classList.add("error");
-            passwordInput.focus();
+            showError(data.error || "인증에 실패했습니다.");
+            document.getElementById("authCode").classList.add("error");
+            document.getElementById("authCode").focus();
           }
-        } catch (error) {
-          console.error("Login error:", error);
-          errorMessage.classList.add("show");
-          passwordInput.classList.add("error");
+        } catch (err) {
+          showError("서버 연결에 실패했습니다.");
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.textContent = "로그인";
+          verifyBtn.disabled = false;
+          verifyBtn.textContent = "인증 확인";
         }
-      });
+      }
 
-      // 에러 상태 제거
-      passwordInput.addEventListener("input", () => {
-        passwordInput.classList.remove("error");
-        errorMessage.classList.remove("show");
-      });
+      // 입력 시 에러 상태 제거
+      document
+        .getElementById("authCode")
+        .addEventListener("input", function () {
+          this.classList.remove("error");
+          hideMessages();
+          // 숫자만 입력
+          this.value = this.value.replace(/[^0-9]/g, "");
+        });
 
-      // 페이지 로드 시 비밀번호 입력창에 포커스
-      passwordInput.focus();
+      // 이미 로그인된 경우 대시보드로 이동
+      const token = localStorage.getItem("jsbiz_admin_token");
+      if (token) {
+        try {
+          const payload = JSON.parse(atob(token));
+          if (payload.exp > Date.now()) {
+            window.location.href = "/admin/";
+          } else {
+            localStorage.removeItem("jsbiz_admin_token");
+          }
+        } catch {
+          localStorage.removeItem("jsbiz_admin_token");
+        }
+      }
     </script>
   </body>
 </html>
