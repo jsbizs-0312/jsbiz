@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="ko">
   <head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("jsbiz_admin_token");
+        if (!t) {
+          location.href = "/admin-login";
+          return;
+        }
+        try {
+          var p = JSON.parse(atob(t));
+          if (p.exp < Date.now()) throw 0;
+        } catch (e) {
+          localStorage.removeItem("jsbiz_admin_token");
+          location.href = "/admin-login";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>접수내역 - JS기업지원센터 Admin</title>
@@ -23,7 +39,7 @@
         </div>
 
         <nav class="sidebar-nav">
-          <a href="/" class="nav-item">
+          <a href="/dashboard" class="nav-item">
             <span class="nav-icon">
               <svg
                 width="20"
@@ -445,7 +461,7 @@
     <nav class="bottom-nav">
       <ul class="bottom-nav-list">
         <li class="bottom-nav-item">
-          <a href="/" class="bottom-nav-link">
+          <a href="/dashboard" class="bottom-nav-link">
             <span class="bottom-nav-icon">
               <svg
                 viewBox="0 0 24 24"
@@ -522,12 +538,64 @@
 
     <script src="/js/components.js"></script>
     <script>
+      const API_BASE = "https://jsbiz.jusunge2603.workers.dev";
+
+      // Airtable 필드 ID 매핑
+      const F = {
+        company: "fld76EQt8pI5wZT2f",
+        bizNumber: "fldDsXzCJ3Atp7Xuh",
+        industry: "fldIIQPwWwd89640a",
+        foundedYear: "fldHvefKqkWd9wTOj",
+        fundAmount: "fldxUOfkeU8tLP9m4",
+        fundType: "fldtSYYIXPTlSJcDT",
+        ceoName: "fldHwYTsWree2KGQe",
+        phone: "fldz2CTRYIERdRTgh",
+        email: "fldi1pKqTFx1DwVQs",
+        callTime: "fldZYFyw2g0JBmXns",
+        message: "fldKkUCKTNsUg7FCF",
+        date: "fld9EGNbrLeCpefTx",
+      };
+
+      // Airtable field name → normalizeLead key 매핑
+      const FIELD_NAME_MAP = {
+        Company: "company",
+        BizNumber: "bizNumber",
+        Industry: "industry",
+        FoundedYear: "foundedYear",
+        FundAmount: "fundAmount",
+        FundType: "fundType",
+        CEO: "ceoName",
+        Phone: "phone",
+        Email: "email",
+        AvailableTime: "callTime",
+        Message: "message",
+        CreatedAt: "date",
+      };
+
+      function getAuthToken() {
+        return localStorage.getItem("jsbiz_admin_token");
+      }
+
+      function f(record, key) {
+        // 1. field ID로 찾기
+        if (F[key] && record[F[key]]) return record[F[key]];
+        // 2. 소문자 키로 찾기
+        if (record[key]) return record[key];
+        // 3. Airtable field name으로 찾기 (대문자 키)
+        for (const [fieldName, mappedKey] of Object.entries(FIELD_NAME_MAP)) {
+          if (mappedKey === key && record[fieldName]) return record[fieldName];
+        }
+        return "";
+      }
+
       // 상태 관리
       let allLeads = [];
       let filteredLeads = [];
       let currentPage = 1;
       let pageSize = 10;
       let currentDetailLead = null;
+      let airtableOffset = null;
+      let isLoadingMore = false;
 
       // 사이드바 토글
       function toggleSidebar() {
@@ -538,7 +606,8 @@
       // 로그아웃
       function logout() {
         if (confirm("로그아웃 하시겠습니까?")) {
-          window.location.href = "/";
+          localStorage.removeItem("jsbiz_admin_token");
+          window.location.href = "/admin-login";
         }
       }
 
@@ -547,103 +616,75 @@
         loadLeads();
       });
 
-      // 목업 데이터 로드
-      function loadLeads() {
-        allLeads = [
-          {
-            id: "1",
-            date: "2026-03-15",
-            company: "(주)한국기업",
-            name: "김철수",
-            phone: "010-1234-5678",
-            email: "kim@hankuk.co.kr",
-            business: "제조업",
-            region: "서울",
-            amount: "5천만원",
-            callTime: "오전 10시~12시",
-            revenue: "15억",
-            status: "pending",
-            memo: "",
-            content: "운전자금 필요합니다.",
-          },
-          {
-            id: "2",
-            date: "2026-03-14",
-            company: "스타트업코리아",
-            name: "이영희",
-            phone: "010-2345-6789",
-            email: "lee@startup.kr",
-            business: "IT서비스",
-            region: "경기",
-            amount: "1억원",
-            callTime: "오후 2시~4시",
-            revenue: "3억",
-            status: "progress",
-            memo: "서류 검토 중",
-            content: "시설자금 및 운전자금 문의",
-          },
-          {
-            id: "3",
-            date: "2026-03-13",
-            company: "중소제조㈜",
-            name: "박민준",
-            phone: "010-3456-7890",
-            email: "",
-            business: "제조업",
-            region: "인천",
-            amount: "3억원",
-            callTime: "오전 9시~11시",
-            revenue: "28억",
-            status: "complete",
-            memo: "승인 완료",
-            content: "설비 구입 자금",
-          },
-          {
-            id: "4",
-            date: "2026-03-12",
-            company: "서울유통",
-            name: "최수진",
-            phone: "010-4567-8901",
-            email: "choi@seoul.co.kr",
-            business: "도소매",
-            region: "서울",
-            amount: "2억원",
-            callTime: "오후 1시~3시",
-            revenue: "45억",
-            status: "pending",
-            memo: "",
-            content: "운전자금 신청",
-          },
-          {
-            id: "5",
-            date: "2026-03-11",
-            company: "부산물류㈜",
-            name: "정대현",
-            phone: "010-5678-9012",
-            email: "jung@busanlog.co.kr",
-            business: "운수업",
-            region: "부산",
-            amount: "8천만원",
-            callTime: "오전 11시~1시",
-            revenue: "22억",
-            status: "progress",
-            memo: "추가서류 요청",
-            content: "차량 구입 자금",
-          },
-        ];
-        filteredLeads = [...allLeads];
-        renderLeads();
+      // Airtable에서 리드 로드
+      async function loadLeads() {
+        const tbody = document.getElementById("leadsTableBody");
+        tbody.innerHTML =
+          '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--neutral-400)">데이터를 불러오는 중...</td></tr>';
+
+        allLeads = [];
+        airtableOffset = null;
+
+        try {
+          // 모든 페이지 로드 (Airtable pageSize=20)
+          do {
+            let url = API_BASE + "/api/leads";
+            if (airtableOffset) url += "?offset=" + airtableOffset;
+
+            const res = await fetch(url, {
+              headers: { Authorization: "Bearer " + getAuthToken() },
+            });
+
+            if (res.status === 401) {
+              localStorage.removeItem("jsbiz_admin_token");
+              location.href = "/admin-login";
+              return;
+            }
+
+            if (!res.ok) throw new Error("API 오류");
+
+            const data = await res.json();
+            const leads = (data.leads || []).map(normalizeLead);
+            allLeads.push(...leads);
+            airtableOffset = data.offset || null;
+          } while (airtableOffset);
+
+          filteredLeads = [...allLeads];
+          currentPage = 1;
+          renderLeads();
+        } catch (err) {
+          console.error("Leads load error:", err);
+          tbody.innerHTML =
+            '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--error,#ef4444)">데이터 로드 실패: ' +
+            err.message +
+            "</td></tr>";
+        }
       }
 
-      // 상태값 매핑
-      function mapStatus(status) {
-        const statusMap = {
-          신규: "pending",
-          상담중: "progress",
-          완료: "complete",
-          취소: "cancel",
+      // Airtable 레코드를 표준 형태로 변환
+      function normalizeLead(raw) {
+        const dateRaw = f(raw, "date");
+        const dateStr = dateRaw ? dateRaw.split("T")[0] : "-";
+        return {
+          id: raw.id,
+          date: dateStr,
+          dateRaw: dateRaw,
+          company: f(raw, "company") || "-",
+          name: f(raw, "ceoName") || "-",
+          phone: f(raw, "phone") || "-",
+          email: f(raw, "email") || "",
+          business: f(raw, "industry") || "-",
+          region: "-",
+          amount: f(raw, "fundAmount") || "-",
+          fundType: f(raw, "fundType") || "-",
+          callTime: f(raw, "callTime") || "",
+          bizNumber: f(raw, "bizNumber") || "",
+          foundedYear: f(raw, "foundedYear") || "",
+          content: f(raw, "message") || "",
+          status: "pending",
+          memo: "",
+          _raw: raw,
         };
-        return statusMap[status] || "pending";
       }
 
       // 접수 목록 렌더링
@@ -657,53 +698,49 @@
           filteredLeads.length;
 
         if (pageLeads.length === 0) {
-          tbody.innerHTML = `
-          <tr>
-            <td colspan="11" style="text-align: center; padding: 40px; color: var(--neutral-400);">
-              검색 결과가 없습니다.
-            </td>
-          </tr>
-        `;
+          tbody.innerHTML =
+            '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--neutral-400)">검색 결과가 없습니다.</td></tr>';
+          updatePagination();
           return;
         }
 
         tbody.innerHTML = pageLeads
           .map(
             (lead) => `
-        <tr>
-          <td><input type="checkbox" class="lead-checkbox" data-id="${lead.id}"></td>
-          <td data-label="접수일">${lead.date}</td>
-          <td data-label="기업명">${lead.company}</td>
-          <td data-label="대표자">${lead.name}</td>
-          <td data-label="연락처"><a href="tel:${lead.phone}">${lead.phone}</a></td>
-          <td data-label="업종">${lead.business}</td>
-          <td data-label="지역">${lead.region}</td>
-          <td data-label="희망금액">${lead.amount}</td>
-          <td data-label="상태">
-            <select class="status-select ${lead.status}" onchange="updateStatus(${lead.id}, this.value)">
-              <option value="pending" ${lead.status === "pending" ? "selected" : ""}>대기중</option>
-              <option value="progress" ${lead.status === "progress" ? "selected" : ""}>상담중</option>
-              <option value="complete" ${lead.status === "complete" ? "selected" : ""}>완료</option>
-              <option value="cancel" ${lead.status === "cancel" ? "selected" : ""}>취소</option>
-            </select>
-          </td>
-          <td data-label="메모"><input type="text" class="memo-input" value="${lead.memo}" placeholder="메모 입력..." onchange="updateMemo('${lead.id}', this.value)"></td>
-          <td>
-            <button class="btn-icon" onclick="showDetail('${lead.id}')" title="상세보기">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-            <button class="btn-icon btn-icon-danger" onclick="deleteLead('${lead.id}')" title="삭제">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="3 6 5 6 21 6"/>
-                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-              </svg>
-            </button>
-          </td>
-        </tr>
-      `,
+          <tr>
+            <td><input type="checkbox" class="lead-checkbox" data-id="${lead.id}"></td>
+            <td data-label="접수일">${lead.date}</td>
+            <td data-label="기업명">${lead.company}</td>
+            <td data-label="대표자">${lead.name}</td>
+            <td data-label="연락처"><a href="tel:${lead.phone}">${lead.phone}</a></td>
+            <td data-label="업종">${lead.business}</td>
+            <td data-label="지역">${lead.region}</td>
+            <td data-label="희망금액">${lead.amount}</td>
+            <td data-label="상태">
+              <select class="status-select ${lead.status}" onchange="updateStatus('${lead.id}', this.value)">
+                <option value="pending" ${lead.status === "pending" ? "selected" : ""}>대기중</option>
+                <option value="progress" ${lead.status === "progress" ? "selected" : ""}>상담중</option>
+                <option value="complete" ${lead.status === "complete" ? "selected" : ""}>완료</option>
+                <option value="cancel" ${lead.status === "cancel" ? "selected" : ""}>취소</option>
+              </select>
+            </td>
+            <td data-label="메모"><input type="text" class="memo-input" value="${lead.memo}" placeholder="메모 입력..." onchange="updateMemo('${lead.id}', this.value)"></td>
+            <td>
+              <button class="btn-icon" onclick="showDetail('${lead.id}')" title="상세보기">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+              <button class="btn-icon btn-icon-danger" onclick="deleteLead('${lead.id}')" title="삭제">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                </svg>
+              </button>
+            </td>
+          </tr>
+        `,
           )
           .join("");
 
@@ -712,14 +749,13 @@
 
       // 페이지네이션 업데이트
       function updatePagination() {
-        const totalPages = Math.ceil(filteredLeads.length / pageSize);
+        const totalPages = Math.ceil(filteredLeads.length / pageSize) || 1;
         document.getElementById("paginationInfo").textContent =
-          `${currentPage} / ${totalPages || 1} 페이지`;
+          `${currentPage} / ${totalPages} 페이지`;
         document.getElementById("prevBtn").disabled = currentPage <= 1;
         document.getElementById("nextBtn").disabled = currentPage >= totalPages;
       }
 
-      // 페이지 이동
       function prevPage() {
         if (currentPage > 1) {
           currentPage--;
@@ -741,17 +777,13 @@
         const days = document.getElementById("dateFilter").value;
 
         filteredLeads = allLeads.filter((lead) => {
-          // 상태 필터
           if (status && lead.status !== status) return false;
-
-          // 날짜 필터
           if (days !== "all") {
             const leadDate = new Date(lead.date);
             const cutoff = new Date();
             cutoff.setDate(cutoff.getDate() - parseInt(days));
             if (leadDate < cutoff) return false;
           }
-
           return true;
         });
 
@@ -764,38 +796,63 @@
         const keyword = document
           .getElementById("searchInput")
           .value.toLowerCase();
-
         if (!keyword) {
           filterLeads();
           return;
         }
 
-        filteredLeads = allLeads.filter((lead) => {
-          return (
+        filteredLeads = allLeads.filter(
+          (lead) =>
             lead.name.toLowerCase().includes(keyword) ||
             lead.phone.includes(keyword) ||
             lead.company.toLowerCase().includes(keyword) ||
-            lead.email.toLowerCase().includes(keyword)
-          );
-        });
+            lead.email.toLowerCase().includes(keyword),
+        );
 
         currentPage = 1;
         renderLeads();
       }
 
-      // 상태 업데이트 (목업)
+      // 상태 업데이트 (로컬만 - Airtable 상태 필드 추가 시 API 연동 가능)
       function updateStatus(id, status) {
         const lead = allLeads.find((l) => l.id === id);
-        if (lead) {
-          lead.status = status;
-        }
+        if (lead) lead.status = status;
       }
 
-      // 메모 업데이트 (목업)
+      // 메모 업데이트 (로컬만)
       function updateMemo(id, memo) {
         const lead = allLeads.find((l) => l.id === id);
-        if (lead) {
-          lead.memo = memo;
+        if (lead) lead.memo = memo;
+      }
+
+      // 삭제
+      async function deleteLead(id) {
+        if (
+          !confirm(
+            "정말 삭제하시겠습니까?\n삭제된 접수내역은 복구할 수 없습니다.",
+          )
+        )
+          return;
+        try {
+          const res = await fetch(API_BASE + "/api/leads", {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: "Bearer " + getAuthToken(),
+            },
+            body: JSON.stringify({ id }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            allLeads = allLeads.filter((l) => l.id !== id);
+            filteredLeads = filteredLeads.filter((l) => l.id !== id);
+            renderLeads();
+            alert("삭제되었습니다.");
+          } else {
+            alert("삭제 실패: " + (data.error || ""));
+          }
+        } catch (err) {
+          alert("삭제 중 오류: " + err.message);
         }
       }
 
@@ -806,18 +863,25 @@
 
         currentDetailLead = lead;
 
-        document.getElementById("detailDate").textContent = lead.date;
+        document.getElementById("detailDate").textContent = lead.dateRaw
+          ? new Date(lead.dateRaw).toLocaleString("ko-KR", {
+              timeZone: "Asia/Seoul",
+            })
+          : lead.date;
         document.getElementById("detailCompany").textContent = lead.company;
         document.getElementById("detailName").textContent = lead.name;
         document.getElementById("detailPhone").textContent = lead.phone;
         document.getElementById("detailEmail").textContent = lead.email || "-";
         document.getElementById("detailBusiness").textContent = lead.business;
         document.getElementById("detailRegion").textContent = lead.region;
-        document.getElementById("detailAmount").textContent = lead.amount;
+        document.getElementById("detailAmount").textContent =
+          lead.amount +
+          (lead.fundType !== "-" ? " (" + lead.fundType + ")" : "");
         document.getElementById("detailCallTime").textContent =
           lead.callTime || "-";
-        document.getElementById("detailRevenue").textContent =
-          lead.revenue || "-";
+        document.getElementById("detailRevenue").textContent = lead.foundedYear
+          ? "설립 " + lead.foundedYear
+          : "-";
         document.getElementById("detailContent").textContent =
           lead.content || "-";
 
@@ -832,21 +896,8 @@
       // 전화 걸기
       function callCustomer() {
         if (currentDetailLead && currentDetailLead.phone) {
-          window.location.href = `tel:${currentDetailLead.phone}`;
+          window.location.href = "tel:" + currentDetailLead.phone;
         }
-      }
-
-      // 삭제 (목업)
-      function deleteLead(id) {
-        if (
-          !confirm(
-            "정말 삭제하시겠습니까?\n삭제된 데이터는 복구할 수 없습니다.",
-          )
-        )
-          return;
-        allLeads = allLeads.filter((l) => l.id !== id);
-        filteredLeads = filteredLeads.filter((l) => l.id !== id);
-        renderLeads();
       }
 
       // 전체 선택
@@ -857,10 +908,55 @@
         });
       }
 
-      // 엑셀 다운로드
+      // 엑셀 다운로드 (CSV)
       function exportToExcel() {
-        // TODO: 엑셀 다운로드 구현
-        alert("엑셀 다운로드 기능은 준비 중입니다.");
+        if (filteredLeads.length === 0) {
+          alert("내보낼 데이터가 없습니다.");
+          return;
+        }
+
+        const headers = [
+          "접수일",
+          "기업명",
+          "대표자",
+          "연락처",
+          "업종",
+          "희망금액",
+          "자금종류",
+          "이메일",
+          "통화가능시간",
+          "상담내용",
+        ];
+        const rows = filteredLeads.map((l) => [
+          l.date,
+          l.company,
+          l.name,
+          l.phone,
+          l.business,
+          l.amount,
+          l.fundType,
+          l.email,
+          l.callTime,
+          l.content,
+        ]);
+
+        const csvContent =
+          "\uFEFF" +
+          [headers, ...rows]
+            .map((r) =>
+              r.map((c) => '"' + String(c).replace(/"/g, '""') + '"').join(","),
+            )
+            .join("\n");
+        const blob = new Blob([csvContent], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download =
+          "접수내역_" + new Date().toISOString().split("T")[0] + ".csv";
+        a.click();
+        URL.revokeObjectURL(url);
       }
     </script>
   </body>

@@ -338,39 +338,22 @@
       message: form.message.value || "",
     };
 
-    try {
-      const response = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
+    // 즉시 접수완료 표시, 서버 전송은 백그라운드
+    successMessage.classList.add("active");
+    submitButton.textContent = "무료 심사 신청하기";
+    submitButton.disabled = false;
+    form.reset();
 
-      const result = await response.json();
+    setTimeout(() => {
+      successMessage.classList.remove("active");
+    }, 5000);
 
-      if (result.success) {
-        successMessage.classList.add("active");
-        submitButton.textContent = "무료 심사 신청하기";
-        form.reset();
-
-        setTimeout(() => {
-          successMessage.classList.remove("active");
-          submitButton.disabled = false;
-        }, 5000);
-      } else {
-        throw new Error(result.error || "알 수 없는 오류");
-      }
-    } catch (error) {
-      console.error("Error:", error);
-      errorMessage.classList.add("active");
-      submitButton.disabled = false;
-      submitButton.textContent = "무료 심사 신청하기";
-
-      setTimeout(() => {
-        errorMessage.classList.remove("active");
-      }, 5000);
-    }
+    // 백그라운드 전송
+    fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }).catch((err) => console.error("Submit error:", err));
   };
 
   // Toggle privacy detail

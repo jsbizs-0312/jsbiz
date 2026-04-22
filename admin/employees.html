@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="ko">
   <head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("jsbiz_admin_token");
+        if (!t) {
+          location.href = "/admin-login";
+          return;
+        }
+        try {
+          var p = JSON.parse(atob(t));
+          if (p.exp < Date.now()) throw 0;
+        } catch (e) {
+          localStorage.removeItem("jsbiz_admin_token");
+          location.href = "/admin-login";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>임직원 관리 - JS기업지원센터 Admin</title>
@@ -490,7 +506,7 @@
         </div>
 
         <nav class="sidebar-nav">
-          <a href="/" class="nav-item">
+          <a href="/dashboard" class="nav-item">
             <span class="nav-icon">
               <svg
                 width="20"
@@ -1233,7 +1249,7 @@
     <nav class="bottom-nav">
       <ul class="bottom-nav-list">
         <li class="bottom-nav-item">
-          <a href="/" class="bottom-nav-link">
+          <a href="/dashboard" class="bottom-nav-link">
             <span class="bottom-nav-icon">
               <svg
                 viewBox="0 0 24 24"
@@ -1342,6 +1358,10 @@
     </div>
 
     <script>
+      const WORKER_URL = "https://jsbiz.jusunge2603.workers.dev";
+      const AUTH_TOKEN = localStorage.getItem("jsbiz_admin_token");
+      let currentProfileFile = null;
+
       // 상태
       let employees = [];
       let editingId = null;
@@ -1421,35 +1441,21 @@
       document.addEventListener("DOMContentLoaded", loadEmployees);
 
       // 임직원 목록 로드 (목업)
-      function loadEmployees() {
-        employees = [
-          {
-            id: "1",
-            이름: "손주성",
-            직책: "대표",
-            소개: "중소기업 정책자금 전문 컨설턴트 15년 경력",
-            순서: 1,
-            공개여부: true,
-            프로필이미지URL: "",
-            이미지위치: "center 20%",
-            자금유형: "정책자금,운전자금",
-            업무영역: "사업계획서,기업진단",
-            산업분야: "제조업,서비스업",
-          },
-          {
-            id: "2",
-            이름: "김상담",
-            직책: "수석 컨설턴트",
-            소개: "창업자금 및 R&D 지원사업 전문가",
-            순서: 2,
-            공개여부: true,
-            프로필이미지URL: "",
-            이미지위치: "center 20%",
-            자금유형: "창업자금,R&D자금",
-            업무영역: "인증컨설팅",
-            산업분야: "IT/SW,바이오",
-          },
-        ];
+      async function loadEmployees() {
+        showLoading();
+        try {
+          const res = await fetch(`${WORKER_URL}/api/employees?admin=true`, {
+            headers: { Authorization: `Bearer ${AUTH_TOKEN}` },
+          });
+          const data = await res.json();
+          if (data.success) {
+            employees = data.employees;
+          }
+        } catch (err) {
+          console.error("임직원 로드 실패:", err);
+        } finally {
+          hideLoading();
+        }
         renderEmployeeTable();
       }
 
@@ -1739,14 +1745,14 @@
           );
           console.log(`압축 완료: ${compressedFile.name}, ${sizeKB}KB`);
 
-          // 목업: 로컬 미리보기만 표시
+          currentProfileFile = compressedFile;
           const localUrl = URL.createObjectURL(compressedFile);
           document.getElementById("profileUrl").value = localUrl;
           document.getElementById("profilePreview").src = localUrl;
           document.getElementById("profilePreview").style.display = "block";
           document.getElementById("profilePlaceholder").style.display = "none";
           document.getElementById("removeBtn").style.display = "inline-flex";
-          statusEl.textContent = `미리보기 완료 (${sizeKB}KB)`;
+          statusEl.textContent = `압축 완료 (${sizeKB}KB) - 저장 시 업로드`;
           statusEl.style.color = "var(--success)";
           // 이미지 위치 조정 UI 표시
           showImagePositionUI(localUrl, "center 20%");
@@ -1759,7 +1765,22 @@
         }
       }
 
-      // 임직원 저장 (목업)
+      // 이미지 업로드 헬퍼
+      async function uploadImage(file, folder) {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("folder", folder);
+        const res = await fetch(`${WORKER_URL}/api/upload`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` },
+          body: formData,
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || "업로드 실패");
+        return data.url;
+      }
+
+      // 임직원 저장 (API)
       async function saveEmployee(event) {
         event.preventDefault();
 
@@ -1785,23 +1806,41 @@
         showLoading();
 
         try {
-          await new Promise((r) => setTimeout(r, 300));
-          if (editingId) {
-            const idx = employees.findIndex((e) => e.id === editingId);
-            if (idx !== -1) {
-              employees[idx] = { ...employees[idx], ...data };
-            }
-          } else {
-            const newId = String(Date.now());
-            employees.push({ id: newId, ...data });
+          // 이미지 업로드 (blob URL이면 실제 업로드)
+          if (currentProfileFile) {
+            data.프로필이미지URL = await uploadImage(
+              currentProfileFile,
+              "employees",
+            );
+            currentProfileFile = null;
           }
-          closeModal();
-          renderEmployeeTable();
-          alert(
-            editingId
-              ? "임직원 정보가 수정되었습니다."
-              : "임직원이 등록되었습니다.",
-          );
+
+          const method = editingId ? "PUT" : "POST";
+          if (editingId) data.id = editingId;
+
+          const res = await fetch(`${WORKER_URL}/api/employees`, {
+            method,
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${AUTH_TOKEN}`,
+            },
+            body: JSON.stringify(data),
+          });
+
+          const result = await res.json();
+          if (result.success) {
+            closeModal();
+            await loadEmployees();
+            alert(
+              editingId
+                ? "임직원 정보가 수정되었습니다."
+                : "임직원이 등록되었습니다.",
+            );
+          } else {
+            alert("저장 실패: " + (result.error || ""));
+          }
+        } catch (err) {
+          alert("저장 중 오류: " + err.message);
         } finally {
           hideLoading();
         }
@@ -1823,18 +1862,31 @@
         deleteTargetId = null;
       }
 
-      // 삭제 확인 (목업)
+      // 삭제 확인 (API)
       async function confirmDelete() {
         if (!deleteTargetId) return;
 
         showLoading();
 
         try {
-          await new Promise((r) => setTimeout(r, 300));
-          employees = employees.filter((e) => e.id !== deleteTargetId);
-          closeDeleteModal();
-          renderEmployeeTable();
-          alert("임직원이 삭제되었습니다.");
+          const res = await fetch(`${WORKER_URL}/api/employees`, {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${AUTH_TOKEN}`,
+            },
+            body: JSON.stringify({ id: deleteTargetId }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            closeDeleteModal();
+            await loadEmployees();
+            alert("임직원이 삭제되었습니다.");
+          } else {
+            alert("삭제 실패: " + (data.error || ""));
+          }
+        } catch (err) {
+          alert("삭제 중 오류: " + err.message);
         } finally {
           hideLoading();
         }

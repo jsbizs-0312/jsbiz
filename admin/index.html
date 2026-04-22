@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="ko">
   <head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("jsbiz_admin_token");
+        if (!t) {
+          location.href = "/admin-login";
+          return;
+        }
+        try {
+          var p = JSON.parse(atob(t));
+          if (p.exp < Date.now()) throw 0;
+        } catch (e) {
+          localStorage.removeItem("jsbiz_admin_token");
+          location.href = "/admin-login";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>대시보드 - JS기업지원센터 Admin</title>
@@ -24,7 +40,7 @@
         </div>
 
         <nav class="sidebar-nav">
-          <a href="/" class="nav-item active">
+          <a href="/dashboard" class="nav-item active">
             <span class="nav-icon">
               <svg
                 width="20"
@@ -423,7 +439,7 @@
     <nav class="bottom-nav">
       <ul class="bottom-nav-list">
         <li class="bottom-nav-item">
-          <a href="/" class="bottom-nav-link active">
+          <a href="/dashboard" class="bottom-nav-link active">
             <span class="bottom-nav-icon">
               <svg
                 viewBox="0 0 24 24"
@@ -536,206 +552,191 @@
         return classes[category] || "";
       }
 
-      // 목업 데이터
-      const MOCK_LEADS = [
-        {
-          date: "2026-03-15",
-          company: "(주)한국기업",
-          name: "김철수",
-          phone: "010-1234-5678",
-          amount: "5천만원",
-          status: "신규",
-        },
-        {
-          date: "2026-03-14",
-          company: "스타트업코리아",
-          name: "이영희",
-          phone: "010-2345-6789",
-          amount: "1억원",
-          status: "상담중",
-        },
-        {
-          date: "2026-03-13",
-          company: "중소제조㈜",
-          name: "박민준",
-          phone: "010-3456-7890",
-          amount: "3억원",
-          status: "완료",
-        },
-        {
-          date: "2026-03-12",
-          company: "서울유통",
-          name: "최수진",
-          phone: "010-4567-8901",
-          amount: "2억원",
-          status: "신규",
-        },
-      ];
+      const API_BASE = "https://jsbiz.jusunge2603.workers.dev";
 
-      const MOCK_POSTS = [
-        {
-          date: "2026-03-15",
-          title: "2026년 중소기업 정책자금 총정리",
-          category: "정책자금",
-          views: 342,
-          status: "공개",
-        },
-        {
-          date: "2026-03-12",
-          title: "소상공인 성장지원 바우처 신청 안내",
-          category: "기업지원",
-          views: 215,
-          status: "공개",
-        },
-        {
-          date: "2026-03-10",
-          title: "3월 기업지원센터 공지사항",
-          category: "공지사항",
-          views: 128,
-          status: "공개",
-        },
-        {
-          date: "2026-03-08",
-          title: "비수도권 기업 특별 지원 프로그램",
-          category: "정책자금",
-          views: 97,
-          status: "공개",
-        },
-      ];
+      function getAuthToken() {
+        return localStorage.getItem("jsbiz_admin_token");
+      }
 
-      const MOCK_PAGES = [
-        { name: "메인 페이지", views: 1240, pct: 100 },
-        { name: "정책자금 안내", views: 876, pct: 71 },
-        { name: "회사 소개", views: 654, pct: 53 },
-        { name: "진행 프로세스", views: 432, pct: 35 },
-        { name: "게시글", views: 318, pct: 26 },
-      ];
+      // Airtable 필드 ID → 한글 매핑
+      const FIELD_MAP = {
+        fld76EQt8pI5wZT2f: "기업명",
+        fldHwYTsWree2KGQe: "대표자명",
+        fldz2CTRYIERdRTgh: "연락처",
+        fldxUOfkeU8tLP9m4: "희망자금",
+        fld9EGNbrLeCpefTx: "접수일시",
+      };
+
+      function getFieldValue(fields, fieldId) {
+        return fields[fieldId] || fields[FIELD_MAP[fieldId]] || "-";
+      }
 
       // 페이지 로드 시 초기화
       document.addEventListener("DOMContentLoaded", function () {
-        // 통계 카드 렌더링
-        document.getElementById("totalLeads").textContent = "47";
-        document.getElementById("totalLeadsChange").textContent = "전체 접수";
-        document.getElementById("totalLeadsChange").className = "stat-change";
+        loadDashboardData();
+      });
 
-        document.getElementById("pendingLeads").textContent = "12";
-        document.getElementById("pendingLeadsChange").textContent = "신규 접수";
-        document.getElementById("pendingLeadsChange").className = "stat-change";
+      async function loadDashboardData() {
+        const token = getAuthToken();
+        const headers = { Authorization: "Bearer " + token };
 
-        document.getElementById("completedLeads").textContent = "28";
-        document.getElementById("completedLeadsChange").textContent =
-          "처리 완료";
-        document.getElementById("completedLeadsChange").className =
-          "stat-change positive";
+        // leads와 analytics 병렬 호출
+        const [leadsRes, analyticsRes] = await Promise.allSettled([
+          fetch(API_BASE + "/api/leads", { headers }),
+          fetch(API_BASE + "/api/analytics?days=7", { headers }),
+        ]);
 
-        document.getElementById("totalPosts").textContent = "18";
-        document.getElementById("totalPostsChange").textContent = "공개 16개";
-        document.getElementById("totalPostsChange").className =
-          "stat-change positive";
+        // --- 리드 데이터 ---
+        if (leadsRes.status === "fulfilled" && leadsRes.value.ok) {
+          const leadsData = await leadsRes.value.json();
+          const leads = leadsData.leads || [];
+          const total = leads.length;
+          const pending = leads.filter(
+            (l) =>
+              !l.fldStatus ||
+              l.fldStatus === "신규" ||
+              l.fldStatus === "대기중",
+          ).length;
+          const completed = leads.filter((l) => l.fldStatus === "완료").length;
 
-        // 최근 접수 내역
-        const tbody = document.getElementById("recentLeadsBody");
-        tbody.innerHTML = MOCK_LEADS.map(
-          (lead) => `
-          <tr>
-            <td data-label="접수일">${lead.date}</td>
-            <td data-label="기업명">${lead.company}</td>
-            <td data-label="대표자">${lead.name}</td>
-            <td data-label="연락처">${lead.phone}</td>
-            <td data-label="필요자금">${lead.amount}</td>
-            <td data-label="상태"><span class="status-badge ${getStatusClass(lead.status)}">${lead.status}</span></td>
-          </tr>
-        `,
-        ).join("");
+          document.getElementById("totalLeads").textContent = total;
+          document.getElementById("totalLeadsChange").textContent = "전체 접수";
+          document.getElementById("totalLeadsChange").className = "stat-change";
 
-        // 최근 게시글
-        const postsTbody = document.getElementById("recentPostsBody");
-        postsTbody.innerHTML = MOCK_POSTS.map(
-          (post) => `
-          <tr>
-            <td data-label="썸네일">
-              <div style="width:60px; height:40px; background:#f3f4f6; border-radius:4px; display:flex; align-items:center; justify-content:center; color:#9ca3af;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-              </div>
-            </td>
-            <td data-label="작성일">${post.date}</td>
-            <td data-label="제목">${post.title}</td>
-            <td data-label="카테고리"><span class="category-badge ${getCategoryClass(post.category)}">${post.category}</span></td>
-            <td data-label="조회수">${post.views}</td>
-            <td data-label="상태"><span class="status-badge complete">${post.status}</span></td>
-          </tr>
-        `,
-        ).join("");
+          document.getElementById("pendingLeads").textContent = pending;
+          document.getElementById("pendingLeadsChange").textContent = "대기 중";
+          document.getElementById("pendingLeadsChange").className =
+            "stat-change";
 
-        // 인기 페이지
-        const keywordList = document.getElementById("keywordList");
-        keywordList.innerHTML = MOCK_PAGES.map(
-          (page, idx) => `
-          <li class="keyword-item">
-            <span class="keyword-rank">${idx + 1}</span>
-            <div class="keyword-info">
-              <span class="keyword-text">${page.name}</span>
-              <div class="keyword-bar">
-                <div class="keyword-bar-fill" style="width: ${page.pct}%"></div>
-              </div>
-            </div>
-            <span class="keyword-count">${page.views}회</span>
-          </li>
-        `,
-        ).join("");
+          document.getElementById("completedLeads").textContent = completed;
+          document.getElementById("completedLeadsChange").textContent =
+            "처리 완료";
+          document.getElementById("completedLeadsChange").className =
+            "stat-change positive";
 
-        // 주간 현황 차트 (샘플 데이터)
-        const ctx = document.getElementById("combinedChart");
-        if (ctx) {
-          new Chart(ctx, {
-            type: "line",
-            data: {
-              labels: ["3/11", "3/12", "3/13", "3/14", "3/15", "3/16", "3/17"],
-              datasets: [
-                {
-                  label: "방문자",
-                  data: [145, 132, 198, 167, 210, 189, 224],
-                  borderColor: "#1d00ad",
-                  backgroundColor: "rgba(29,0,173,0.08)",
-                  tension: 0.4,
-                  fill: true,
-                },
-                {
-                  label: "페이지뷰",
-                  data: [320, 298, 445, 387, 512, 423, 498],
-                  borderColor: "#10b981",
-                  backgroundColor: "rgba(16,185,129,0.06)",
-                  tension: 0.4,
-                  fill: false,
-                },
-                {
-                  label: "접수",
-                  data: [3, 2, 7, 5, 8, 4, 6],
-                  borderColor: "#ef4444",
-                  backgroundColor: "rgba(239,68,68,0.08)",
-                  tension: 0.4,
-                  fill: false,
-                  yAxisID: "y1",
-                },
-              ],
-            },
-            options: {
-              responsive: true,
-              maintainAspectRatio: false,
-              interaction: { mode: "index", intersect: false },
-              scales: {
-                y: { beginAtZero: true },
-                y1: {
-                  beginAtZero: true,
-                  position: "right",
-                  grid: { drawOnChartArea: false },
-                },
-              },
-              plugins: { legend: { display: false } },
-            },
+          // 최근 접수 5건
+          const recentLeads = leads.slice(0, 5);
+          const tbody = document.getElementById("recentLeadsBody");
+          if (recentLeads.length > 0) {
+            tbody.innerHTML = recentLeads
+              .map((lead) => {
+                const company = getFieldValue(lead, "fld76EQt8pI5wZT2f");
+                const name = getFieldValue(lead, "fldHwYTsWree2KGQe");
+                const phone = getFieldValue(lead, "fldz2CTRYIERdRTgh");
+                const amount = getFieldValue(lead, "fldxUOfkeU8tLP9m4");
+                const dateRaw = getFieldValue(lead, "fld9EGNbrLeCpefTx");
+                const date = dateRaw !== "-" ? dateRaw.split("T")[0] : "-";
+                const status = lead.fldStatus || "신규";
+                return `<tr>
+                <td data-label="접수일">${date}</td>
+                <td data-label="기업명">${company}</td>
+                <td data-label="대표자">${name}</td>
+                <td data-label="연락처">${phone}</td>
+                <td data-label="필요자금">${amount}</td>
+                <td data-label="상태"><span class="status-badge ${getStatusClass(status)}">${status}</span></td>
+              </tr>`;
+              })
+              .join("");
+          } else {
+            tbody.innerHTML =
+              '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--neutral-400)">접수 내역이 없습니다.</td></tr>';
+          }
+        } else {
+          document.getElementById("totalLeads").textContent = "-";
+          document.getElementById("pendingLeads").textContent = "-";
+          document.getElementById("completedLeads").textContent = "-";
+          [
+            "totalLeadsChange",
+            "pendingLeadsChange",
+            "completedLeadsChange",
+          ].forEach((id) => {
+            document.getElementById(id).textContent = "로드 실패";
           });
         }
-      });
+
+        // --- Analytics 데이터 ---
+        if (analyticsRes.status === "fulfilled" && analyticsRes.value.ok) {
+          const analytics = await analyticsRes.value.json();
+
+          // 게시글 수 (아직 API 없으므로 "-" 표시)
+          document.getElementById("totalPosts").textContent = "-";
+          document.getElementById("totalPostsChange").textContent =
+            "API 미연결";
+          document.getElementById("totalPostsChange").className = "stat-change";
+
+          // 인기 페이지
+          const keywordList = document.getElementById("keywordList");
+          if (analytics.pages && analytics.pages.length > 0) {
+            const maxViews = analytics.pages[0].views;
+            keywordList.innerHTML = analytics.pages
+              .slice(0, 5)
+              .map((page, idx) => {
+                const pct =
+                  maxViews > 0 ? Math.round((page.views / maxViews) * 100) : 0;
+                return `<li class="keyword-item">
+                <span class="keyword-rank">${idx + 1}</span>
+                <div class="keyword-info">
+                  <span class="keyword-text">${page.page}</span>
+                  <div class="keyword-bar">
+                    <div class="keyword-bar-fill" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+                <span class="keyword-count">${page.views.toLocaleString()}회</span>
+              </li>`;
+              })
+              .join("");
+          } else {
+            keywordList.innerHTML =
+              '<li style="text-align:center;padding:40px;color:var(--neutral-400)">데이터 없음</li>';
+          }
+
+          // 주간 현황 차트
+          const ctx = document.getElementById("combinedChart");
+          if (ctx && analytics.trend) {
+            new Chart(ctx, {
+              type: "line",
+              data: {
+                labels: analytics.trend.labels,
+                datasets: [
+                  {
+                    label: "방문자",
+                    data: analytics.trend.visitors,
+                    borderColor: "#1d00ad",
+                    backgroundColor: "rgba(29,0,173,0.08)",
+                    tension: 0.4,
+                    fill: true,
+                  },
+                  {
+                    label: "페이지뷰",
+                    data: analytics.trend.pageviews,
+                    borderColor: "#10b981",
+                    backgroundColor: "rgba(16,185,129,0.06)",
+                    tension: 0.4,
+                    fill: false,
+                  },
+                ],
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: "index", intersect: false },
+                scales: { y: { beginAtZero: true } },
+                plugins: { legend: { display: false } },
+              },
+            });
+          }
+        } else {
+          document.getElementById("totalPosts").textContent = "-";
+          document.getElementById("totalPostsChange").textContent = "로드 실패";
+          document.getElementById("keywordList").innerHTML =
+            '<li style="text-align:center;padding:40px;color:var(--neutral-400)">Analytics 로드 실패</li>';
+        }
+
+        // 최근 게시글 (아직 게시판 API 없으므로 안내 표시)
+        const postsTbody = document.getElementById("recentPostsBody");
+        postsTbody.innerHTML =
+          '<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--neutral-400)">게시판 API 연결 예정</td></tr>';
+      }
     </script>
   </body>
 </html>

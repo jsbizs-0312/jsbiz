@@ -1,0 +1,30 @@
+{
+  "cleanUrls": true,
+  "buildCommand": null,
+  "outputDirectory": ".",
+  "framework": null,
+  "installCommand": null,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/", "destination": "/dashboard", "permanent": false }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://jsbiz.jusunge2603.workers.dev/api/:path*"
+    },
+    { "source": "/dashboard", "destination": "/admin/index.html" },
+    { "source": "/leads", "destination": "/admin/leads.html" },
+    { "source": "/board", "destination": "/admin/board.html" },
+    { "source": "/board-edit", "destination": "/admin/board-edit.html" },
+    { "source": "/employees", "destination": "/admin/employees.html" },
+    { "source": "/popups", "destination": "/admin/popups.html" },
+    { "source": "/analytics", "destination": "/admin/analytics.html" },
+    { "source": "/email", "destination": "/admin/email.html" }
+  ]
+}

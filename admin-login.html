@@ -335,7 +335,7 @@
             d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
           />
         </svg>
-        텔레그램 관리자 채널의 인증번호로만 로그인할 수 있습니다.
+        텔레그램 관리자 채널의<br />인증번호로만 로그인할 수 있습니다.
       </div>
     </div>
 
@@ -459,7 +459,7 @@
             localStorage.setItem("jsbiz_admin_token", data.token);
             showSuccess("인증 성공! 대시보드로 이동합니다.");
             setTimeout(() => {
-              window.location.href = "/admin/";
+              window.location.href = "/";
             }, 500);
           } else {
             showError(data.error || "인증에 실패했습니다.");
@@ -490,7 +490,7 @@
         try {
           const payload = JSON.parse(atob(token));
           if (payload.exp > Date.now()) {
-            window.location.href = "/admin/";
+            window.location.href = "/";
           } else {
             localStorage.removeItem("jsbiz_admin_token");
           }

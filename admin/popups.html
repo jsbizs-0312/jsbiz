@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="ko">
   <head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("jsbiz_admin_token");
+        if (!t) {
+          location.href = "/admin-login";
+          return;
+        }
+        try {
+          var p = JSON.parse(atob(t));
+          if (p.exp < Date.now()) throw 0;
+        } catch (e) {
+          localStorage.removeItem("jsbiz_admin_token");
+          location.href = "/admin-login";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>팝업 관리 - JS기업지원센터 Admin</title>
@@ -304,7 +320,7 @@
         </div>
 
         <nav class="sidebar-nav">
-          <a href="/" class="nav-item">
+          <a href="/dashboard" class="nav-item">
             <span class="nav-icon">
               <svg
                 width="20"
@@ -814,7 +830,7 @@
     <nav class="bottom-nav">
       <ul class="bottom-nav-list">
         <li class="bottom-nav-item">
-          <a href="/" class="bottom-nav-link">
+          <a href="/dashboard" class="bottom-nav-link">
             <span class="bottom-nav-icon">
               <svg
                 viewBox="0 0 24 24"
@@ -887,6 +903,10 @@
     </nav>
 
     <script>
+      const WORKER_URL = "https://jsbiz.jusunge2603.workers.dev";
+      const AUTH_TOKEN = localStorage.getItem("jsbiz_admin_token");
+      let currentPopupFile = null;
+
       // 상태
       let popups = [];
       let editingId = null;
@@ -898,9 +918,22 @@
         initDragDrop();
       });
 
-      // 팝업 목록 로드 (목업: 빈 상태)
-      function loadPopups() {
-        popups = [];
+      // 팝업 목록 로드 (API)
+      async function loadPopups() {
+        showLoading();
+        try {
+          const res = await fetch(`${WORKER_URL}/api/popups?admin=true`, {
+            headers: { Authorization: `Bearer ${AUTH_TOKEN}` },
+          });
+          const data = await res.json();
+          if (data.success) {
+            popups = data.popups;
+          }
+        } catch (err) {
+          console.error("팝업 로드 실패:", err);
+        } finally {
+          hideLoading();
+        }
         renderPopupGrid();
       }
 
@@ -1124,13 +1157,13 @@
           );
           console.log(`압축 완료: ${compressedFile.name}, ${sizeKB}KB`);
 
-          // 목업: 로컬 미리보기만 표시
+          currentPopupFile = compressedFile;
           const localUrl = URL.createObjectURL(compressedFile);
           document.getElementById("imageUrl").value = localUrl;
           document.getElementById("imagePreview").src = localUrl;
           document.getElementById("uploadArea").style.display = "none";
           document.getElementById("previewArea").style.display = "block";
-          statusEl.textContent = `미리보기 완료 (${sizeKB}KB)`;
+          statusEl.textContent = `압축 완료 (${sizeKB}KB) - 저장 시 업로드`;
           statusEl.style.color = "var(--success)";
         } catch (error) {
           console.error("업로드 오류:", error);
@@ -1217,7 +1250,22 @@
         });
       }
 
-      // 팝업 저장
+      // 이미지 업로드 헬퍼
+      async function uploadImage(file, folder) {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("folder", folder);
+        const res = await fetch(`${WORKER_URL}/api/upload`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` },
+          body: formData,
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || "업로드 실패");
+        return data.url;
+      }
+
+      // 팝업 저장 (API)
       async function savePopup(event) {
         event.preventDefault();
 
@@ -1248,18 +1296,36 @@
         showLoading();
 
         try {
-          await new Promise((r) => setTimeout(r, 300));
-          if (editingId) {
-            const idx = popups.findIndex((p) => p.id === editingId);
-            if (idx !== -1) popups[idx] = { ...popups[idx], ...data };
-          } else {
-            popups.push({ id: String(Date.now()), ...data });
+          // 이미지 업로드 (blob URL이면 실제 업로드)
+          if (currentPopupFile) {
+            data.imageUrl = await uploadImage(currentPopupFile, "popups");
+            currentPopupFile = null;
           }
-          closeModal();
-          renderPopupGrid();
-          alert(
-            editingId ? "팝업이 수정되었습니다." : "팝업이 등록되었습니다.",
-          );
+
+          const method = editingId ? "PUT" : "POST";
+          if (editingId) data.id = editingId;
+
+          const res = await fetch(`${WORKER_URL}/api/popups`, {
+            method,
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${AUTH_TOKEN}`,
+            },
+            body: JSON.stringify(data),
+          });
+
+          const result = await res.json();
+          if (result.success) {
+            closeModal();
+            await loadPopups();
+            alert(
+              editingId ? "팝업이 수정되었습니다." : "팝업이 등록되었습니다.",
+            );
+          } else {
+            alert("저장 실패: " + (result.error || ""));
+          }
+        } catch (err) {
+          alert("저장 중 오류: " + err.message);
         } finally {
           hideLoading();
         }
@@ -1282,18 +1348,31 @@
         deleteTargetId = null;
       }
 
-      // 삭제 확인 (목업)
+      // 삭제 확인 (API)
       async function confirmDelete() {
         if (!deleteTargetId) return;
 
         showLoading();
 
         try {
-          await new Promise((r) => setTimeout(r, 300));
-          popups = popups.filter((p) => p.id !== deleteTargetId);
-          closeDeleteModal();
-          renderPopupGrid();
-          alert("팝업이 삭제되었습니다.");
+          const res = await fetch(`${WORKER_URL}/api/popups`, {
+            method: "DELETE",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${AUTH_TOKEN}`,
+            },
+            body: JSON.stringify({ id: deleteTargetId }),
+          });
+          const data = await res.json();
+          if (data.success) {
+            closeDeleteModal();
+            await loadPopups();
+            alert("팝업이 삭제되었습니다.");
+          } else {
+            alert("삭제 실패: " + (data.error || ""));
+          }
+        } catch (err) {
+          alert("삭제 중 오류: " + err.message);
         } finally {
           hideLoading();
         }

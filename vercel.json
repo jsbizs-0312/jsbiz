@@ -1,12 +1,9 @@
 {
-  "buildCommand": null,
-  "outputDirectory": ".",
-  "framework": null,
-  "installCommand": null,
-  "headers": [
-    {
-      "source": "/(.*)",
-      "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }]
-    }
-  ]
+  "cleanUrls":true,"buildCommand":null,"outputDirectory":".","framework":null,"installCommand":null,
+  "headers":[{"source":"/(.*)", "headers":[{"key":"X-Content-Type-Options","value":"nosniff"}]}],
+  "redirects":[
+    {"source":"/admin/:path*","destination":"https://admin.xn--js-j52if34d3ff1tbnyjj1r.kr/:path*","permanent":false},
+    {"source":"/admin-login","destination":"https://admin.xn--js-j52if34d3ff1tbnyjj1r.kr/admin-login","permanent":false}
+  ],
+  "rewrites":[{"source":"/api/:path*","destination":"https://jsbiz.jusunge2603.workers.dev/api/:path*"}]
 }

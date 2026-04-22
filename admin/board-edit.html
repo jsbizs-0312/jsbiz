@@ -1,6 +1,22 @@
 <!doctype html>
 <html lang="ko">
   <head>
+    <script>
+      (function () {
+        var t = localStorage.getItem("jsbiz_admin_token");
+        if (!t) {
+          location.href = "/admin-login";
+          return;
+        }
+        try {
+          var p = JSON.parse(atob(t));
+          if (p.exp < Date.now()) throw 0;
+        } catch (e) {
+          localStorage.removeItem("jsbiz_admin_token");
+          location.href = "/admin-login";
+        }
+      })();
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>게시글 작성 - JS기업지원센터 Admin</title>
@@ -659,7 +675,12 @@
               <h2 class="card-title">썸네일 이미지</h2>
             </div>
             <div class="card-body">
-              <div class="thumbnail-upload" id="thumbnailUpload">
+              <div
+                class="thumbnail-upload"
+                id="thumbnailUpload"
+                onclick="document.getElementById('thumbnailFileInput').click()"
+                style="cursor: pointer"
+              >
                 <img
                   class="thumbnail-preview"
                   id="thumbnailPreview"
@@ -743,7 +764,10 @@
     </div>
 
     <script>
+      const WORKER_URL = "https://jsbiz.jusunge2603.workers.dev";
+      const AUTH_TOKEN = localStorage.getItem("jsbiz_admin_token");
       let editingPostId = null;
+      let currentThumbnailFile = null;
 
       const STATIC_SLUGS = [];
 
@@ -762,95 +786,56 @@
         }
       });
 
-      // 목업 게시글 데이터
-      const MOCK_POSTS_EDIT = {
-        1: {
-          title: "2026년 중소기업 정책자금 총정리",
-          summary: "2026년 정책자금 주요 항목을 정리합니다.",
-          content: "정책자금 안내 내용입니다.",
-          category: "정책자금",
-          tags: "정책자금, 중소기업",
-          date: "2026-03-15",
-          isPublic: true,
-          thumbnail: "",
-        },
-        2: {
-          title: "소상공인 성장지원 바우처 신청 안내",
-          summary: "바우처 신청 방법을 안내합니다.",
-          content: "바우처 신청 안내 내용입니다.",
-          category: "기업지원",
-          tags: "소상공인, 바우처",
-          date: "2026-03-12",
-          isPublic: true,
-          thumbnail: "",
-        },
-        3: {
-          title: "3월 기업지원센터 공지사항",
-          summary: "3월 공지사항입니다.",
-          content: "공지사항 내용입니다.",
-          category: "공지사항",
-          tags: "",
-          date: "2026-03-10",
-          isPublic: true,
-          thumbnail: "",
-        },
-        4: {
-          title: "비수도권 기업 특별 지원 프로그램",
-          summary: "비수도권 기업을 위한 특별 프로그램입니다.",
-          content: "비수도권 프로그램 내용입니다.",
-          category: "정책자금",
-          tags: "지역특화",
-          date: "2026-03-08",
-          isPublic: true,
-          thumbnail: "",
-        },
-        5: {
-          title: "마케팅 지원사업 2026 안내",
-          summary: "마케팅 지원사업 안내입니다.",
-          content: "마케팅 지원 내용입니다.",
-          category: "마케팅소식",
-          tags: "",
-          date: "2026-03-05",
-          isPublic: false,
-          thumbnail: "",
-        },
-        6: {
-          title: "재창업 희망 패키지 모집",
-          summary: "재창업 패키지 모집 공고입니다.",
-          content: "재창업 지원 내용입니다.",
-          category: "기업지원",
-          tags: "재창업",
-          date: "2026-03-01",
-          isPublic: true,
-          thumbnail: "",
-        },
-      };
-
       async function loadPost(id) {
         showLoading(true);
         try {
-          const post = MOCK_POSTS_EDIT[id];
-          if (post) {
-            document.getElementById("postTitle").value = post.title || "";
-            document.getElementById("postSummary").value = post.summary || "";
-            document.getElementById("postContent").value = post.content || "";
+          const res = await fetch(
+            `${WORKER_URL}/api/board?id=${id}&admin=true`,
+            {
+              headers: { Authorization: `Bearer ${AUTH_TOKEN}` },
+            },
+          );
+          const data = await res.json();
+          if (data.success && data.post) {
+            const post = data.post;
+            document.getElementById("postTitle").value = post.제목 || "";
+            document.getElementById("postSummary").value = post.요약 || "";
+            document.getElementById("postContent").value = post.내용 || "";
             document.getElementById("postCategory").value =
-              post.category || "공지사항";
-            document.getElementById("postTags").value = post.tags || "";
-            document.getElementById("postDate").value = post.date || "";
+              post.카테고리 || "공지사항";
+            document.getElementById("postTags").value = post.태그 || "";
+            document.getElementById("postDate").value = post.작성일 || "";
             document.getElementById("postStatus").checked =
-              post.isPublic !== false;
-            if (post.thumbnail) {
-              document.getElementById("thumbnailUrl").value = post.thumbnail;
-              showThumbnailPreview(post.thumbnail);
+              post.게시여부 !== false;
+            const thumb = post.썸네일URL || post.썸네일 || "";
+            if (thumb) {
+              document.getElementById("thumbnailUrl").value = thumb;
+              showThumbnailPreview(thumb);
             }
           } else {
             alert("게시글을 찾을 수 없습니다.");
             goBack();
           }
+        } catch (err) {
+          alert("로드 실패: " + err.message);
+          goBack();
         } finally {
           showLoading(false);
         }
+      }
+
+      async function uploadImage(file, folder) {
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("folder", folder);
+        const res = await fetch(`${WORKER_URL}/api/upload`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${AUTH_TOKEN}` },
+          body: formData,
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || "업로드 실패");
+        return data.url;
       }
 
       async function savePost() {
@@ -867,14 +852,54 @@
         saveBtn.disabled = true;
 
         try {
-          // 목업: 실제 저장 없이 성공 처리
-          await new Promise((r) => setTimeout(r, 500));
-          alert(
-            editingPostId
-              ? "게시글이 수정되었습니다."
-              : "게시글이 등록되었습니다.",
-          );
-          goBack();
+          // 이미지 업로드 (blob URL이면 실제 업로드 필요)
+          let thumbnailUrl =
+            document.getElementById("thumbnailUrl").value || "";
+          if (currentThumbnailFile) {
+            const statusEl = document.getElementById("uploadStatus");
+            statusEl.textContent = "이미지 업로드 중...";
+            statusEl.className = "upload-status uploading";
+            thumbnailUrl = await uploadImage(currentThumbnailFile, "board");
+            statusEl.textContent = "업로드 완료";
+            statusEl.className = "upload-status success";
+          }
+
+          const postData = {
+            제목: title,
+            요약: document.getElementById("postSummary").value.trim(),
+            내용: document.getElementById("postContent").value,
+            카테고리: document.getElementById("postCategory").value,
+            태그: document.getElementById("postTags").value.trim(),
+            작성일: document.getElementById("postDate").value,
+            게시여부: document.getElementById("postStatus").checked,
+            썸네일URL: thumbnailUrl,
+          };
+
+          const method = editingPostId ? "PUT" : "POST";
+          if (editingPostId) postData.id = editingPostId;
+
+          const res = await fetch(`${WORKER_URL}/api/board`, {
+            method,
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${AUTH_TOKEN}`,
+            },
+            body: JSON.stringify(postData),
+          });
+
+          const data = await res.json();
+          if (data.success) {
+            alert(
+              editingPostId
+                ? "게시글이 수정되었습니다."
+                : "게시글이 등록되었습니다.",
+            );
+            goBack();
+          } else {
+            alert("저장 실패: " + (data.error || ""));
+          }
+        } catch (err) {
+          alert("저장 중 오류: " + err.message);
         } finally {
           showLoading(false);
           saveBtn.disabled = false;
@@ -921,13 +946,17 @@
           statusEl.className = "upload-status uploading";
 
           try {
-            // WebP로 변환 (목업: 로컬 미리보기만)
             const webpBlob = await compressToWebp(file, 100 * 1024);
             const sizeKB = (webpBlob.size / 1024).toFixed(1);
+            currentThumbnailFile = new File(
+              [webpBlob],
+              file.name.replace(/\.[^.]+$/, ".webp"),
+              { type: "image/webp" },
+            );
             const localUrl = URL.createObjectURL(webpBlob);
             document.getElementById("thumbnailUrl").value = localUrl;
             showThumbnailPreview(localUrl);
-            statusEl.textContent = `미리보기 완료 (${sizeKB}KB) - 목업`;
+            statusEl.textContent = `압축 완료 (${sizeKB}KB) - 저장 시 업로드됩니다`;
             statusEl.className = "upload-status success";
           } catch (error) {
             statusEl.textContent = error.message;
@@ -1013,42 +1042,21 @@
           document.getElementById("postTitle").value.trim() || "제목 없음";
         const content = document.getElementById("postContent").value;
 
-        const previewHtml = `
-            <!DOCTYPE html>
-            <html lang="ko">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>미리보기 - ${title}</title>
-                <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
-                <style>
-                    body {
-                        font-family: 'Pretendard', sans-serif;
-                        background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 50%, #0F172A 100%);
-                        min-height: 100vh;
-                        padding: 40px 20px;
-                        color: rgba(255, 255, 255, 0.9);
-                    }
-                    .container {
-                        max-width: 800px;
-                        margin: 0 auto;
-                        background: rgba(15, 40, 71, 0.6);
-                        border: 1px solid rgba(59, 130, 246, 0.3);
-                        border-radius: 16px;
-                        padding: 40px;
-                    }
-                    h1 { color: #FFFFFF; margin-bottom: 24px; }
-                    .content { line-height: 1.8; white-space: pre-wrap; }
-                </style>
-            </head>
-            <body>
-                <div class="container">
-                    <h1>${title}</h1>
-                    <div class="content">${content}</div>
-                </div>
-            </body>
-            </html>
-        `;
+        const previewHtml =
+          '<!DOCTYPE html><html lang="ko"><head>' +
+          '<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">' +
+          "<title>미리보기 - " +
+          title.replace(/</g, "&lt;") +
+          "</title>" +
+          '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">' +
+          "<style>body{font-family:Pretendard,sans-serif;background:linear-gradient(135deg,#0F172A 0%,#1E3A5F 50%,#0F172A 100%);min-height:100vh;padding:40px 20px;color:rgba(255,255,255,0.9)}.container{max-width:800px;margin:0 auto;background:rgba(15,40,71,0.6);border:1px solid rgba(59,130,246,0.3);border-radius:16px;padding:40px}h1{color:#fff;margin-bottom:24px}.content{line-height:1.8;white-space:pre-wrap}</style>" +
+          '</head><body><div class="container"><h1>' +
+          title.replace(/</g, "&lt;") +
+          "</h1>" +
+          '<div class="content">' +
+          content.replace(/</g, "&lt;").replace(/\n/g, "<br>") +
+          "</div>" +
+          "</div></body></html>";
 
         const previewWindow = window.open("", "_blank");
         previewWindow.document.write(previewHtml);
@@ -1056,7 +1064,7 @@
       }
 
       function goBack() {
-        window.location.href = "board.html";
+        window.location.href = "/board";
       }
 
       function showLoading(show) {

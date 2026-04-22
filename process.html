@@ -2,14 +2,19 @@
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-WT5PQJJH50"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-WT5PQJJH50');
-</script>
+    <!-- Google tag (gtag.js) -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-WT5PQJJH50"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-WT5PQJJH50");
+    </script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -1370,128 +1375,156 @@
           </p>
         </div>
 
-        <!-- 게시글 그리드 -->
-        <div class="jsbiz-board-grid">
-          <!-- Card 1 -->
-          <a
-            href="posts/post-1.html"
-            class="jsbiz-board-card"
-            style="text-decoration: none; color: inherit"
+        <!-- 게시글 그리드 (API 동적 로딩) -->
+        <div class="jsbiz-board-grid" id="boardGrid">
+          <div
+            style="
+              grid-column: 1/-1;
+              text-align: center;
+              padding: 40px;
+              color: #999;
+            "
           >
-            <div class="jsbiz-board-card-thumbnail">
-              <img src="images/post-1.png" alt="2026년 중소기업 정책자금" />
-            </div>
-            <div class="jsbiz-board-card-content">
-              <span class="jsbiz-board-card-category info">정보</span>
-              <h3 class="jsbiz-board-card-title">
-                2026년 중소기업 정책자금 4조 4,313억원 총정리
-              </h3>
-              <div class="jsbiz-board-card-meta">
-                <span class="jsbiz-board-card-date">📅 2026.03.15</span>
-                <span class="jsbiz-board-card-views">👁 3.2K</span>
-              </div>
-            </div>
-          </a>
-          <!-- Card 2 -->
-          <a
-            href="posts/post-2.html"
-            class="jsbiz-board-card"
-            style="text-decoration: none; color: inherit"
+            게시글을 불러오는 중...
+          </div>
+        </div>
+        <script>
+          (function () {
+            const CATEGORY_MAP = {
+              공지사항: "notice",
+              마케팅소식: "news",
+              정책자금: "info",
+              기업지원: "info",
+            };
+            const CATEGORY_LABEL = {
+              공지사항: "공지",
+              마케팅소식: "뉴스",
+              정책자금: "정보",
+              기업지원: "정보",
+            };
+            // 정적 게시글 slug → 정적 HTML 매핑
+            const STATIC_POST_MAP = {
+              "2026-policy-fund-overview": "posts/post-1.html",
+              "2026-startup-support": "posts/post-2.html",
+              "2026-small-business-voucher": "posts/post-3.html",
+              "2026-ax-sprint-track": "posts/post-4.html",
+              "2026-non-capital-region": "posts/post-5.html",
+              "2026-hope-return-package": "posts/post-6.html",
+            };
+
+            function formatDate(d) {
+              if (!d) return "";
+              return d.replace(/-/g, ".");
+            }
+            function formatViews(v) {
+              if (!v) return "0";
+              return v >= 1000 ? (v / 1000).toFixed(1) + "K" : String(v);
+            }
+            function getPostUrl(post) {
+              if (post.슬러그 && STATIC_POST_MAP[post.슬러그])
+                return STATIC_POST_MAP[post.슬러그];
+              return "post.html?id=" + post.id;
+            }
+
+            window.allPosts = [];
+            window.renderCard = function (post) {
+              var catClass = CATEGORY_MAP[post.카테고리] || "info";
+              var catLabel = CATEGORY_LABEL[post.카테고리] || post.카테고리;
+              var thumb =
+                post.썸네일 || post.썸네일URL || "images/og-default.png";
+              var url = getPostUrl(post);
+              return (
+                '<a href="' +
+                url +
+                '" class="jsbiz-board-card" style="text-decoration:none;color:inherit">' +
+                '<div class="jsbiz-board-card-thumbnail"><img src="' +
+                thumb +
+                '" alt="' +
+                (post.제목 || "").replace(/"/g, "&quot;") +
+                '"></div>' +
+                '<div class="jsbiz-board-card-content">' +
+                '<span class="jsbiz-board-card-category ' +
+                catClass +
+                '">' +
+                catLabel +
+                "</span>" +
+                '<h3 class="jsbiz-board-card-title">' +
+                (post.제목 || "") +
+                "</h3>" +
+                '<div class="jsbiz-board-card-meta">' +
+                '<span class="jsbiz-board-card-date">\uD83D\uDCC5 ' +
+                formatDate(post.작성일) +
+                "</span>" +
+                '<span class="jsbiz-board-card-views">\uD83D\uDC41 ' +
+                formatViews(post.조회수) +
+                "</span>" +
+                "</div></div></a>"
+              );
+            };
+
+            fetch("/api/board")
+              .then(function (r) {
+                return r.json();
+              })
+              .then(function (data) {
+                if (!data.success || !data.posts.length) return;
+                allPosts = data.posts;
+                var grid = document.getElementById("boardGrid");
+                var moreBtn = document.getElementById("boardMoreBtn");
+                grid.innerHTML = allPosts.slice(0, 6).map(renderCard).join("");
+                if (allPosts.length > 6) moreBtn.style.display = "flex";
+              })
+              .catch(function () {});
+          })();
+        </script>
+
+        <!-- 전체보기 버튼 (7개 이상일 때 표시) -->
+        <div
+          id="boardMoreBtn"
+          style="display: none; justify-content: center; margin-top: 32px"
+        >
+          <button
+            onclick="
+              document.getElementById('boardGrid').innerHTML = allPosts
+                .map(renderCard)
+                .join('');
+              this.parentElement.style.display = 'none';
+            "
+            style="
+              display: inline-flex;
+              align-items: center;
+              gap: 8px;
+              padding: 14px 32px;
+              border: 1px solid rgba(15, 76, 129, 0.3);
+              border-radius: 50px;
+              background: transparent;
+              color: #0f4c81;
+              font-size: 15px;
+              font-weight: 600;
+              cursor: pointer;
+              transition: all 0.3s;
+            "
+            onmouseover="
+              this.style.background = '#0F4C81';
+              this.style.color = '#fff';
+            "
+            onmouseout="
+              this.style.background = 'transparent';
+              this.style.color = '#0F4C81';
+            "
           >
-            <div class="jsbiz-board-card-thumbnail">
-              <img src="images/post-2.png" alt="소상공인 정책자금" />
-            </div>
-            <div class="jsbiz-board-card-content">
-              <span class="jsbiz-board-card-category info">정보</span>
-              <h3 class="jsbiz-board-card-title">
-                소상공인 정책자금 3조 3,620억원, 달라진 점은?
-              </h3>
-              <div class="jsbiz-board-card-meta">
-                <span class="jsbiz-board-card-date">📅 2026.03.12</span>
-                <span class="jsbiz-board-card-views">👁 2.8K</span>
-              </div>
-            </div>
-          </a>
-          <!-- Card 3 -->
-          <a
-            href="posts/post-3.html"
-            class="jsbiz-board-card"
-            style="text-decoration: none; color: inherit"
-          >
-            <div class="jsbiz-board-card-thumbnail">
-              <img src="images/post-3.png" alt="창업지원사업 통합공고" />
-            </div>
-            <div class="jsbiz-board-card-content">
-              <span class="jsbiz-board-card-category news">뉴스</span>
-              <h3 class="jsbiz-board-card-title">
-                2026 창업지원사업 통합공고 508개 사업 한눈에
-              </h3>
-              <div class="jsbiz-board-card-meta">
-                <span class="jsbiz-board-card-date">📅 2026.03.10</span>
-                <span class="jsbiz-board-card-views">👁 2.5K</span>
-              </div>
-            </div>
-          </a>
-          <!-- Card 4 -->
-          <a
-            href="posts/post-4.html"
-            class="jsbiz-board-card"
-            style="text-decoration: none; color: inherit"
-          >
-            <div class="jsbiz-board-card-thumbnail">
-              <img src="images/post-4.png" alt="중소기업 기술개발 R&D" />
-            </div>
-            <div class="jsbiz-board-card-content">
-              <span class="jsbiz-board-card-category info">정보</span>
-              <h3 class="jsbiz-board-card-title">
-                중소기업 기술개발 지원 8,648억원 R&D 총정리
-              </h3>
-              <div class="jsbiz-board-card-meta">
-                <span class="jsbiz-board-card-date">📅 2026.03.07</span>
-                <span class="jsbiz-board-card-views">👁 1.9K</span>
-              </div>
-            </div>
-          </a>
-          <!-- Card 5 -->
-          <a
-            href="posts/post-5.html"
-            class="jsbiz-board-card"
-            style="text-decoration: none; color: inherit"
-          >
-            <div class="jsbiz-board-card-thumbnail">
-              <img src="images/post-5.png" alt="지역혁신클러스터 R&D" />
-            </div>
-            <div class="jsbiz-board-card-content">
-              <span class="jsbiz-board-card-category notice">공지</span>
-              <h3 class="jsbiz-board-card-title">
-                지역혁신클러스터 R&D 사업, 3월 23일 마감 임박
-              </h3>
-              <div class="jsbiz-board-card-meta">
-                <span class="jsbiz-board-card-date">📅 2026.03.05</span>
-                <span class="jsbiz-board-card-views">👁 4.1K</span>
-              </div>
-            </div>
-          </a>
-          <!-- Card 6 -->
-          <a
-            href="posts/post-6.html"
-            class="jsbiz-board-card"
-            style="text-decoration: none; color: inherit"
-          >
-            <div class="jsbiz-board-card-thumbnail">
-              <img src="images/post-6.png" alt="소상공인 5조 4천억 지원" />
-            </div>
-            <div class="jsbiz-board-card-content">
-              <span class="jsbiz-board-card-category news">뉴스</span>
-              <h3 class="jsbiz-board-card-title">
-                소상공인 5조 4천억 역대 최대 지원, 7대 분야 총정리
-              </h3>
-              <div class="jsbiz-board-card-meta">
-                <span class="jsbiz-board-card-date">📅 2026.03.01</span>
-                <span class="jsbiz-board-card-views">👁 3.7K</span>
-              </div>
-            </div>
-          </a>
+            전체 게시글 보기
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
