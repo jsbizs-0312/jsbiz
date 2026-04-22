@@ -18,13 +18,13 @@
       "source": "/api/:path*",
       "destination": "https://jsbiz.jusunge2603.workers.dev/api/:path*"
     },
-    { "source": "/dashboard", "destination": "/admin/index.html" },
-    { "source": "/leads", "destination": "/admin/leads.html" },
-    { "source": "/board", "destination": "/admin/board.html" },
-    { "source": "/board-edit", "destination": "/admin/board-edit.html" },
-    { "source": "/employees", "destination": "/admin/employees.html" },
-    { "source": "/popups", "destination": "/admin/popups.html" },
-    { "source": "/analytics", "destination": "/admin/analytics.html" },
-    { "source": "/email", "destination": "/admin/email.html" }
+    { "source": "/dashboard", "destination": "/admin/index" },
+    { "source": "/leads", "destination": "/admin/leads" },
+    { "source": "/board", "destination": "/admin/board" },
+    { "source": "/board-edit", "destination": "/admin/board-edit" },
+    { "source": "/employees", "destination": "/admin/employees" },
+    { "source": "/popups", "destination": "/admin/popups" },
+    { "source": "/analytics", "destination": "/admin/analytics" },
+    { "source": "/email", "destination": "/admin/email" }
   ]
 }
