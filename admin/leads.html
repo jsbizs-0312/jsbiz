@@ -300,6 +300,7 @@
                     />
                   </th>
                   <th>접수일</th>
+                  <th>유입</th>
                   <th>기업명</th>
                   <th>대표자</th>
                   <th>연락처</th>
@@ -314,7 +315,7 @@
               <tbody id="leadsTableBody">
                 <tr>
                   <td
-                    colspan="11"
+                    colspan="12"
                     style="
                       text-align: center;
                       padding: 40px;
@@ -570,10 +571,25 @@
         AvailableTime: "callTime",
         Message: "message",
         CreatedAt: "date",
+        Source: "source",
+        Region: "region",
+        AdName: "adName",
+        MetaJson: "metaJson",
       };
 
       function getAuthToken() {
         return localStorage.getItem("jsbiz_admin_token");
+      }
+
+      function sourceBadge(src) {
+        const s = src || "홈페이지";
+        const colors = {
+          META: { bg: "#ede9fe", fg: "#6d28d9" },
+          Google: { bg: "#dcfce7", fg: "#166534" },
+          홈페이지: { bg: "#dbeafe", fg: "#1d4ed8" },
+        };
+        const c = colors[s] || { bg: "#f3f4f6", fg: "#374151" };
+        return `<span style="display:inline-block;padding:2px 8px;border-radius:10px;background:${c.bg};color:${c.fg};font-size:11px;font-weight:600;letter-spacing:0.3px;">${s}</span>`;
       }
 
       function f(record, key) {
@@ -620,7 +636,7 @@
       async function loadLeads() {
         const tbody = document.getElementById("leadsTableBody");
         tbody.innerHTML =
-          '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--neutral-400)">데이터를 불러오는 중...</td></tr>';
+          '<tr><td colspan="12" style="text-align:center;padding:40px;color:var(--neutral-400)">데이터를 불러오는 중...</td></tr>';
 
         allLeads = [];
         airtableOffset = null;
@@ -655,7 +671,7 @@
         } catch (err) {
           console.error("Leads load error:", err);
           tbody.innerHTML =
-            '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--error,#ef4444)">데이터 로드 실패: ' +
+            '<tr><td colspan="12" style="text-align:center;padding:40px;color:var(--error,#ef4444)">데이터 로드 실패: ' +
             err.message +
             "</td></tr>";
         }
@@ -674,7 +690,9 @@
           phone: f(raw, "phone") || "-",
           email: f(raw, "email") || "",
           business: f(raw, "industry") || "-",
-          region: "-",
+          region: f(raw, "region") || "-",
+          source: f(raw, "source") || "홈페이지",
+          adName: f(raw, "adName") || "",
           amount: f(raw, "fundAmount") || "-",
           fundType: f(raw, "fundType") || "-",
           callTime: f(raw, "callTime") || "",
@@ -699,7 +717,7 @@
 
         if (pageLeads.length === 0) {
           tbody.innerHTML =
-            '<tr><td colspan="11" style="text-align:center;padding:40px;color:var(--neutral-400)">검색 결과가 없습니다.</td></tr>';
+            '<tr><td colspan="12" style="text-align:center;padding:40px;color:var(--neutral-400)">검색 결과가 없습니다.</td></tr>';
           updatePagination();
           return;
         }
@@ -710,6 +728,7 @@
           <tr>
             <td><input type="checkbox" class="lead-checkbox" data-id="${lead.id}"></td>
             <td data-label="접수일">${lead.date}</td>
+            <td data-label="유입">${sourceBadge(lead.source)}</td>
             <td data-label="기업명">${lead.company}</td>
             <td data-label="대표자">${lead.name}</td>
             <td data-label="연락처"><a href="tel:${lead.phone}">${lead.phone}</a></td>
